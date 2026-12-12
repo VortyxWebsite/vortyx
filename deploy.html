@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deploy Vortyx Items | Vortyx</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Unbounded:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--pink:#d31c55;--pink2:#ff6a98;--mono:'IBM Plex Mono',monospace;--wide:'Unbounded',sans-serif;--disp:'Big Shoulders Display',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,#3a0a22,#0b0a0f 60%);color:#fff;font:15px/1.6 Inter,sans-serif;padding:48px 20px}
+main{max-width:640px;margin:0 auto}
+.kicker{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--pink2)}
+h1{font:900 clamp(44px,9vw,72px)/.95 var(--disp);text-transform:uppercase;margin:10px 0 14px}
+p{color:rgba(255,255,255,.75)}
+ol{list-style:none;margin:28px 0;display:grid;gap:12px;counter-reset:s}
+li{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px;background:rgba(14,14,16,.6);counter-increment:s}
+li h2{font:700 13px var(--wide);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+li h2::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font:500 11px var(--mono)}
+li.done h2::before{content:'✓';background:var(--pink)}
+li.off{opacity:.45;pointer-events:none}
+.st{font:500 12px var(--mono);color:rgba(255,255,255,.65);margin-top:8px;word-break:break-all}
+.st.err{color:#ff8a9e}
+button{margin-top:12px;height:46px;padding:0 20px;border:0;border-radius:9px;background:var(--pink);color:#fff;font:700 11px var(--wide);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--pink2)}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--pink2)}
+code{font:500 13px var(--mono);background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px}
+.note{margin-top:24px;font-size:13px;color:rgba(255,255,255,.55)}
+.addr{display:block;margin-top:10px;padding:12px;border-radius:8px;background:rgba(211,28,85,.15);border:1px solid var(--pink);font:500 14px var(--mono);word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <span class="kicker">Vortyx · Robinhood Chain testnet</span>
+  <h1>Deploy Vortyx Items</h1>
+  <p>This page deploys the Vortyx Items contract from your own wallet. Nothing is sent to us: your wallet signs the transaction and pays the testnet gas. Testnet ETH has no value.</p>
+
+  <ol>
+    <li id="s1"><h2>Connect your wallet</h2><p>Use MetaMask or another browser wallet.</p><button id="b1" type="button">Connect wallet</button><div class="st" id="t1"></div></li>
+    <li id="s2" class="off"><h2>Switch to the testnet</h2><p>Your wallet will ask to add or switch to Robinhood Chain Testnet (chain ID 46630).</p><button id="b2" type="button">Switch network</button><div class="st" id="t2"></div></li>
+    <li id="s3" class="off"><h2>Get testnet ETH</h2><p>You need a little testnet ETH for gas. Get it free from the <a id="faucet" href="#" target="_blank" rel="noopener">Robinhood Chain faucet</a>, then check again.</p><button id="b3" type="button">Check balance</button><div class="st" id="t3"></div></li>
+    <li id="s4" class="off"><h2>Deploy the contract</h2><p>Your wallet will show one transaction to confirm. The contract owner will be your connected address.</p><button id="b4" type="button">Deploy</button><div class="st" id="t4"></div></li>
+  </ol>
+
+  <p class="note">Contract source, tests and ABI: <a href="https://github.com/VortyxWebsite/vortyx/tree/main/contracts" target="_blank" rel="noopener">github.com/VortyxWebsite/vortyx/contracts</a>. This is a testnet release. Before any mainnet launch the contract needs an independent security audit.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const cfg = await fetch('contracts/config.json', { cache: 'no-store' }).then(r => r.json());
+  const art = await fetch('contracts/VortyxItems.json', { cache: 'no-store' }).then(r => r.json());
+  $('faucet').href = cfg.faucet;
+  const hex = '0x' + cfg.chainId.toString(16);
+  let provider, signer, account;
+
+  const status = (n, msg, err) => { const t = $('t' + n); t.textContent = msg; t.classList.toggle('err', !!err); };
+  const done = n => { $('s' + n).classList.add('done'); const nx = $('s' + (n + 1)); if (nx) nx.classList.remove('off'); };
+  const short = e => (e && (e.shortMessage || e.reason || e.message)) || String(e);
+
+  if (!window.ethereum) {
+    status(1, 'No browser wallet found. Install MetaMask (metamask.io), then reload this page.', true);
+    $('b1').disabled = true;
+    return;
+  }
+  provider = new ethers.BrowserProvider(window.ethereum);
+
+  $('b1').onclick = async () => {
+    try {
+      await provider.send('eth_requestAccounts', []);
+      signer = await provider.getSigner(); account = await signer.getAddress();
+      status(1, 'Connected: ' + account); done(1);
+      const net = await provider.getNetwork();
+      if (Number(net.chainId) === cfg.chainId) { status(2, 'Already on ' + cfg.network); done(2); $('b3').click(); }
+    } catch (e) { status(1, short(e), true); }
+  };
+
+  $('b2').onclick = async () => {
+    try {
+      try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] }); }
+      catch (e) {
+        if (e.code !== 4902 && !(e.data && e.data.originalError && e.data.originalError.code === 4902)) throw e;
+        await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{ chainId: hex, chainName: cfg.network, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [cfg.rpc], blockExplorerUrls: [cfg.explorer] }] });
+      }
+      provider = new ethers.BrowserProvider(window.ethereum);
+      signer = await provider.getSigner();
+      status(2, 'Switched to ' + cfg.network); done(2); $('b3').click();
+    } catch (e) { status(2, short(e), true); }
+  };
+
+  $('b3').onclick = async () => {
+    try {
+      const bal = await provider.getBalance(account);
+      if (bal === 0n) { status(3, 'Balance is 0. Claim testnet ETH from the faucet, wait a minute, then press Check balance again.', true); return; }
+      status(3, 'Balance: ' + ethers.formatEther(bal) + ' ETH'); done(3);
+    } catch (e) { status(3, short(e), true); }
+  };
+
+  $('b4').onclick = async () => {
+    $('b4').disabled = true;
+    try {
+      status(4, 'Confirm the transaction in your wallet…');
+      const factory = new ethers.ContractFactory(art.abi, art.bytecode, signer);
+      const c = await factory.deploy(cfg.itemsBaseURI, account);
+      status(4, 'Waiting for the network… tx ' + c.deploymentTransaction().hash);
+      await c.waitForDeployment();
+      const addr = await c.getAddress();
+      $('t4').innerHTML = `Deployed. Contract address:<span class="addr">${addr}</span><a href="${cfg.explorer}/address/${addr}" target="_blank" rel="noopener">View on the explorer</a> · send this address to whoever maintains the website so the game can use it.`;
+      done(4);
+    } catch (e) { status(4, short(e), true); $('b4').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>

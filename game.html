@@ -112,6 +112,30 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (max-width:700px){.ups{grid-template-columns:1fr}.up{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px}.up .ic{margin:0;grid-row:span 3}.up h4{font-size:22px}}
 @media (max-width:640px){.top{padding:14px 16px}.hud{left:16px;right:16px;bottom:16px}.hud b{font-size:30px}.nova{width:120px}.loadout{display:none}.keys{grid-template-columns:1fr}.btn{min-width:150px;height:50px}.combo{top:70px}.combo b{font-size:36px}.bossbar{top:64px}body.boss .combo{top:104px}}
+
+.wallet{margin:20px 0 6px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(14,14,16,.55);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;text-align:left;font:500 12px var(--mono);letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.wallet b{color:#fff;font-weight:500}
+.wallet .sbtn{height:40px;min-width:0;padding:0 16px;font-size:10px}
+.wallet .msg{flex-basis:100%;color:var(--pink2)}
+.wallet .msg a{color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:8px;box-shadow:0 0 8px #3ddc84}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px;text-align:left}
+.item{border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;background:rgba(14,14,16,.6);display:flex;flex-direction:column}
+.item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#140a10}
+.item.locked img{filter:grayscale(1) brightness(.45)}
+.item .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h5{font:900 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.item small{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.item .s{margin-top:auto;padding-top:8px;font:500 11px var(--mono);color:rgba(255,255,255,.7)}
+.item .s.ok{color:#3ddc84}
+.item .s.err{color:#ff8a9e}
+.item .s a{color:var(--pink2)}
+.item button{margin-top:8px;height:36px;border:0;border-radius:8px;background:var(--pink);color:#fff;font:700 10px var(--wide);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.item button:hover{background:var(--pink2)}
+.item button.ghost{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.item button:disabled{opacity:.45;cursor:default}
+#itemsScr .card{width:min(860px,100%)}
+#itemsScr h2{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -164,6 +188,7 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
     </div>
     <div class="row">
       <button class="btn" id="playBtn" type="button">Play</button>
+      <button class="btn ghost" id="itemsBtn1" type="button">Items</button>
       <a class="btn ghost" href="index.html">Back to Vortyx</a>
     </div>
     <div class="board" id="board1"></div>
@@ -189,6 +214,18 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
   </div>
 </section>
 
+
+<section class="screen hide" id="itemsScr">
+  <div class="card">
+    <span class="kicker">Robinhood Chain testnet · items have no monetary value</span>
+    <h2>Vortyx Items</h2>
+    <p>Earn badges and ship skins in Core Defense, then claim them to your wallet as onchain items.</p>
+    <div class="wallet" id="wallet"></div>
+    <div class="items" id="itemsGrid"></div>
+    <div class="row"><button class="btn" id="itemsBack" type="button">Back</button></div>
+  </div>
+</section>
+
 <section class="screen hide" id="overScr">
   <div class="card">
     <span class="kicker" id="overKick">Run over</span>
@@ -198,6 +235,7 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
     <div class="row">
       <button class="btn" id="againBtn" type="button">Play again</button>
       <a class="btn ghost" id="shareBtn" href="https://x.com/vortyxhq" target="_blank" rel="noopener">Share on X</a>
+      <button class="btn ghost" id="itemsBtn2" type="button">Items</button>
     </div>
     <div class="board" id="board2"></div>
   </div>
@@ -538,6 +576,7 @@ addEventListener('keydown', e => {
   if (c === 'ShiftLeft' || c === 'ShiftRight' || c === 'KeyK') dash();
   if (c === 'Space' && mode === 'play') { e.preventDefault(); nova(); }
   if ((c === 'KeyP' || c === 'Escape') && (mode === 'play' || mode === 'pause')) togglePause();
+  if (c === 'Escape' && mode === 'items') closeItems();
   if (mode === 'upgrade' && /^Digit[1-3]$/.test(c)) chooseUp(+c.slice(5) - 1);
   if ((c === 'Space' || c === 'Enter') && (mode === 'menu' || mode === 'over') && !(e.target instanceof HTMLAnchorElement)) { e.preventDefault(); start(); }
   if (c.startsWith('Arrow')) e.preventDefault();
@@ -568,7 +607,7 @@ function setPlaying(on) {
 function start() {
   document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
   newGame(); mode = 'play'; last = performance.now();
-  ['startScr', 'overScr', 'pauseScr', 'upScr'].forEach(id => show(id, false));
+  ['startScr', 'overScr', 'pauseScr', 'upScr', 'itemsScr'].forEach(id => show(id, false));
   setPlaying(true); for (const k in hud) delete hud[k];
   audio(); if (actx) actx.resume(); Music.stop(); Music.start();
 }
@@ -621,6 +660,155 @@ $('resumeBtn').addEventListener('click', togglePause);
 $('restartBtn').addEventListener('click', start);
 $('pauseBtn').addEventListener('click', togglePause);
 renderBoard($('board1'));
+
+/* ================= Vortyx Items (Robinhood Chain testnet) ================= */
+const SKINS = {
+  base:  { body: '#ffffff', core: '#d31c55', glow: '#ff6a98' },
+  ember: { body: '#ffb36b', core: '#ffffff', glow: '#ff7a59' },
+  void:  { body: '#141018', core: '#ff6a98', glow: '#d31c55', line: '#ff6a98' },
+};
+let skin = localStorage.getItem('vx-core-skin') || 'base';
+const ITEMS = [
+  { id: 1, key: 'pilot',     name: 'Pilot Badge',   kind: 'Badge · soulbound', req: 'Finish your first run' },
+  { id: 2, key: 'wave5',     name: 'Wave 5 Badge',  kind: 'Badge · soulbound', req: 'Reach wave 5' },
+  { id: 3, key: 'wave10',    name: 'Wave 10 Badge', kind: 'Badge · soulbound', req: 'Reach wave 10' },
+  { id: 4, key: 'score5000', name: 'Ember Wing',    kind: 'Ship skin · tradable', req: 'Score 5,000 in one run', skin: 'ember' },
+  { id: 5, key: 'nova3',     name: 'Void Wing',     kind: 'Ship skin · tradable', req: 'Fire 3 Nova bombs in one run', skin: 'void' },
+];
+const ITEM_ABI = ['function claim(uint256 id)', 'function balanceOfBatch(address[] accounts, uint256[] ids) view returns (uint256[])'];
+const ETHERS_SRC = 'https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js';
+const ETHERS_SRI = 'sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi';
+const W3 = { cfg: null, account: null, owned: {}, busy: {}, err: {}, tx: {}, msg: '', back: 'menu' };
+const LIVE_GAME = 'https://vortyxwebsite.github.io/vortyx/game.html';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const achieved = () => { try { return JSON.parse(localStorage.getItem('vx-core-ach')) || {}; } catch (e) { return {}; } };
+const shortAddr = a => a.slice(0, 6) + '…' + a.slice(-4);
+
+async function loadCfg() {
+  if (W3.cfg) return W3.cfg;
+  try { W3.cfg = await fetch('contracts/config.json', { cache: 'no-store' }).then(r => r.json()); }
+  catch (e) { W3.cfg = { items: '' }; }
+  return W3.cfg;
+}
+function loadEthers() {
+  if (window.ethers) return Promise.resolve();
+  return new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = ETHERS_SRC; s.integrity = ETHERS_SRI; s.crossOrigin = 'anonymous';
+    s.onload = ok; s.onerror = () => fail(new Error('Could not load the wallet library. Check your connection and try again.'));
+    document.head.appendChild(s);
+  });
+}
+function errMsg(e) {
+  const m = (e && (e.shortMessage || e.reason || e.message)) || String(e);
+  if ((e && (e.code === 4001 || e.code === 'ACTION_REJECTED')) || /user rejected|denied/i.test(m)) return 'You cancelled the request in your wallet.';
+  if (/insufficient funds/i.test(m)) return 'Not enough testnet ETH to pay for gas.';
+  if (/AlreadyClaimed/.test(m)) return 'already';
+  return m.length > 160 ? m.slice(0, 160) + '…' : m;
+}
+async function ensureChain() {
+  const cfg = W3.cfg, hex = '0x' + cfg.chainId.toString(16);
+  const cur = await window.ethereum.request({ method: 'eth_chainId' });
+  if (parseInt(cur, 16) === cfg.chainId) return;
+  try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] }); }
+  catch (e) {
+    const code = e.code || (e.data && e.data.originalError && e.data.originalError.code);
+    if (code !== 4902) throw e;
+    await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{ chainId: hex, chainName: cfg.network, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [cfg.rpc], blockExplorerUrls: [cfg.explorer] }] });
+  }
+}
+async function connectWallet() {
+  if (!window.ethereum) { W3.msg = 'nowallet'; renderItems(); return; }
+  W3.msg = 'Connecting…'; renderItems();
+  try {
+    await loadCfg(); await loadEthers();
+    const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    W3.account = ethers.getAddress(accs[0]);
+    await ensureChain();
+    W3.msg = ''; await refreshOwned();
+  } catch (e) { W3.msg = errMsg(e); }
+  renderItems();
+}
+async function refreshOwned() {
+  if (!W3.cfg || !W3.cfg.items || !W3.account) return;
+  try {
+    await loadEthers();
+    const rpc = new ethers.JsonRpcProvider(W3.cfg.rpc, W3.cfg.chainId, { staticNetwork: true });
+    const c = new ethers.Contract(W3.cfg.items, ITEM_ABI, rpc);
+    const ids = ITEMS.map(i => i.id);
+    const bals = await c.balanceOfBatch(ids.map(() => W3.account), ids);
+    ITEMS.forEach((it, i) => { W3.owned[it.id] = bals[i] > 0n; });
+  } catch (e) { W3.msg = 'Could not read your items: ' + errMsg(e); }
+  renderItems();
+}
+async function claimItem(id) {
+  W3.err[id] = ''; W3.busy[id] = 'Confirm in your wallet…'; renderItems();
+  try {
+    await ensureChain();
+    const signer = await new ethers.BrowserProvider(window.ethereum).getSigner();
+    const c = new ethers.Contract(W3.cfg.items, ITEM_ABI, signer);
+    const tx = await c.claim(id);
+    W3.busy[id] = 'Claiming on the network…'; renderItems();
+    await tx.wait();
+    W3.owned[id] = true; W3.tx[id] = tx.hash; sfx.up();
+  } catch (e) {
+    const m = errMsg(e);
+    if (m === 'already') W3.owned[id] = true; else W3.err[id] = m;
+  }
+  delete W3.busy[id]; renderItems();
+}
+function renderItems() {
+  const cfg = W3.cfg || {}, live = !!cfg.items, ach = achieved();
+  let w;
+  if (!live) w = `<span>The items contract is not live yet. Items you unlock are saved on this device, and you can claim them as soon as it launches.</span>`;
+  else if (W3.account) w = `<span><i class="dot"></i>Connected <b>${shortAddr(W3.account)}</b> · ${esc(cfg.network)}</span><button class="btn ghost sbtn" type="button" data-act="refresh">Refresh</button>`;
+  else w = `<span>Connect a wallet to claim the items you have unlocked.</span><button class="btn sbtn" type="button" data-act="connect">Connect wallet</button>`;
+  if (W3.msg === 'nowallet') {
+    const onLive = location.href.startsWith(LIVE_GAME);
+    w += `<span class="msg">No browser wallet found. Install MetaMask${onLive ? '' : `, then open the game at <a href="${LIVE_GAME}" target="_blank" rel="noopener">vortyxwebsite.github.io</a>`}.</span>`;
+  } else if (W3.msg) w += `<span class="msg">${esc(W3.msg)}${/gas/.test(W3.msg) && cfg.faucet ? ` <a href="${cfg.faucet}" target="_blank" rel="noopener">Get free testnet ETH</a>` : ''}</span>`;
+  $('wallet').innerHTML = w;
+
+  $('itemsGrid').innerHTML = ITEMS.map(it => {
+    const unlocked = !!ach[it.key], owned = !!W3.owned[it.id], busy = W3.busy[it.id], err = W3.err[it.id];
+    let st, btn = '';
+    if (owned) {
+      st = `<span class="s ok">In your wallet${W3.tx[it.id] && cfg.explorer ? ` · <a href="${cfg.explorer}/tx/${W3.tx[it.id]}" target="_blank" rel="noopener">view tx</a>` : ''}</span>`;
+      if (it.skin) btn = skin === it.skin ? `<button class="ghost" type="button" data-act="unequip">Equipped · remove</button>` : `<button type="button" data-act="equip" data-skin="${it.skin}">Equip skin</button>`;
+    } else if (busy) st = `<span class="s">${esc(busy)}</span>`;
+    else if (unlocked) {
+      st = `<span class="s ok">Unlocked</span>${err ? `<span class="s err">${esc(err)}${/gas/.test(err) && cfg.faucet ? ` <a href="${cfg.faucet}" target="_blank" rel="noopener">Faucet</a>` : ''}</span>` : ''}`;
+      btn = `<button type="button" data-act="claim" data-id="${it.id}" ${live && W3.account ? '' : 'disabled'}>${live ? (W3.account ? 'Claim' : 'Connect to claim') : 'Claim soon'}</button>`;
+    } else st = `<span class="s">Locked · ${esc(it.req)}</span>`;
+    return `<div class="item ${unlocked || owned ? '' : 'locked'}"><img src="items/${it.id}.svg" alt="${esc(it.name)}" loading="lazy"><div class="b"><h5>${esc(it.name)}</h5><small>${esc(it.kind)}</small><small>${esc(it.req)}</small>${st}${btn}</div></div>`;
+  }).join('');
+}
+async function openItems() {
+  W3.back = mode; mode = 'items';
+  show('startScr', false); show('overScr', false); show('itemsScr', true);
+  renderItems(); await loadCfg(); renderItems();
+  if (W3.account) refreshOwned();
+}
+function closeItems() {
+  show('itemsScr', false); mode = W3.back;
+  show(mode === 'over' ? 'overScr' : 'startScr', true);
+}
+$('itemsBtn1').addEventListener('click', openItems);
+$('itemsBtn2').addEventListener('click', openItems);
+$('itemsBack').addEventListener('click', closeItems);
+$('itemsScr').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'connect') connectWallet();
+  if (a === 'refresh') { W3.msg = ''; refreshOwned(); }
+  if (a === 'claim') claimItem(+b.dataset.id);
+  if (a === 'equip') { skin = b.dataset.skin; localStorage.setItem('vx-core-skin', skin); renderItems(); }
+  if (a === 'unequip') { skin = 'base'; localStorage.setItem('vx-core-skin', skin); renderItems(); }
+});
+if (window.ethereum && window.ethereum.on) window.ethereum.on('accountsChanged', accs => {
+  W3.account = accs && accs[0] && window.ethers ? ethers.getAddress(accs[0]) : null; W3.owned = {}; W3.tx = {};
+  if (mode === 'items') { renderItems(); refreshOwned(); }
+});
 
 /* ================= HUD ================= */
 const hud = {};
@@ -1039,10 +1227,12 @@ function drawWorld(t) {
   if (S.hull > 0 && !(S.inv > 0 && Math.sin(t * 40) > 0)) {
     const s = 15 * K + 4;
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(S.ang - Math.PI / 2);
-    ctx.shadowColor = '#ff6a98'; ctx.shadowBlur = 24;
-    ctx.fillStyle = '#ffffff'; shipPath(s); ctx.fill();
+    const sk = SKINS[skin] || SKINS.base;
+    ctx.shadowColor = sk.glow; ctx.shadowBlur = 24;
+    ctx.fillStyle = sk.body; shipPath(s); ctx.fill();
+    if (sk.line) { ctx.shadowBlur = 0; ctx.strokeStyle = sk.line; ctx.lineWidth = 2; ctx.stroke(); }
     ctx.shadowBlur = 0;
-    ctx.fillStyle = '#d31c55'; ctx.beginPath(); ctx.moveTo(0, -s * .45); ctx.lineTo(s * .35, s * .35); ctx.lineTo(-s * .35, s * .35); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = sk.core; ctx.beginPath(); ctx.moveTo(0, -s * .45); ctx.lineTo(s * .35, s * .35); ctx.lineTo(-s * .35, s * .35); ctx.closePath(); ctx.fill();
     // engine flame
     ctx.fillStyle = `rgba(255,${150 + Math.random() * 80 | 0},120,.9)`;
     ctx.beginPath(); ctx.moveTo(-s * .25, s * .5); ctx.lineTo(0, s * (.9 + Math.random() * .5)); ctx.lineTo(s * .25, s * .5); ctx.closePath(); ctx.fill();
