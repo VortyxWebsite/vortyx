@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.7.0] - 2026-12-13
+
+### Added
+- Ten soundtracks, one per level theme, each with its own tempo, key, drums and melodies. Boss fights add a lead line and speed the track up.
+
 ## [1.6.0] - 2026-12-13
 
 ### Added
