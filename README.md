@@ -216,6 +216,7 @@ vortyx/
 │   ├── sdk.md             # Planned SDK API surface
 │   ├── roadmap.md         # Phased roadmap
 │   ├── faq.md             # Frequently asked questions
+│   ├── governance.md      # Decision making and VIPs
 │   └── brand.md           # Logo, colours and usage rules
 ├── brand/                 # Official logos and social images
 ├── .github/               # Issue and pull request templates
@@ -290,6 +291,7 @@ const FORM_ENDPOINT = 'https://formspree.io/f/<your-form-id>';
 | [SDK](docs/sdk.md) | Planned SDK packages, API surface and examples |
 | [Roadmap](docs/roadmap.md) | Phases, deliverables and dependencies |
 | [FAQ](docs/faq.md) | Common questions from players, builders and holders |
+| [Governance](docs/governance.md) | How decisions are made and how VIPs work |
 | [Brand](docs/brand.md) | Logo, colour palette, typography and usage rules |
 
 ---
