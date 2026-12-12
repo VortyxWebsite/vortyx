@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.0] - 2026-12-13
+
+### Changed
+- New sound effects: layered laser shots, heavier explosions with a sub boom, distortion and a reverb tail, a two-stage Nova blast and a bigger boss destruction sound. A compressor keeps loud moments from clipping.
+
 ## [1.7.0] - 2026-12-13
 
 ### Added
