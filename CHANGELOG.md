@@ -2,6 +2,12 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0] - 2026-12-13
+
+### Added
+- Ten boss designs, one for each level theme, with two to six turrets. Bosses get larger and gain attack patterns as the level rises.
+- Five new enemy types: wasp, mine, lancer, orbiter and carrier, for ten in total.
+
 ## [1.5.0] - 2026-12-13
 
 ### Changed
