@@ -162,7 +162,7 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
 
 <div class="hud" id="hud">
   <div>Score<b id="score">0</b><div class="hull" id="hull"></div></div>
-  <div class="r">Wave <em id="wave">1</em>
+  <div class="r">Level <em id="wave">1</em>
     <div class="nova" id="novaBox"><span id="novaTxt">Nova charging</span><div class="bar"><i id="novaBar"></i></div></div>
     <div class="loadout" id="loadout"></div>
   </div>
@@ -177,7 +177,7 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
   <div class="card">
     <span class="kicker">Vortyx arcade · Free to play</span>
     <h1>Core<br>Defense</h1>
-    <p>The vortex is breaking open. Fly in, weave through enemy fire, build your loadout wave by wave and take down the Warden that guards its core.</p>
+    <p>The vortex is breaking open. Fight through 30 levels, each harder than the last and each guarded by the Warden. Build your loadout wave by wave and see how deep you can go.</p>
     <div class="keys">
       <div class="kb"><b>Move</b>Mouse, arrow keys or WASD</div>
       <div class="kb"><b>Dash</b>Shift, K or right-click. You can't be hit mid-dash</div>
@@ -185,6 +185,7 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
       <div class="tc"><b>Move</b>Drag anywhere on the screen</div>
       <div class="tc"><b>Dash and Nova</b>Use the round buttons on the right</div>
       <div><b>Fire</b>Automatic. Pick an upgrade after every wave</div>
+      <div><b>Levels</b>Two waves, then a boss. Beat it to reach the next level</div>
       <div><b>Hitbox</b>Only the glowing dot in your ship can be hit</div>
       <div class="kb"><b>Pause</b>P or Esc</div>
     </div>
@@ -470,13 +471,32 @@ const dropSpr = k => sprite('drop-' + k, 34, 34, (g, sc) => {
   }
 });
 
+
+/* ================= level themes ================= */
+const THEMES = [
+  { name: 'Crimson Rift', top: '#0d0713', bot: '#050409', neb: ['211,28,85', '142,14,53', '110,40,190', '40,30,110', '255,106,152'], planet: ['#9a4478', '#40173c', '#0c0510'], ring: '255,170,200', star: '#ffd6e4' },
+  { name: 'Violet Deep', top: '#0b0718', bot: '#04030a', neb: ['120,60,220', '70,30,160', '200,90,255', '30,20,90', '160,120,255'], planet: ['#7a5ad0', '#2a1a5a', '#08051a'], ring: '200,170,255', star: '#e4d6ff' },
+  { name: 'Ember Belt', top: '#160905', bot: '#070302', neb: ['255,120,40', '200,60,20', '255,170,80', '120,30,10', '255,90,60'], planet: ['#d0783a', '#5a2410', '#140602'], ring: '255,200,150', star: '#ffe2c4' },
+  { name: 'Abyss Tide', top: '#04111c', bot: '#02060c', neb: ['20,140,200', '10,70,140', '60,200,220', '10,30,90', '80,160,255'], planet: ['#3a8ac0', '#123a5a', '#020a14'], ring: '150,220,255', star: '#d4f2ff' },
+  { name: 'Toxic Bloom', top: '#06130b', bot: '#020804', neb: ['60,200,110', '20,120,60', '160,255,120', '10,60,40', '90,220,180'], planet: ['#5ac080', '#1a4a2a', '#031008'], ring: '180,255,200', star: '#e2ffea' },
+  { name: 'Gold Expanse', top: '#130f04', bot: '#060402', neb: ['240,190,60', '180,120,20', '255,220,120', '90,60,10', '255,160,60'], planet: ['#d8b050', '#5a4210', '#120c02'], ring: '255,230,160', star: '#fff2cc' },
+  { name: 'Frost Veil', top: '#0a0f18', bot: '#04060a', neb: ['180,210,255', '120,150,220', '230,240,255', '60,80,140', '150,190,255'], planet: ['#a8c4ee', '#3a4a70', '#060a14'], ring: '220,235,255', star: '#ffffff' },
+  { name: 'Blood Moon', top: '#160406', bot: '#060102', neb: ['220,20,40', '140,10,20', '255,80,80', '70,5,10', '255,40,90'], planet: ['#c03040', '#4a0a12', '#120204'], ring: '255,150,150', star: '#ffd0d0' },
+  { name: 'Neon Drift', top: '#0a0616', bot: '#030208', neb: ['255,40,200', '0,200,255', '140,40,255', '0,90,160', '255,90,160'], planet: ['#c050e0', '#2a1060', '#08041a'], ring: '120,230,255', star: '#c8f4ff' },
+  { name: 'Void Heart', top: '#050407', bot: '#000000', neb: ['255,59,122', '80,80,100', '180,30,80', '30,30,40', '120,60,200'], planet: ['#5a5068', '#1a1622', '#030205'], ring: '255,106,152', star: '#ffffff' },
+];
+const ROMAN = ['', ' II', ' III'];
+let theme = THEMES[0], themeLvl = 1;
+const themeName = l => THEMES[(l - 1) % THEMES.length].name + ROMAN[Math.floor((l - 1) / THEMES.length)];
+function setTheme(l) { themeLvl = l; theme = THEMES[(l - 1) % THEMES.length]; buildNebula(); }
+
 /* ================= background ================= */
 function buildNebula() {
   const s = .5, w = Math.max(1, Math.ceil(W * s)), hh = H * 1.6, h = Math.max(1, Math.ceil(hh * s));
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
-  const cols = ['211,28,85', '142,14,53', '110,40,190', '40,30,110', '255,106,152'];
-  let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const cols = theme.neb;
+  let seed = 11 + themeLvl * 7919; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   for (let i = 0; i < 40; i++) {
     const x = r() * w, y = r() * h, rad = (60 + r() * 260) * s * Math.max(1, Math.min(W, 1400) / 700), col = cols[i % cols.length], a = .04 + r() * .1;
     for (const yy of [y - h, y, y + h]) {
@@ -490,22 +510,22 @@ function buildNebula() {
 const stars = Array.from({ length: 170 }, (_, i) => ({ x: Math.random(), y: Math.random(), l: i % 3, tw: rnd(0, TAU) }));
 const LAYER = [{ v: 14, a: .35, s: 1 }, { v: 42, a: .6, s: 1.4 }, { v: 130, a: .9, s: 1.8 }];
 let bgT = 0;
-const planetSpr = () => sprite('planet', 270, 210, g => {
-  let rg = g.createRadialGradient(0, 0, 66, 0, 0, 100); rg.addColorStop(0, 'rgba(255,106,152,.32)'); rg.addColorStop(1, 'rgba(255,106,152,0)');
+const planetSpr = () => sprite('planet' + theme.name, 270, 210, g => {
+  let rg = g.createRadialGradient(0, 0, 66, 0, 0, 100); rg.addColorStop(0, `rgba(${theme.ring},.32)`); rg.addColorStop(1, `rgba(${theme.ring},0)`);
   g.fillStyle = rg; g.fillRect(-105, -105, 210, 210);
-  g.save(); g.rotate(-.35); g.scale(1, .24); g.strokeStyle = 'rgba(255,170,200,.16)'; g.lineWidth = 12; g.beginPath(); g.arc(0, 0, 112, Math.PI, TAU); g.stroke(); g.restore();
-  rg = g.createRadialGradient(-30, -34, 6, 0, 0, 74); rg.addColorStop(0, '#9a4478'); rg.addColorStop(.45, '#40173c'); rg.addColorStop(1, '#0c0510');
+  g.save(); g.rotate(-.35); g.scale(1, .24); g.strokeStyle = `rgba(${theme.ring},.16)`; g.lineWidth = 12; g.beginPath(); g.arc(0, 0, 112, Math.PI, TAU); g.stroke(); g.restore();
+  rg = g.createRadialGradient(-30, -34, 6, 0, 0, 74); rg.addColorStop(0, theme.planet[0]); rg.addColorStop(.45, theme.planet[1]); rg.addColorStop(1, theme.planet[2]);
   g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 72, 0, TAU); g.fill();
   g.save(); g.beginPath(); g.arc(0, 0, 72, 0, TAU); g.clip(); g.rotate(-.35);
-  for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? 'rgba(255,106,152,.09)' : 'rgba(20,4,16,.22)'; g.fillRect(-90, -70 + i * 16, 180, 8 + (i % 3) * 3); }
+  for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? `rgba(${theme.ring},.09)` : 'rgba(0,0,0,.22)'; g.fillRect(-90, -70 + i * 16, 180, 8 + (i % 3) * 3); }
   rg = g.createRadialGradient(-26, -30, 20, 10, 10, 96); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = rg; g.fillRect(-90, -90, 180, 180);
   g.restore();
-  g.save(); g.rotate(-.35); g.scale(1, .24); g.strokeStyle = 'rgba(255,180,210,.42)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 112, 0, Math.PI); g.stroke();
-  g.strokeStyle = 'rgba(255,106,152,.28)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 126, 0, Math.PI); g.stroke(); g.restore();
+  g.save(); g.rotate(-.35); g.scale(1, .24); g.strokeStyle = `rgba(${theme.ring},.42)`; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 112, 0, Math.PI); g.stroke();
+  g.strokeStyle = `rgba(${theme.ring},.28)`; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 126, 0, Math.PI); g.stroke(); g.restore();
 });
 function drawBg() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0d0713'); gr.addColorStop(1, '#050409');
+  const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, theme.top); gr.addColorStop(1, theme.bot);
   ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
   const oy = (bgT * 10) % neb.h;
   ctx.drawImage(neb.c, 0, oy - neb.h, W, neb.h); ctx.drawImage(neb.c, 0, oy, W, neb.h);
@@ -519,7 +539,7 @@ function drawBg() {
   for (const s of stars) {
     const L = LAYER[s.l], y = (s.y * H + bgT * L.v * K) % H, x = s.x * W;
     ctx.globalAlpha = L.a * (.7 + .3 * Math.sin(bgT * 2 + s.tw));
-    ctx.fillStyle = s.l === 2 ? '#ffd6e4' : '#ffffff';
+    ctx.fillStyle = s.l === 2 ? theme.star : '#ffffff';
     const len = s.l === 2 ? Math.max(L.s, warp * 6 * K) : L.s;
     ctx.fillRect(x, y, L.s, len);
   }
@@ -607,7 +627,7 @@ const Music = {
     while (this.next < actx.currentTime + .12) { this.play(this.step, this.next); this.next += s16; this.step = (this.step + 1) % 16; if (!this.step) this.bar++; }
   },
   play(s, t) {
-    const w = t - actx.currentTime, boss = S && S.boss, hype = boss || (S && S.wave >= 4);
+    const w = t - actx.currentTime, boss = S && S.boss, hype = boss || (S && S.level >= 3);
     if (s % 4 === 0) { tone(150, .16, 'sine', .55, .28, w, musicBus); setTimeout(() => { this.pulse = 1; }, w * 1000); }
     if (s % 4 === 2) noise(.04, .05, 8000, 'highpass', w, musicBus);
     if (hype && s % 2 === 1) noise(.025, .025, 9000, 'highpass', w, musicBus);
@@ -643,14 +663,14 @@ function renderBoard(el, hi = -1) {
   const list = loadScores();
   const day = d => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   el.innerHTML = '<h3>Your best runs · saved on this device</h3>' + (list.length
-    ? '<ol>' + list.map((r, i) => `<li class="${i === hi ? 'new' : ''}"><span>${i + 1}</span><b>${fmt(r.s)}</b><span>Wave ${r.w} · ${day(r.d)}</span></li>`).join('') + '</ol>'
+    ? '<ol>' + list.map((r, i) => `<li class="${i === hi ? 'new' : ''}"><span>${i + 1}</span><b>${fmt(r.s)}</b><span>Level ${r.w} · ${day(r.d)}</span></li>`).join('') + '</ol>'
     : '<div class="empty">No runs yet. Your scores will show up here.</div>');
 }
 function saveAchievements() {
   let a; try { a = JSON.parse(localStorage.getItem('vx-core-ach')) || {}; } catch (e) { a = {}; }
   a.pilot = true;
-  if (S.wave >= 5) a.wave5 = true;
-  if (S.wave >= 10) a.wave10 = true;
+  if (S.level >= 5) a.wave5 = true;
+  if (S.level >= 10) a.wave10 = true;
   if (S.score >= 5000) a.score5000 = true;
   if (S.novas >= 3) a.nova3 = true;
   if (S.bossKills > 0) a.warden = true;
@@ -672,37 +692,50 @@ const UPS = {
   magnet: { name: 'Shard Magnet',    ic: 'U',  max: 2, desc: () => 'Pull pink shards in from much further away.' },
   nova:   { name: 'Nova Capacitor',  ic: '✦',  max: 2, desc: () => 'Your Nova bomb charges 40% faster.' },
 };
+const EXTRA = {
+  repair: { name: 'Field Repair', ic: '♥', max: 1, desc: () => 'Repair your hull to full.' },
+  cache:  { name: 'Score Cache',  ic: '$', max: 1, desc: () => 'Bank a score bonus for this level.' },
+  charge: { name: 'Full Charge',  ic: '✦', max: 1, desc: () => 'Start the next wave with a full Nova bomb.' },
+};
 
 /* ================= state ================= */
 let mode = 'menu', S = null, last = performance.now();
 function newGame() {
   S = {
-    t: 0, wt: 0, score: 0, shown: 0, hull: 3, maxHull: 3, wave: 0, rest: 0, waveDone: false, queue: [],
+    t: 0, wt: 0, score: 0, shown: 0, hull: 3, maxHull: 3, level: 1, wave: 0, won: false, rest: 0, waveDone: false, queue: [],
     px: GW / 2, py: maxY() - 40, vx: 0, vy: 0, bank: 0, dashT: 0, dashCD: 0, dvx: 0, dvy: 0, inv: 1.2, fireCD: 0, missileCD: 1.5, shotN: 0, muzzle: 0,
     nova: 0, novaT: 0, combo: 0, comboT: 0, mult: 1, bestCombo: 0, kills: 0, novas: 0, bossKills: 0, grazes: 0,
     up: { twin: 0, rapid: 0, power: 0, pierce: 0, homing: 0, drones: 0, hull: 0, magnet: 0, nova: 0 },
     shots: [], missiles: [], enemies: [], ebul: [], drops: [], parts: [], smoke: [], rings: [], texts: [], ghosts: [], drones: [],
     boss: null, hitstop: 0, shake: 0, flash: 0, flashCol: '255,40,80', slow: 1, warp: 4, dead: false,
   };
-  nextWave();
+  setTheme(1); nextWave();
 }
-const isBossWave = w => w % 5 === 0;
-const bulletSpeed = () => 175 * (1 + Math.min(.6, (S.wave - 1) * .04));
+const MAX_LEVEL = 30;
+const bulletSpeed = () => 170 * (1 + Math.min(1.1, (S.level - 1) * .038));
+const fireMul = () => Math.max(.38, 1 - (S.level - 1) * .022);
 const novaRate = () => 1 + S.up.nova * .4;
 function nextWave() {
-  S.wave++; S.wt = 0; S.rest = 0; S.waveDone = false; S.warp = 3.2;
-  if (isBossWave(S.wave)) { S.queue = [{ at: 2.2, type: 'boss' }]; toast('Wave ' + S.wave, 'Warning · boss incoming'); sfx.wave(); }
-  else { S.queue = buildWave(); toast('Wave ' + S.wave, S.wave === 1 ? 'Clear the sky' : 'Incoming'); sfx.wave(); }
+  S.wave++; S.wt = 0; S.rest = 0; S.waveDone = false; S.warp = Math.max(S.warp, 3.2);
+  if (S.wave === 3) { S.queue = [{ at: 2.2, type: 'boss' }]; toast(`Level ${S.level} · Boss`, 'Warning · the Warden is coming'); sfx.wave(); }
+  else { S.queue = buildWave(); if (S.wave === 1) toast('Level ' + S.level, themeName(S.level)); else toast(`Level ${S.level} · Wave 2`, 'Incoming'); sfx.wave(); }
+}
+function nextLevel() {
+  S.level++; S.wave = 0; S.warp = 9; S.flash = .7; S.flashCol = '255,255,255';
+  setTheme(S.level); nextWave();
 }
 function buildWave() {
-  const w = S.wave, q = [], n = 6 + Math.min(10, w * 1.5 | 0);
+  const w = S.level, q = [], n = 5 + Math.min(13, Math.floor(w * .55)) + S.wave;
   let t = 1.6;
   const add = (d, type, x, o = {}) => q.push({ at: t + d, type, x, o });
   const forms = ['line', 'line', 'vee'];
-  if (w >= 2) forms.push('divers', 'gunship');
+  forms.push('divers');
+  if (w >= 2) forms.push('gunship');
   if (w >= 3) forms.push('spinner', 'divers');
   if (w >= 4) forms.push('heavy', 'gunship');
-  if (w >= 6) forms.push('spinner', 'heavy', 'swarm');
+  if (w >= 6) forms.push('spinner', 'swarm');
+  if (w >= 10) forms.push('heavy', 'gunship', 'spinner');
+  if (w >= 18) forms.push('heavy', 'swarm');
   for (let i = 0; i < n; i++) {
     const f = i === 0 ? 'line' : pick(forms);
     if (f === 'line') { const x = rnd(90, GW - 90), amp = rnd(30, 80), ph = rnd(0, TAU); for (let j = 0; j < 5; j++) add(j * .22, 'dart', x, { amp, ph, f: 2.2 }); t += 1.4; }
@@ -712,7 +745,7 @@ function buildWave() {
     else if (f === 'spinner') { add(0, 'spinner', rnd(100, GW - 100)); t += 2.4; }
     else if (f === 'heavy') { add(0, 'heavy', rnd(130, GW - 130)); t += 3.4; }
     else { for (let j = 0; j < 8; j++) add(j * .12, 'dart', rnd(40, GW - 40), { amp: rnd(10, 40), ph: rnd(0, TAU), f: 3 }); t += 1.8; }
-    t += Math.max(.3, 1 - w * .05);
+    t += Math.max(.2, 1 - w * .03);
   }
   return q.sort((a, b) => a.at - b.at);
 }
@@ -727,7 +760,7 @@ const TYPES = {
 };
 function spawn(type, x, o = {}) {
   if (type === 'boss') { spawnBoss(); return; }
-  const T = TYPES[type], sc = 1 + (S.wave - 1) * .12;
+  const T = TYPES[type], sc = 1 + (S.level - 1) * .15 + (S.wave - 1) * .05;
   const e = { type, x, x0: x, y: type === 'heavy' ? -70 : -40, vx: 0, vy: 0, hp: T.hp * sc, max: T.hp * sc, r: T.r, t: 0, fl: 0, fire: rnd(.6, 1.6), rot: 0, id: ++uid, ...o };
   if (type === 'gunship' || type === 'spinner') e.ty = rnd(90, Math.min(260, GH * .34));
   if (type === 'heavy') e.ty = rnd(120, Math.min(210, GH * .3));
@@ -743,7 +776,7 @@ function fan(x, y, n, spread, sp, col, kind) { const a0 = aimAng(x, y); for (let
 function ring(x, y, n, off, sp, col, kind) { for (let i = 0; i < n; i++) eShot(x, y, off + i / n * TAU, sp, col, kind); once('esh', 60, sfx.eshot); }
 
 function updateEnemies(dt) {
-  const w = S.wave, bs = bulletSpeed();
+  const w = S.level, bs = bulletSpeed(), fm = fireMul();
   for (const e of S.enemies) {
     if (e.dead) continue;
     e.t += dt; if (e.fl > 0) e.fl -= dt;
@@ -752,9 +785,9 @@ function updateEnemies(dt) {
       e.y += (150 + w * 5) * dt;
       const nx = e.x0 + Math.sin(e.t * (e.f || 2.2) + (e.ph || 0)) * (e.amp || 0);
       e.vx = (nx - e.x) / dt; e.x = nx; e.rot = clamp(-e.vx * .0025, -.5, .5);
-      if (w >= 3 && onScreen) { e.fire -= dt; if (e.fire <= 0) { e.fire = rnd(2.4, 4.4); if (Math.random() < .3 + w * .03) fan(e.x, e.y + 12, 1, 0, bs * .8, '#ff4a4a', 'orb'); } }
+      if (onScreen) { e.fire -= dt; if (e.fire <= 0) { e.fire = rnd(1.3, 2.3) * fm; fan(e.x, e.y + 12, w >= 12 ? 3 : 1, .35, bs * .8, '#ff4a4a', 'orb'); } }
     } else if (e.type === 'diver') {
-      if (!e.dive) { e.vx = 0; e.vy = 220; if (e.y > e.dy) { e.dive = true; e.dd = 0; if (w >= 4) fan(e.x, e.y + 14, 3, .5, bs, '#c38bff', 'orb'); } }
+      if (!e.dive) { e.vx = 0; e.vy = 220; if (e.y > e.dy) { e.dive = true; e.dd = 0; fan(e.x, e.y + 14, w >= 8 ? 5 : 3, .6, bs, '#c38bff', 'orb'); } }
       else {
         e.dd += dt; const sp = Math.min(560, 220 + e.dd * 520);
         if (e.dd < .55 && !S.dead) { const a = Math.atan2(S.py - e.y, S.px - e.x), cur = Math.atan2(e.vy, e.vx), na = cur + clamp(angDiff(a, cur), -4 * dt, 4 * dt); e.vx = Math.cos(na) * sp; e.vy = Math.sin(na) * sp; }
@@ -766,7 +799,7 @@ function updateEnemies(dt) {
         e.y += (e.ty - e.y) * Math.min(1, dt * 1.6); e.x = clamp(e.x0 + Math.sin(e.t * .9) * 70, 50, GW - 50);
         e.fire -= dt;
         if (e.fire <= 0 && e.y > 30) {
-          e.fire = Math.max(1, 1.9 - w * .05);
+          e.fire = 1.6 * fm;
           for (const s of [-1, 1]) { const gx = e.x + s * 36, gy = e.y + 26, a = aimAng(gx, gy); for (const m of [1.25, 1.08, .92]) eShot(gx, gy, a, bs * m, '#ffa040', 'needle'); }
           once('esh', 60, sfx.eshot);
         }
@@ -775,16 +808,16 @@ function updateEnemies(dt) {
       if (e.t < 11) {
         e.y += (e.ty - e.y) * Math.min(1, dt * 1.4); e.x += Math.sin(e.t * .7) * 30 * dt;
         e.fire -= dt;
-        if (e.fire <= 0 && e.y > 30) { e.fire = Math.max(1.2, 2.2 - w * .06); e.spin = (e.spin || 0) + .3; ring(e.x, e.y, 10 + Math.min(8, w), e.spin, bs * .72, '#c38bff', 'orb'); }
+        if (e.fire <= 0 && e.y > 30) { e.fire = 1.9 * fm; e.spin = (e.spin || 0) + .3; ring(e.x, e.y, 10 + Math.min(14, w), e.spin, bs * .72, '#c38bff', 'orb'); }
       } else e.y -= 140 * dt;
       e.rot = e.t * 1.6;
     } else if (e.type === 'heavy') {
       if (e.y < e.ty) e.y += Math.max(20, (e.ty - e.y) * .9) * dt; else e.y += (e.t > 16 ? 90 : 7) * dt;
       e.x = clamp(e.x0 + Math.sin(e.t * .5) * 40, 70, GW - 70);
       e.fire -= dt;
-      if (e.fire <= 0 && e.y > 20) { e.fire = Math.max(1.6, 2.7 - w * .06); fan(e.x, e.y + 20, 7, .95, bs * 1.1, '#ff4a4a', 'needle'); }
+      if (e.fire <= 0 && e.y > 20) { e.fire = 2.4 * fm; fan(e.x, e.y + 20, 7 + Math.min(6, w / 4 | 0), .95, bs * 1.1, '#ff4a4a', 'needle'); }
       e.side = (e.side || 0) - dt;
-      if (e.side <= 0 && e.y > 20) { e.side = .85; for (const s of [-1, 1]) eShot(e.x + s * 50, e.y + 36, Math.PI / 2 + s * .12, bs * .9, '#ffa040', 'orb'); }
+      if (e.side <= 0 && e.y > 20) { e.side = .85 * fm; for (const s of [-1, 1]) eShot(e.x + s * 50, e.y + 36, Math.PI / 2 + s * .12, bs * .9, '#ffa040', 'orb'); }
     }
     if (!S.dead && !invulnerable() && e.y > 0) {
       const dx = e.x - S.px, dy = e.y - S.py, rr2 = e.r * .72 + 7;
@@ -814,14 +847,14 @@ function kill(e) {
 
 /* ================= boss ================= */
 function spawnBoss() {
-  const lvl = S.wave / 5, hp = 2200 * lvl + 700 * lvl * lvl;
+  const lvl = S.level, hp = 900 + lvl * 400 + lvl * lvl * 30;
   S.boss = {
     x: GW / 2, y: -140, ty: Math.min(170, GH * .24), t: 0, hp, max: hp, lvl, fl: 0, pat: 0, patT: 0, cd: 1, spin: 0, enraged: false, dying: 0,
-    turrets: [-84, 84].map(dx => ({ dx, dy: 14, hp: 300 * lvl, max: 300 * lvl, fl: 0, a: Math.PI / 2, cd: rnd(.6, 1.2) })),
+    turrets: [-84, 84].map(dx => ({ dx, dy: 14, hp: 120 + lvl * 50, max: 120 + lvl * 50, fl: 0, a: Math.PI / 2, cd: rnd(.6, 1.2) })),
   };
   toast('Warning', 'Break the turrets to expose the core'); sfx.boss(); S.warp = 5; S.shake = 10;
   document.body.classList.add('boss'); $('bossbar').classList.add('on'); $('bossHp').style.width = '100%';
-  $('bossName').textContent = lvl > 1 ? `The Warden · Mk ${lvl}` : 'The Warden';
+  $('bossName').textContent = `The Warden · Level ${lvl}`;
 }
 const coreExposed = b => b.turrets.every(t => t.hp <= 0);
 function bossHit(x, y, dmg) {
@@ -858,13 +891,13 @@ function updateBoss(dt) {
   if (b.t < 2.6) return;
   const bs = bulletSpeed(), en = b.hp < b.max * .5;
   if (en && !b.enraged) { b.enraged = true; toast('Enraged', 'The Warden is breaking'); S.flash = .4; S.flashCol = '255,40,80'; S.shake = 14; sfx.boss(); }
-  const sp = en ? .72 : 1, cx = b.x, cy = b.y + 8;
-  b.patT += dt; if (b.patT > 5.5) { b.patT = 0; b.pat = (b.pat + 1) % 4; b.cd = .7; }
+  const sp = (en ? .72 : 1) * Math.max(.55, 1 - (b.lvl - 1) * .016), cx = b.x, cy = b.y + 8, np = Math.min(4, 2 + Math.floor((b.lvl - 1) / 2));
+  b.patT += dt; if (b.patT > 5.5) { b.patT = 0; b.pat = (b.pat + 1) % np; b.cd = .7; }
   b.cd -= dt;
   if (b.cd <= 0) {
-    if (b.pat === 0) { const arms = b.lvl > 1 || en ? 3 : 2; for (let i = 0; i < arms; i++) eShot(cx, cy, b.spin + i / arms * TAU, bs * .85, '#ff4a4a', 'orb'); b.spin += .21; b.cd = .085 * sp + .03; once('esh', 90, sfx.eshot); }
+    if (b.pat === 0) { const arms = 2 + (en ? 1 : 0) + Math.floor(b.lvl / 8); for (let i = 0; i < arms; i++) eShot(cx, cy, b.spin + i / arms * TAU, bs * .85, '#ff4a4a', 'orb'); b.spin += .21; b.cd = .085 * sp + .03; once('esh', 90, sfx.eshot); }
     else if (b.pat === 1) { fan(cx, cy + 22, en ? 11 : 9, 1.25, bs * 1.25, '#ffa040', 'needle'); b.cd = 1.1 * sp; }
-    else if (b.pat === 2) { ring(cx, cy, 20 + b.lvl * 4, b.spin, bs * .8, '#c38bff', 'orb'); b.spin += .13; b.cd = .64 * sp; }
+    else if (b.pat === 2) { ring(cx, cy, 18 + Math.min(20, b.lvl), b.spin, bs * .8, '#c38bff', 'orb'); b.spin += .13; b.cd = .64 * sp; }
     else { for (const s of [-1, 1]) eShot(cx + s * rnd(40, 140), cy + 30, Math.PI / 2 + rnd(-.25, .25), bs * rnd(.9, 1.3), '#ff4a4a', 'needle'); b.cd = .1 * sp; once('esh', 90, sfx.eshot); }
   }
   for (const t of b.turrets) {
@@ -877,14 +910,15 @@ function updateBoss(dt) {
   if (!S.dead && !invulnerable() && ((S.px - b.x) / 128) ** 2 + ((S.py - b.y) / 70) ** 2 < 1) hurt();
 }
 function finishBoss() {
-  const b = S.boss, bonus = 5000 * b.lvl * S.mult;
+  const b = S.boss, bonus = 2000 * b.lvl * S.mult;
   boom(b.x, b.y, 4.5, '#ff3b7a'); boom(b.x - 80, b.y, 2.4, '#ffa040'); boom(b.x + 80, b.y, 2.4, '#ffa040');
   S.flash = 1; S.flashCol = '255,255,255'; S.shake = 34; S.hitstop = .15; S.warp = 3;
   for (let i = 0; i < 40; i++) drop('shard', b.x + rnd(-120, 120), b.y + rnd(-50, 50));
   drop('repair', b.x, b.y + 20);
   S.score += bonus; floatText(b.x, b.y, '+' + fmt(bonus), '#fff', 40);
   S.bossKills++; S.boss = null; document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
-  toast('Warden down', '+' + fmt(bonus));
+  toast(b.lvl >= MAX_LEVEL ? 'Vortex cleared' : `Level ${b.lvl} complete`, '+' + fmt(bonus));
+  if (b.lvl >= MAX_LEVEL) { S.won = true; setTimeout(() => { if (S && mode === 'play') gameOver(); }, 2600); }
 }
 
 /* ================= effects ================= */
@@ -947,7 +981,7 @@ function nova() {
   S.rings.push({ x: S.px, y: S.py, r: 20, vr: 1500, l: .9, ml: .9, col: '255,255,255', w: 12 }, { x: S.px, y: S.py, r: 10, vr: 1000, l: 1, ml: 1, col: '255,59,122', w: 26 });
   let n = 0;
   for (const b of S.ebul) { b.dead = true; if (n++ < 70) drop('shard', b.x, b.y); else spark(b.x, b.y, b.col, 1, 120); }
-  for (const e of S.enemies) if (e.y > -20 && !e.dead) hitEnemy(e, 45 + S.wave * 5);
+  for (const e of S.enemies) if (e.y > -20 && !e.dead) hitEnemy(e, 45 + S.level * 8);
   if (S.boss && !S.boss.dying) {
     for (const t of S.boss.turrets) if (t.hp > 0) { t.hp -= t.max * .3; t.fl = .1; if (t.hp <= 0) turretDown(t); }
     damageBoss(S.boss.max * .05);
@@ -1106,9 +1140,9 @@ function update(dt) {
   if (!S.waveDone && !S.dead && !S.queue.length && !S.enemies.length && !S.boss && mode === 'play') {
     S.rest += dt;
     if (S.rest > 1.1) {
-      S.waveDone = true; S.score += S.wave * 150;
+      S.waveDone = true; S.score += S.level * 150;
       for (const d of S.drops) d.pull = true;
-      setTimeout(() => { if (S && mode === 'play' && !S.dead) offerUpgrades(); }, 800);
+      setTimeout(() => { if (S && mode === 'play' && !S.dead && !S.won) offerUpgrades(); }, 800);
     }
   }
   updateHud();
@@ -1172,12 +1206,13 @@ function togglePause() {
 let offers = [];
 function offerUpgrades() {
   mode = 'upgrade'; document.body.classList.remove('playing');
-  const pool = Object.keys(UPS).filter(k => S.up[k] < UPS[k].max);
+  const pool = Object.keys(UPS).filter(k => S.up[k] < UPS[k].max), extra = Object.keys(EXTRA);
   offers = [];
   while (offers.length < 3 && pool.length) offers.push(pool.splice(Math.random() * pool.length | 0, 1)[0]);
-  $('upKick').textContent = `Wave ${S.wave} cleared · +${fmt(S.wave * 150)} bonus`;
+  while (offers.length < 3) offers.push(extra.shift());
+  $('upKick').textContent = S.wave === 3 ? `Level ${S.level} complete · next: ${themeName(S.level + 1)}` : `Level ${S.level} · wave ${S.wave} cleared`;
   $('ups').innerHTML = offers.map((k, i) => {
-    const u = UPS[k], l = S.up[k];
+    const u = UPS[k] || EXTRA[k], l = S.up[k] || 0;
     const lv = Array.from({ length: u.max }, (_, j) => `<i class="${j < l ? 'on' : j === l ? 'nx' : ''}"></i>`).join('');
     return `<button class="up" type="button" data-i="${i}"><span class="k">${isTouch ? '' : i + 1}</span><span class="ic">${u.ic}</span><h4>${u.name}</h4><p>${u.desc(l)}</p><span class="lv">${lv}</span></button>`;
   }).join('');
@@ -1187,23 +1222,27 @@ function offerUpgrades() {
 $('ups').addEventListener('click', e => { const b = e.target.closest('.up'); if (b) chooseUp(+b.dataset.i); });
 function chooseUp(i) {
   const k = offers[i]; if (mode !== 'upgrade' || !k) return;
-  S.up[k]++;
+  if (UPS[k]) S.up[k]++;
   if (k === 'hull') { S.maxHull++; S.hull = Math.min(S.maxHull, S.hull + 1); }
+  if (k === 'repair') S.hull = S.maxHull;
+  if (k === 'cache') S.score += 3000 * S.level;
+  if (k === 'charge') S.nova = 1;
   sfx.up(); show('upScr', false); mode = 'play'; last = performance.now(); pointer.on = false;
   document.body.classList.add('playing');
-  setTimeout(() => { if (S && mode === 'play' && !S.dead) nextWave(); }, 500);
+  const lvlUp = S.wave === 3;
+  setTimeout(() => { if (S && mode === 'play' && !S.dead) { if (lvlUp) nextLevel(); else nextWave(); } }, 500);
 }
 function gameOver() {
   mode = 'over'; Music.stop(); saveAchievements();
   const prevBest = (loadScores()[0] || { s: 0 }).s;
-  const rank = saveScore(S.score, S.wave);
+  const rank = saveScore(S.score, S.level);
   $('final').textContent = fmt(S.score);
-  $('overKick').textContent = `Run over · reached wave ${S.wave}`;
+  $('overKick').textContent = S.won ? `All ${MAX_LEVEL} levels cleared` : `Run over · reached level ${S.level}`;
   const isBest = S.score > prevBest && S.score > 0;
   $('bestLine').textContent = isBest ? 'New personal best' : `Personal best ${fmt(Math.max(prevBest, S.score))}`;
   $('bestLine').classList.toggle('new', isBest);
-  $('stats').innerHTML = `<div><b>${fmt(S.kills)}</b>Kills</div><div><b>x${S.bestCombo}</b>Best combo</div><div><b>${S.bossKills}</b>Wardens</div>`;
-  const text = `I scored ${fmt(S.score)} and reached wave ${S.wave} in Core Defense by @vortyxhq. Can you beat it?`;
+  $('stats').innerHTML = `<div><b>${fmt(S.kills)}</b>Kills</div><div><b>x${S.bestCombo}</b>Best combo</div><div><b>${S.bossKills}</b>Bosses</div>`;
+  const text = S.won ? `I cleared all ${MAX_LEVEL} levels of Core Defense by @vortyxhq with ${fmt(S.score)} points. Can you beat it?` : `I scored ${fmt(S.score)} and reached level ${S.level} in Core Defense by @vortyxhq. Can you beat it?`;
   $('shareBtn').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://vortyxwebsite.github.io/vortyx/game.html');
   renderBoard($('board2'), rank);
   setPlaying(false); document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
@@ -1225,8 +1264,8 @@ const SKINS = {
 let skin = localStorage.getItem('vx-core-skin') || 'base';
 const ITEMS = [
   { id: 1, key: 'pilot',     name: 'Pilot Badge',   kind: 'Badge · soulbound', req: 'Finish your first run' },
-  { id: 2, key: 'wave5',     name: 'Wave 5 Badge',  kind: 'Badge · soulbound', req: 'Reach wave 5' },
-  { id: 3, key: 'wave10',    name: 'Wave 10 Badge', kind: 'Badge · soulbound', req: 'Reach wave 10' },
+  { id: 2, key: 'wave5',     name: 'Level 5 Badge',  kind: 'Badge · soulbound', req: 'Reach level 5' },
+  { id: 3, key: 'wave10',    name: 'Level 10 Badge', kind: 'Badge · soulbound', req: 'Reach level 10' },
   { id: 4, key: 'score5000', name: 'Ember Wing',    kind: 'Ship skin · tradable', req: 'Score 5,000 in one run', skin: 'ember' },
   { id: 5, key: 'nova3',     name: 'Void Wing',     kind: 'Ship skin · tradable', req: 'Fire 3 Nova bombs in one run', skin: 'void' },
 ];
@@ -1371,7 +1410,7 @@ const set = (id, v, prop = 'textContent') => { if (hud[id] !== v) { hud[id] = v;
 function updateHud() {
   S.shown += (S.score - S.shown) * .2; if (Math.abs(S.score - S.shown) < 1) S.shown = S.score;
   set('score', fmt(S.shown));
-  set('wave', String(S.wave));
+  set('wave', `${S.level} · ${S.wave === 3 ? 'Boss' : 'Wave ' + S.wave + '/2'}`);
   set('hull', Array.from({ length: S.maxHull }, (_, i) => `<i class="${i < S.hull ? '' : 'off'}"></i>`).join(''), 'innerHTML');
   const ready = S.nova >= 1;
   $('novaBar').style.width = (S.nova * 100).toFixed(1) + '%';
