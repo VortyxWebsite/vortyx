@@ -13,7 +13,7 @@
 | Decimals | 18 |
 | Total supply | 1,000,000,000 $VRTX |
 | Mint function | None after generation (fixed supply) |
-| Launch | With the 5th post on [@vortyxhq](https://x.com/vortyxhq) |
+| Launch | Soon, announced on [@vortyxhq](https://x.com/vortyxhq) |
 | Contract address | **To be announced** in this repository and on [@vortyxhq](https://x.com/vortyxhq) |
 
 ## Allocation
