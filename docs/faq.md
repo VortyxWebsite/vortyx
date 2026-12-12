@@ -16,6 +16,9 @@ Independent and established studios integrate the Vortyx SDK. Vortyx also suppor
 **What is $VRTX?**
 The utility token of the Vortyx network, used for staking, Shardchain blockspace, protocol fees and governance.
 
+**When does $VRTX launch?**
+With the 5th post on our X account, [@vortyxhq](https://x.com/vortyxhq). That post will include the contract address, and the same address will be added to this repository.
+
 **Which network is $VRTX on?**
 Robinhood Chain, an Ethereum Layer 2 designed for tokenised assets.
 

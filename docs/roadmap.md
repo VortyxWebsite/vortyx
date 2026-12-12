@@ -13,7 +13,7 @@
 ## Phase 1: Token launch
 
 - [ ] Final token parameters confirmed in [tokenomics.md](tokenomics.md)
-- [ ] $VRTX token generation on Robinhood Chain
+- [ ] $VRTX launch on Robinhood Chain, announced in the 5th post on [@vortyxhq](https://x.com/vortyxhq)
 - [ ] Contract, vesting and treasury addresses published and verified
 - [ ] Initial liquidity
 - [ ] Quest Hub season 1 with $VRTX rewards

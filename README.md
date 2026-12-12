@@ -144,6 +144,7 @@ Vortyx is organised in three layers that can be adopted independently or togethe
 | Network | Robinhood Chain (Ethereum Layer 2) |
 | Standard | ERC-20 |
 | Total supply | 1,000,000,000 (fixed, no further minting) |
+| Launch | With the 5th post on [@vortyxhq](https://x.com/vortyxhq) |
 | Contract address | Not yet deployed. It will be posted here and on [@vortyxhq](https://x.com/vortyxhq) |
 
 ### Utility
@@ -186,7 +187,7 @@ Full details: [docs/tokenomics.md](docs/tokenomics.md)
   - [x] Lightpaper v0.9
   - [x] Quest Hub public beta design
 - [ ] **Phase 1: Token launch**
-  - [ ] $VRTX token generation on Robinhood Chain
+  - [ ] $VRTX launch on Robinhood Chain with the 5th post on @vortyxhq
   - [ ] Contract published and verified on the block explorer
   - [ ] Initial liquidity and community rewards
 - [ ] **Phase 2: Builders**
