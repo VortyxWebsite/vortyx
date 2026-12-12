@@ -55,7 +55,7 @@
 Our first game is live and free to play in the browser, on desktop and mobile:
 **[vortyxwebsite.github.io/vortyx/game.html](https://vortyxwebsite.github.io/vortyx/game.html)**
 
-A vertical shooter. Fly into the vortex, weave through enemy fire and only the glowing dot in your ship can be hit. After every wave you pick one of three upgrades (spread shot, seeker missiles, wingman drones, piercing rounds and more), so every run plays differently. Dash through danger, graze bullets and collect pink shards to charge a Nova bomb that wipes every enemy shot, and face the Warden every fifth wave: break its two turrets to expose the core. The soundtrack is generated live in the browser.
+A vertical shooter. Fly into the vortex, weave through enemy fire and only the glowing dot in your ship can be hit. After every wave you pick one of three upgrades (spread shot, seeker missiles, wingman drones, piercing rounds and more), so every run plays differently. Dash through danger, graze bullets and collect pink shards to charge a Nova bomb that wipes every enemy shot, and fight through 30 levels. Every level is two waves followed by the Warden: break its two turrets to expose the core and move on. Enemies fire from the start, each level is harder than the last, and every level has its own sky. The soundtrack is generated live in the browser.
 
 Runs unlock **Vortyx Items**: three badges and two ship skins that you can claim to your wallet on the Robinhood Chain testnet and equip in the game. The contract and its tests are in [`contracts/`](contracts/). Testnet items have no monetary value.
 

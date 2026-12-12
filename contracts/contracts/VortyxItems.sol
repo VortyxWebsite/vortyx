@@ -43,8 +43,8 @@ contract VortyxItems is ERC1155, Ownable {
     constructor(string memory baseURI_, address owner_) ERC1155(baseURI_) Ownable(owner_) {
         // Core Defense launch set
         _configure(1, true, true, 0);  // Pilot badge: finish a first run
-        _configure(2, true, true, 0);  // Wave 5 badge
-        _configure(3, true, true, 0);  // Wave 10 badge
+        _configure(2, true, true, 0);  // Level 5 badge
+        _configure(3, true, true, 0);  // Level 10 badge
         _configure(4, true, false, 0); // Ember Wing skin: score 5,000 in one run
         _configure(5, true, false, 0); // Void Wing skin: trigger Overdrive 3 times in one run
     }

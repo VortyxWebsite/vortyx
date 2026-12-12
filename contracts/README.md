@@ -9,8 +9,8 @@ Smart contracts for Vortyx games. Everything here currently targets the **Robinh
 | ID | Item | How to earn it | Transfer |
 |---|---|---|---|
 | 1 | Pilot Badge | Finish a first run | Soulbound |
-| 2 | Wave 5 Badge | Reach wave 5 | Soulbound |
-| 3 | Wave 10 Badge | Reach wave 10 | Soulbound |
+| 2 | Level 5 Badge | Reach level 5 | Soulbound |
+| 3 | Level 10 Badge | Reach level 10 | Soulbound |
 | 4 | Ember Wing (ship skin) | Score 5,000 in one run | Tradable |
 | 5 | Void Wing (ship skin) | Fire 3 Nova bombs in one run | Tradable |
 

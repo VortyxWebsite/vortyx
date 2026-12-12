@@ -5,6 +5,6 @@
 <circle cx="256" cy="256" r="200" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 14" stroke-width="3"/>
 <path d="M256 86 L403 171 L403 341 L256 426 L109 341 L109 171 Z" fill="url(#g)"/><path d="M256 86 L403 171 L403 341 L256 426 L109 341 L109 171 Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" transform="translate(256 256) scale(.86) translate(-256 -256)"/>
 <text x="256" y="300" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="150" fill="#fff">10</text>
-<text x="256" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="5" fill="#fff" fill-opacity=".85">WAVE</text>
+<text x="256" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="5" fill="#fff" fill-opacity=".85">LEVEL</text>
 <text x="256" y="470" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" letter-spacing="6" fill="rgba(255,255,255,.55)">VORTYX ITEMS</text>
 </svg>

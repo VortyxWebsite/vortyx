@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.0] - 2026-12-13
+
+### Changed
+- Core Defense now has 30 levels. Each level is two waves and a Warden boss, and difficulty rises every level.
+- Every enemy fires from level 1, and fire rate, bullet speed and enemy health scale with the level.
+- Each level has its own background colors, nebula and planet.
+- Badges 2 and 3 now unlock at level 5 and level 10.
+
 ## [1.4.0] - 2026-12-13
 
 ### Changed
