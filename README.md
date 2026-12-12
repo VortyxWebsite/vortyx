@@ -251,7 +251,7 @@ Then open <http://localhost:8080>.
 
 - Cinematic preloader and a scroll-driven intro in which the Vortyx mark opens into a window of game worlds
 - Smooth scrolling (Lenis), section-based background colour shifts and film grain
-- Interactive ecosystem tabs, vision cards, publications and partner galleries
+- Interactive ecosystem tabs, vision cards and publications
 - 3D $VRTX coin, token details and FAQ
 - Full pages for documentation, SDK, bridge, apps, grants, quests, careers, privacy and terms
 - A demo developer console that generates test API keys in the browser

@@ -533,31 +533,9 @@ const CARDS = [
   ['Autonomous worlds', '#7a1640', '#ff4f9a', 'globe', 'Persistent, fully onchain worlds whose rules live in open smart contracts and evolve through the governance of the players who inhabit them.'],
 ];
 const POSTS = [
-  { t: 'Vortyx closes strategic round to scale Forge Labs', c: 'News', d: '04 Dec 2026', m: 4, a: ['#3a0d1d', '#ff2e6e', 'vortex'], b: ['Vortyx has closed a strategic funding round to accelerate Forge Labs and bring the Vortyx SDK to general availability.', 'Capital will be deployed across three priorities: expanding the Shardchain engineering team, doubling the Creator Hall grants programme, and building regional player communities across Southeast Asia and Latin America.', 'A detailed allocation report will be published alongside the next quarterly treasury update.'] },
   { t: '$VRTX will launch on Robinhood Chain', c: 'News', d: '18 Nov 2026', m: 5, a: ['#efe9ec', '#ff2e6e', 'ring'], b: ['Vortyx has selected Robinhood Chain, an Ethereum Layer 2 built for tokenised assets, as the home of the $VRTX token.', 'Robinhood Chain gives the network low fees, fast finality and native access to Ethereum liquidity, the foundations real-time game economies need.', 'The token generation event is scheduled for Q1 2027. The official contract address will be published only on verified Vortyx channels; any address shared before then should be treated as a scam.'] },
   { t: 'Introducing $VRTX: tokenomics and launch plan', c: 'Token', d: '06 Nov 2026', m: 6, a: ['#1a1d2a', '#ff4fd8', 'bars'], b: ['$VRTX has a fixed total supply of 1,000,000,000 tokens. No additional tokens can ever be minted.', 'Over a third of the supply is reserved for the community through quests, play rewards and ecosystem incentives. Core contributor and investor allocations are subject to a 12-month cliff and multi-year vesting.', 'At launch, $VRTX will power Shardchain blockspace, staking and governance across every game in the network.'] },
-  { t: 'Q3 2026 treasury report: runway, reserves and grants', c: 'Reports', d: '15 Oct 2026', m: 5, a: ['#0b4a3c', '#d8ff3a', 'hex'], b: ['The treasury closed the quarter with a strengthened stable reserve and a runway well beyond plan.', 'Expenditure was concentrated on core protocol engineering, two independent security audits and the first cohort of Creator Hall grants.', 'Full figures, wallet disclosures and audit summaries are published every quarter.'] },
   { t: 'Inside Shardchains: one execution layer per game session', c: 'Engineering', d: '28 Sep 2026', m: 7, a: ['#4b1a6b', '#7fe3ea', 'orb'], b: ['Shardchains are lightweight execution environments that exist only for as long as a match, raid or session requires.', 'Within a shard, player actions are confirmed instantly and at zero cost. When the session ends, the final state is compressed into a single proof and settled on Robinhood Chain.', 'The result: real-time games can rely on onchain logic without asking players to wait for, or pay for, every action.'] },
-];
-const PARTNERS = ['Northgate Capital', 'Lumen Digital', 'Kairo Ventures', 'Atlas Guild', 'Bitforge', 'Halcyon', 'Sable Fund', 'Orbit DAO', 'Meridian', 'Quanta Labs', 'Driftwood', 'Polaris', 'Ember & Co', 'Nimbus', 'Vantage', 'Tessera', 'Oakline', 'Redshift'];
-const GAMES = [
-  ['Starfall Run', '#0f6d7a', '#d8ff3a', 'grid', 'Live', 'Endless runner', 'Sprint across collapsing star lanes, collect shards and keep every piece of gear you earn from season to season.'],
-  ['Ashen Crown', '#a3164a', '#ff8ab4', 'orb', 'Beta', 'Strategy RPG', 'Restore a fallen house to power in a player-governed kingdom where every castle has a real owner.'],
-  ['Tidebreak', '#1d2a5c', '#7fe3ea', 'hex', 'Live', 'Naval tactics', 'Assemble fleets from modular parts and battle across tide-shifting maps, with every match settled on Shardchains.'],
-  ['Mech Garden', '#3d6b12', '#d8ff3a', 'iso', 'Alpha', 'Cozy builder', 'Cultivate robots like plants, trade seeds with friends and design your own floating island.'],
-  ['Null Arena', '#4b1a6b', '#ff8a5b', 'bars', 'Coming soon', 'Arena shooter', 'Fast-paced 3v3 combat on community-built maps, with creator revenue sharing built into every match.'],
-  ['Glass Kingdom', '#0b4a3c', '#7fe3ea', 'ring', 'Beta', 'Autonomous world', 'A persistent onchain world where the rules themselves can be amended by the players who live there.'],
-  ['Pixel Siege', '#7a1530', '#ffb36b', 'bars', 'Live', 'Tower defense', 'Defend shared fortresses with your guild on player-designed, player-owned maps.'],
-  ['Orbit Riders', '#1d2a5c', '#ff4fd8', 'orb', 'Beta', 'Racing', 'Zero-gravity racing with tradeable, fully upgradeable ships.'],
-  ['Deep Hollow', '#0f3d2a', '#d8ff3a', 'hex', 'Alpha', 'Survival', 'Dig, build and trade in a shared underground world that never resets.'],
-  ['Neon Courier', '#4b1a6b', '#7fe3ea', 'grid', 'Coming soon', 'Action', 'Run deliveries across a cyberpunk metropolis governed by rival player guilds.'],
-];
-const ADV = [
-  ['Mara Ellison', 'Founding Partner, Northgate Capital', 'Leads gaming investments at a research-driven fund and has backed more than forty studios building open, player-owned economies.', '#ff4fd8'],
-  ['Daniel Okafor', 'Co-founder, Atlas Guild', 'Built one of the earliest large-scale player guilds, creating sustainable income for thousands of members across Southeast Asia and Africa.', '#7fe3ea'],
-  ['Rina Takeda', 'CEO, Lumen Digital', 'Former platform lead at a global streaming company, now running a studio focused on onchain multiplayer worlds and creator tooling.', '#ff8a5b'],
-  ['Jonas Varga', 'Head of Growth, Orbit DAO', 'Oversees partnerships, community and token economy design for a player-governed network with millions of monthly players.', '#d8ff3a'],
-  ['Lea Moreau & Sam Hart', 'Managing Directors, Ember & Co', 'Run an advisory firm specialising in Web3 communications and produced an award-winning documentary on play-to-earn communities.', '#ff4fd8'],
 ];
 const ROLES = [
   ['Senior Protocol Engineer', 'Remote · Full-time', 'Forge Labs', 'Design and ship the Shardchain runtime. You have production experience in Rust or Go, have shipped blockchain infrastructure and obsess over latency.'],
@@ -630,29 +608,6 @@ newsRow.addEventListener('scroll', () => requestAnimationFrame(markPost), { pass
 newsRow.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); centerPost(markPost() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); centerPost(markPost() - 1); } });
 dragScroll(newsRow, () => centerPost(markPost()));
 requestAnimationFrame(() => { centerPost(1); setTimeout(markPost, 600); });
-
-/* ================= PARTNERS ================= */
-const glyph = i => `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor">${['<circle cx="12" cy="12" r="9"/>', '<rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/>', '<path d="M12 3L21 20H3Z"/>', '<path d="M3 12h18M12 3v18" stroke-width="4"/>', '<circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/>', '<path d="M4 4h16v6H4zM4 14h16v6H4z"/>'][i % 6]}</svg>`;
-$('#logos').innerHTML = PARTNERS.map((p, i) => `<div class="logo" style="--d:${(i % 6) * .06 + Math.floor(i / 6) * .1}s"><span>${glyph(i)}${p}</span></div>`).join('');
-$('#games').innerHTML = GAMES.map((g, i) => `<button class="logo game" data-open="game" data-i="${i}" style="--d:${(i % 5) * .06 + Math.floor(i / 5) * .1}s">${g[0]}</button>`).join('');
-
-/* ================= ADVISORS ================= */
-const advList = $('#advList'), advCard = $('#advCard');
-let advI = 0, advAuto = true;
-advList.innerHTML = ADV.map(([n, r], i) => `<li><button data-i="${i}">${n}<small>${r}</small></button></li>`).join('');
-const avatar = (name, col) => {
-  const ini = name.split(/\s|&/).filter(Boolean).map(w => w[0]).slice(0, 2).join('');
-  return `<svg viewBox="0 0 200 220"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#3a1a52"/></linearGradient></defs><circle cx="110" cy="80" r="44" fill="url(#av)"/><path d="M30 220C30 150 70 128 110 128S190 150 190 220Z" fill="url(#av)" opacity=".85"/><text x="110" y="92" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="36" fill="#111">${ini}</text></svg>`;
-};
-function showAdv(i) {
-  advI = i;
-  $$('button', advList).forEach((b, j) => b.classList.toggle('on', j === i));
-  const [n, r, dsc, c] = ADV[i];
-  advCard.innerHTML = `<div class="anim"><h3>${n}</h3><p class="role mono">${r}</p><p>${dsc}</p></div><div class="ava anim">${avatar(n, c)}</div>`;
-}
-advList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { advAuto = false; showAdv(+b.dataset.i); } });
-showAdv(0);
-setInterval(() => { if (advAuto && !document.hidden) showAdv((advI + 1) % ADV.length); }, 6000);
 
 /* ================= CONTACT FORM ================= */
 /* Email delivery: paste your Formspree form URL here (e.g. https://formspree.io/f/abcd1234).
@@ -884,7 +839,6 @@ function sheetHTML(type, o) {
     case 'privacy': case 'terms': case 'docs': case 'sdk': case 'bridge': case 'apps': case 'grants': case 'quests': case 'careers': { const pg = PAGES()[type]; return { k: pg.k, t: pg.t, h: pageHTML(pg) }; }
     case 'apikeys': return { k: 'Developer console · demo', t: 'API keys', h: apiKeysHTML() };
     case 'newsletter': return { k: 'Monthly · no spam', t: 'Newsletter', center: true, h: `<p>One email a month with product news, new games on the network and governance votes.</p><form class="inline-form" id="nlForm" novalidate><input id="nlMail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="btn-light" type="submit"><span class="scr-h">Subscribe</span><b>→</b></button></form><p class="mono" id="nlMsg" style="text-transform:none;min-height:1.4em"></p>` };
-    case 'game': { const [t, a, b, k, s, g, dsc] = GAMES[o.i || 0]; return { k: `${g} · ${s}`, t, h: `<div class="art-hero">${art(a, b, k, '0 140 240 120')}</div><p class="lead">${dsc}</p><div class="btn-row"><button class="btn-light" data-video><span class="scr-h">Watch trailer</span><b>▶</b></button><button class="btn-glass" data-open="newsletter"><span class="scr-h">Notify me</span><b>→</b></button></div>` }; }
     case 'card': { const i = o.i || 0, [t, a, b, k, dsc] = CARDS[i]; return { k: `Vision 0${i + 1}`, t, h: `<div class="art-hero">${art(a, b, k, '0 140 240 120')}</div><p class="lead">${dsc}</p><div class="btn-row"><button class="btn-light" data-open="lightpaper" data-sec="lp-stack"><span class="scr-h">Read in lightpaper</span><b>→</b></button>${i < CARDS.length - 1 ? `<button class="btn-glass" data-open="card" data-i="${i + 1}"><span class="scr-h">Next</span><b>→</b></button>` : ''}</div>` }; }
   }
   return { k: '', t: '', h: '' };
