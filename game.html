@@ -613,13 +613,24 @@ function drawFrame() {
 }
 
 /* ================= audio ================= */
-let actx = null, master, sfxBus, musicBus, noiseBuf, muted = localStorage.getItem('vx-core-mute') === '1';
+let actx = null, master, sfxBus, musicBus, noiseBuf, shaper, muted = localStorage.getItem('vx-core-mute') === '1';
 function audio() {
   if (actx) return actx;
   try {
     actx = new (window.AudioContext || window.webkitAudioContext)();
-    master = actx.createGain(); master.gain.value = .9; master.connect(actx.destination);
+    const comp = actx.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .2;
+    comp.connect(actx.destination);
+    master = actx.createGain(); master.gain.value = .9; master.connect(comp);
     sfxBus = actx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
+    // short dark room reverb so explosions have a tail
+    const len = actx.sampleRate * 1.6 | 0, ir = actx.createBuffer(2, len, actx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    const verb = actx.createConvolver(); verb.buffer = ir;
+    const vf = actx.createBiquadFilter(); vf.type = 'lowpass'; vf.frequency.value = 2400;
+    const vg = actx.createGain(); vg.gain.value = .32;
+    sfxBus.connect(verb); verb.connect(vf).connect(vg).connect(master);
+    shaper = actx.createWaveShaper(); const curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 6); } shaper.curve = curve; shaper.connect(sfxBus);
     musicBus = actx.createGain(); musicBus.gain.value = .55; musicBus.connect(master);
     noiseBuf = actx.createBuffer(1, actx.sampleRate * .5, actx.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -641,20 +652,50 @@ function noise(d = .1, v = .1, freq = 3000, type = 'bandpass', when = 0, bus) {
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   s.connect(f).connect(g).connect(bus || sfxBus); s.start(t); s.stop(t + d + .02);
 }
+// layered synth helpers: a pitch sweep and a filtered noise sweep, optionally through distortion
+function osc(f0, f1, d, type, v, when = 0, dist = false) {
+  if (muted || !audio()) return;
+  const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(dist ? shaper : sfxBus); o.start(t); o.stop(t + d + .03);
+}
+function nz(d, v, f0, f1, type = 'lowpass', when = 0, q = 1, dist = false) {
+  if (muted || !audio()) return;
+  const t = actx.currentTime + when, src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  src.buffer = noiseBuf; src.loop = true; src.playbackRate.value = rnd(.85, 1.15);
+  f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  src.connect(f).connect(g).connect(dist ? shaper : sfxBus); src.start(t); src.stop(t + d + .05);
+}
 const sfx = {
-  shoot: () => tone(rnd(820, 900), .05, 'square', .012, .5),
-  hit: () => tone(rnd(380, 460), .04, 'square', .018, .7),
-  kill: () => { tone(160, .14, 'square', .045, .35); noise(.12, .05, 1200); },
-  big: () => { tone(70, .6, 'sawtooth', .08, .4); noise(.5, .14, 500, 'lowpass'); },
-  hurt: () => { tone(90, .5, 'sawtooth', .09, .4); noise(.4, .12, 800, 'lowpass'); },
-  shard: () => tone(rnd(1250, 1400), .06, 'triangle', .03, 1.5),
-  dash: () => { noise(.18, .08, 2500, 'highpass'); tone(300, .15, 'sine', .04, 2.5); },
-  nova: () => { tone(55, 1.2, 'sawtooth', .12, .3); noise(1, .2, 300, 'lowpass'); tone(880, .6, 'sine', .05, .2); },
-  wave: () => { tone(440, .18, 'triangle', .05, 1.5); tone(660, .25, 'triangle', .05, 1.5, .12); },
+  // twin laser: two detuned voices diving in pitch, plus a bright click
+  shoot: () => { const p = rnd(.94, 1.06); osc(1700 * p, 340 * p, .09, 'square', .014); osc(1740 * p, 360 * p, .075, 'sawtooth', .009); nz(.03, .018, 7000, 3500, 'highpass'); },
+  // metallic tick when a bolt connects
+  hit: () => { osc(2400, 1100, .04, 'triangle', .022); nz(.03, .03, 5200, 2600, 'bandpass', 0, 4); },
+  // small explosion: sub thump, crunchy noise falling from bright to dark, sparkle
+  kill: () => { osc(170, 42, .24, 'sine', .3); nz(.36, .13, 4200, 140, 'lowpass', 0, 1, true); nz(.14, .05, 8000, 2500, 'highpass'); osc(90, 50, .12, 'square', .03, 0, true); },
+  // big explosion: deep boom, long distorted roar, debris rattle and a rumbling tail
+  big: () => {
+    osc(95, 26, 1, 'sine', .55); osc(190, 38, .45, 'sawtooth', .07, 0, true);
+    nz(1.4, .3, 2800, 55, 'lowpass', 0, 1, true); nz(.6, .09, 6500, 900, 'bandpass', .02, 1.2);
+    nz(1.1, .1, 700, 60, 'lowpass', .18); for (let i = 0; i < 4; i++) nz(.08, .04, 3000, 1200, 'bandpass', .08 + i * rnd(.05, .11), 3);
+  },
+  // boss destruction: two stacked big blasts and a falling sub drop
+  mega: () => { sfx.big(); setTimeout(() => sfx.big(), 180); osc(60, 20, 2.2, 'sine', .55, .1); nz(2.6, .2, 1800, 40, 'lowpass', .3, 1, true); },
+  hurt: () => { osc(480, 55, .5, 'sawtooth', .11, 0, true); nz(.45, .2, 3200, 180, 'lowpass', 0, 1, true); osc(75, 28, .45, 'sine', .4); osc(1200, 300, .2, 'square', .02); },
+  shard: () => osc(rnd(1300, 1500), rnd(2200, 2600), .07, 'triangle', .03),
+  dash: () => { nz(.24, .09, 1200, 7000, 'bandpass', 0, 1.5); osc(280, 900, .18, 'sine', .05); },
+  // nova: charging whoosh, then the blast and a ringing high tone
+  nova: () => {
+    nz(.35, .12, 300, 7000, 'bandpass', 0, 2); osc(180, 1400, .35, 'sawtooth', .05);
+    osc(75, 22, 1.8, 'sine', .6, .33); nz(2.2, .35, 3500, 45, 'lowpass', .33, 1, true); nz(.8, .12, 8000, 1500, 'highpass', .33); osc(1500, 220, 1.1, 'sine', .06, .33);
+  },
+  wave: () => { osc(330, 660, .2, 'triangle', .05); osc(495, 990, .3, 'triangle', .05, .12); nz(.5, .05, 400, 5000, 'bandpass', 0, 2); },
   up: () => { tone(523, .12, 'triangle', .05); tone(784, .2, 'triangle', .05, 1, .09); tone(1046, .3, 'triangle', .05, 1, .18); },
-  missile: () => noise(.15, .03, 1500, 'bandpass'),
-  boss: () => { tone(55, 1.4, 'sawtooth', .1, 1.5); tone(58, 1.4, 'sawtooth', .08, 1.4); },
-  eshot: () => tone(260, .07, 'sawtooth', .014, .6),
+  missile: () => { nz(.4, .06, 700, 4500, 'bandpass', 0, 3); osc(300, 700, .2, 'sawtooth', .012); },
+  boss: () => { osc(55, 82, 1.5, 'sawtooth', .1, 0, true); osc(58, 87, 1.5, 'sawtooth', .07); nz(1.6, .12, 200, 1200, 'lowpass', 0, 4); },
+  eshot: () => osc(rnd(560, 640), 240, .09, 'sawtooth', .012),
 };
 
 /* one soundtrack per level theme: its own tempo, key, drums, bass line and melodies */
@@ -1078,7 +1119,7 @@ function finishBoss() {
   for (let i = 0; i < 40; i++) drop('shard', b.x + rnd(-120, 120), b.y + rnd(-50, 50));
   drop('repair', b.x, b.y + 20);
   S.score += bonus; floatText(b.x, b.y, '+' + fmt(bonus), '#fff', 40);
-  S.bossKills++; S.boss = null; document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
+  sfx.mega(); S.bossKills++; S.boss = null; document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
   toast(b.lvl >= MAX_LEVEL ? 'Vortex cleared' : `Level ${b.lvl} complete`, '+' + fmt(bonus));
   if (b.lvl >= MAX_LEVEL) { S.won = true; setTimeout(() => { if (S && mode === 'play') gameOver(); }, 2600); }
 }
