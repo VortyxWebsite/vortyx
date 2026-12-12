@@ -107,6 +107,9 @@ body.hide-head::before{opacity:0}
 .f-soc a{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(14,14,16,.28);backdrop-filter:blur(6px);transition:background .3s,border-color .3s,transform .4s var(--ease)}
 .f-soc a:hover{background:#d31c55;border-color:#d31c55;transform:translateY(-2px)}
 .f-soc svg{width:16px;height:16px;fill:#fff}
+.f-soc a.f-play{width:auto;gap:6px;padding:0 14px 0 11px;display:flex;align-items:center;background:#d31c55;border-color:#d31c55;font:700 11px/1 var(--wide);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.f-soc a.f-play:hover{background:#ff6a98;border-color:#ff6a98}
+.f-soc a.f-play svg{width:14px;height:14px}
 body.hide-head .f-soc{opacity:0;transform:translateY(-140%);pointer-events:none}
 body.sheet-on .f-soc{opacity:0;pointer-events:none}
 @media (max-width:860px){.f-soc{right:16px;top:14px}}

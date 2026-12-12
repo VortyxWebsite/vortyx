@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://vortyxwebsite.github.io/vortyx/"><img alt="Website" src="https://img.shields.io/badge/website-live-d31c55"></a>
+  <a href="https://vortyxwebsite.github.io/vortyx/game.html"><img alt="Play Core Defense" src="https://img.shields.io/badge/game-play_now-ff6a98"></a>
   <a href="https://x.com/vortyxhq"><img alt="X" src="https://img.shields.io/badge/X-@vortyxhq-000000?logo=x&logoColor=white"></a>
   <img alt="Token" src="https://img.shields.io/badge/token-%24VRTX-d31c55">
   <img alt="Network" src="https://img.shields.io/badge/network-Robinhood%20Chain-ff6a98">
@@ -48,6 +49,15 @@
 - [Brand assets](#brand-assets)
 - [Disclaimer](#disclaimer)
 - [License](#license)
+
+## Play Core Defense
+
+Our first game is live and free to play in the browser, on desktop and mobile:
+**[vortyxwebsite.github.io/vortyx/game.html](https://vortyxwebsite.github.io/vortyx/game.html)**
+
+Hold the outer ring, shoot into the vortex and stop everything that comes out. Catch pink shards to charge Overdrive. Waves get faster as you go. Scores are saved on your device for now; online leaderboards and wallet sign-in come later.
+
+The game is a single file, [`site/game.html`](site/game.html), written in plain JavaScript with the Canvas API.
 
 ---
 
@@ -210,7 +220,8 @@ vortyx/
 ├── site/                  # Official website (static HTML, CSS and JavaScript)
 │   ├── index.html
 │   ├── style.css
-│   └── main.js
+│   ├── main.js
+│   └── game.html          # Core Defense, the browser game
 ├── docs/                  # Public documentation
 │   ├── lightpaper.md      # Vision, problem, stack and governance
 │   ├── tokenomics.md      # $VRTX supply, allocation, vesting and utility

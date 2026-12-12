@@ -2,6 +2,18 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-12-12
+
+### Added
+- Core Defense, a free browser game (`site/game.html`) with keyboard, mouse and touch controls, waves, combos, Overdrive and local high scores.
+- Play, X and GitHub buttons in the website header.
+
+### Changed
+- $VRTX launch timing is now shown as "Soon".
+
+### Removed
+- Example partner and advisor sections, until real partners are announced.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

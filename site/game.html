@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Core Defense | Vortyx</title>
+<meta name="description" content="Core Defense is a free arcade game from Vortyx. Hold the outer ring and stop everything that comes out of the vortex.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Unbounded:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--pink:#d31c55;--pink2:#ff6a98;--deep:#8e0e35;--bg:#0b0a0f;--mono:'IBM Plex Mono',monospace;--wide:'Unbounded',sans-serif;--disp:'Big Shoulders Display',sans-serif;--sans:'Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:var(--sans);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;z-index:7;pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:700 16px/1 var(--wide);letter-spacing:.06em}
+.brand svg{width:28px;height:28px;filter:drop-shadow(0 2px 8px rgba(211,28,85,.45))}
+.tools{display:flex;gap:8px}
+.icon{width:36px;height:36px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(14,14,16,.4);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+.icon:hover{background:var(--pink);border-color:var(--pink)}
+.icon svg{width:16px;height:16px;fill:#fff}
+.icon[hidden]{display:none}
+.hud{position:fixed;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;z-index:4;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);pointer-events:none;opacity:0;transition:opacity .3s}
+.hud.on{opacity:1}
+.hud b{display:block;font:900 34px/1 var(--disp);letter-spacing:.02em;color:#fff;margin-top:4px}
+.hud .r{text-align:right}
+.hud em{font-style:normal;color:#fff}
+.lives{display:flex;gap:6px;margin-top:8px}
+.lives i{width:11px;height:11px;transform:rotate(45deg);background:var(--pink2);border-radius:2px}
+.lives i.off{background:rgba(255,255,255,.15)}
+.od{width:150px;height:4px;background:rgba(255,255,255,.12);margin:8px 0 0 auto;border-radius:2px;overflow:hidden}
+.od i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--pink),var(--pink2));transition:width .2s}
+.od.live i{background:#fff}
+.screen{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:80px 22px 40px;overflow:auto;background:radial-gradient(circle at 50% 50%,rgba(11,10,15,.4),rgba(11,10,15,.9));transition:opacity .35s,visibility 0s 0s}
+.screen.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+.card{width:min(470px,100%);text-align:center}
+.kicker{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--pink2)}
+h1,h2{font:900 clamp(56px,13vw,104px)/.88 var(--disp);letter-spacing:.01em;margin:12px 0 16px;text-transform:uppercase}
+h2{font-size:clamp(48px,11vw,80px)}
+.card p{color:rgba(255,255,255,.75);line-height:1.55;font-size:15px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0;text-align:left;font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.65)}
+.keys div{border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.keys b{display:block;color:#fff;font-weight:500}
+@media (hover:none){.keys .kb{display:none}}
+@media (hover:hover){.keys .tc{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:190px;height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--pink);color:#fff;font:700 12px var(--wide);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,transform .3s}
+.btn:hover{background:var(--pink2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.board{margin:26px auto 0;width:100%;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.board h3{font:500 11px var(--mono);color:rgba(255,255,255,.5);letter-spacing:.16em;margin-bottom:8px}
+.board ol{list-style:none;border-top:1px solid rgba(255,255,255,.12)}
+.board li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.board li b{color:#fff;font-weight:500}
+.board li.new,.board li.new b{color:var(--pink2)}
+.board .empty{padding:10px 2px;color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.12)}
+.score{font:900 clamp(80px,20vw,130px)/1 var(--disp);margin:6px 0 4px}
+.best{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.best.new{color:var(--pink2)}
+.toast{position:fixed;left:50%;top:20%;transform:translate(-50%,-50%) scale(.9);z-index:5;font:900 clamp(40px,9vw,72px)/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 4px 30px rgba(211,28,85,.8);transition:opacity .35s,transform .5s}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (max-width:640px){.top{padding:14px 16px}.hud{left:16px;right:16px;bottom:16px}.hud b{font-size:28px}.od{width:110px}.keys{grid-template-columns:1fr}.btn{min-width:150px;height:48px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e0e35"/><stop offset=".55" stop-color="#d31c55"/><stop offset="1" stop-color="#ff6a98"/></linearGradient>
+    <g id="mark"><path id="blade" d="M50 6A44 44 0 0 1 93.3 57.6L79.5 55.2A30 30 0 0 0 65 24C50 26 47.6 36.2 44.9 43.9C40 32.7 41.8 17 50 6Z"/><use href="#blade" transform="rotate(120 50 50)"/><use href="#blade" transform="rotate(240 50 50)"/></g>
+  </defs>
+</svg>
+
+<canvas id="c" aria-label="Core Defense game area"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Back to the Vortyx website"><svg viewBox="0 0 100 100"><use href="#mark" fill="url(#gLogo)"/></svg>VORTYX</a>
+  <div class="tools">
+    <button class="icon" id="pauseBtn" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <button class="icon" id="muteBtn" type="button" aria-label="Turn sound off"><svg viewBox="0 0 24 24" id="muteIc"></svg></button>
+  </div>
+</header>
+
+<div class="hud" id="hud" aria-live="off">
+  <div>Score<b id="score">0</b><div class="lives" id="lives"></div></div>
+  <div class="r">Wave <em id="wave">1</em> · Combo <em id="mult">x1</em><div class="od" id="odBox"><i id="od"></i></div></div>
+</div>
+<div class="toast" id="toast" aria-hidden="true"></div>
+
+<section class="screen" id="startScr">
+  <div class="card">
+    <span class="kicker">Vortyx arcade · Free to play</span>
+    <h1>Core<br>Defense</h1>
+    <p>Something keeps pouring out of the vortex. Hold the outer ring, shoot inward and don't let anything slip past you.</p>
+    <div class="keys">
+      <div class="kb"><b>Move</b>← → / A D, or point with the mouse</div>
+      <div class="tc"><b>Move</b>Touch and drag around the ring</div>
+      <div><b>Fire</b>Automatic</div>
+      <div><b>Pink shards</b>Catch them on the ring to charge Overdrive</div>
+      <div class="kb"><b>Pause</b>P or Esc</div>
+    </div>
+    <div class="row">
+      <button class="btn" id="playBtn" type="button">Play</button>
+      <a class="btn ghost" href="index.html">Back to Vortyx</a>
+    </div>
+    <div class="board" id="board1"></div>
+  </div>
+</section>
+
+<section class="screen hide" id="pauseScr">
+  <div class="card">
+    <span class="kicker">Game paused</span>
+    <h2>Paused</h2>
+    <div class="row">
+      <button class="btn" id="resumeBtn" type="button">Resume</button>
+      <button class="btn ghost" id="restartBtn" type="button">Restart</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen hide" id="overScr">
+  <div class="card">
+    <span class="kicker" id="overKick">Run over</span>
+    <div class="score" id="final">0</div>
+    <div class="best" id="bestLine"></div>
+    <div class="row">
+      <button class="btn" id="againBtn" type="button">Play again</button>
+      <a class="btn ghost" id="shareBtn" href="https://x.com/vortyxhq" target="_blank" rel="noopener">Share on X</a>
+    </div>
+    <div class="board" id="board2"></div>
+  </div>
+</section>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const angDiff = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
+const BLADE = new Path2D('M50 6A44 44 0 0 1 93.3 57.6L79.5 55.2A30 30 0 0 0 65 24C50 26 47.6 36.2 44.9 43.9C40 32.7 41.8 17 50 6Z');
+
+/* ---------- canvas ---------- */
+const cv = $('c'), ctx = cv.getContext('2d');
+let W, H, CX, CY, R, K;
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  CX = W / 2; CY = H / 2;
+  R = Math.min(W * .44, H * .36, 360);
+  K = R / 300;
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- sound ---------- */
+let actx = null, muted = localStorage.getItem('vx-core-mute') === '1';
+function tone(f, d = .08, type = 'square', v = .05, slide = 0) {
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), now = actx.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, now);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f * slide), now + d);
+    g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(.0001, now + d);
+    o.connect(g).connect(actx.destination); o.start(now); o.stop(now + d + .02);
+  } catch (e) { /* audio unavailable */ }
+}
+function drawMute() {
+  $('muteIc').innerHTML = muted
+    ? '<path d="M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/>'
+    : '<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.5 6a8.5 8.5 0 0 1 0 12l-1.4-1.4a6.5 6.5 0 0 0 0-9.2z"/>';
+  $('muteBtn').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+}
+$('muteBtn').addEventListener('click', () => { muted = !muted; localStorage.setItem('vx-core-mute', muted ? '1' : '0'); drawMute(); });
+drawMute();
+
+/* ---------- scores (stored on this device only) ---------- */
+const loadScores = () => { try { return JSON.parse(localStorage.getItem('vx-core-scores')) || []; } catch (e) { return []; } };
+function saveScore(s, w) {
+  const list = loadScores(), entry = { s, w, d: Date.now() };
+  list.push(entry); list.sort((a, b) => b.s - a.s);
+  const top = list.slice(0, 5);
+  localStorage.setItem('vx-core-scores', JSON.stringify(top));
+  return top.indexOf(entry);
+}
+function renderBoard(el, hi = -1) {
+  const list = loadScores();
+  const fmt = d => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  el.innerHTML = '<h3>Your best runs · saved on this device</h3>' + (list.length
+    ? '<ol>' + list.map((r, i) => `<li class="${i === hi ? 'new' : ''}"><span>${i + 1}</span><b>${r.s.toLocaleString('en-US')}</b><span>Wave ${r.w} · ${fmt(r.d)}</span></li>`).join('') + '</ol>'
+    : '<div class="empty">No runs yet. Your scores will show up here.</div>');
+}
+
+/* ---------- state ---------- */
+let mode = 'menu', S = null;
+const stars = Array.from({ length: 170 }, () => ({ a: rnd(0, TAU), r: Math.random(), s: rnd(.15, 1) }));
+
+function newGame() {
+  S = { t: 0, score: 0, lives: 3, wave: 0, rest: 0, toSpawn: 0, spawnCD: 0, streak: 0, mult: 1,
+        od: 0, odT: 0, inv: 0, ang: -Math.PI / 2, fireCD: 0, shake: 0,
+        bullets: [], enemies: [], ebul: [], shards: [], parts: [] };
+  nextWave();
+}
+function nextWave() {
+  S.wave++; S.toSpawn = 6 + S.wave * 3; S.spawnCD = 1.3; S.rest = 0;
+  toast('Wave ' + S.wave); tone(330, .3, 'triangle', .06, 2);
+}
+function spawn() {
+  const w = S.wave, roll = Math.random(), sp = 1 + (w - 1) * .07;
+  let type = 'drift';
+  if (w >= 2 && roll < .28) type = 'dash';
+  if (w >= 3 && roll > .8) type = 'gunner';
+  if (w >= 4 && roll > .94) type = 'elite';
+  const e = { type, a: rnd(0, TAU), r: 10, hp: 1, spin: Math.random() < .5 ? -1 : 1, t: 0, hit: 0, size: 11 };
+  if (type === 'drift') { e.vr = rnd(36, 50) * sp; e.va = rnd(.45, .85) * e.spin; }
+  if (type === 'dash') { e.vr = rnd(100, 125) * sp; e.va = 0; e.size = 9; e.wait = rnd(.5, 1); }
+  if (type === 'gunner') { e.vr = 48 * sp; e.va = .3 * e.spin; e.stop = R * rnd(.45, .6); e.fire = rnd(1.2, 2); e.hp = 2; e.size = 13; }
+  if (type === 'elite') { e.vr = 24 * sp; e.va = .55 * e.spin; e.hp = 7; e.size = 19; }
+  e.max = e.hp;
+  S.enemies.push(e);
+}
+const pos = (a, r) => [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+
+function burst(a, r, col, n, sp = 1) {
+  const [x, y] = pos(a, r);
+  for (let i = 0; i < n; i++) { const t = rnd(0, TAU), v = rnd(40, 230) * sp; S.parts.push({ x, y, vx: Math.cos(t) * v, vy: Math.sin(t) * v, l: rnd(.3, .8), m: .8, col }); }
+}
+function kill(e) {
+  e.dead = true; S.streak++;
+  S.mult = Math.min(8, 1 + Math.floor(S.streak / 8));
+  S.score += { drift: 10, dash: 15, gunner: 30, elite: 100 }[e.type] * S.mult;
+  burst(e.a, e.r, e.type === 'elite' ? '#ff6a98' : '#d31c55', e.type === 'elite' ? 34 : 14);
+  tone(e.type === 'elite' ? 90 : 170, e.type === 'elite' ? .35 : .12, 'square', .04, .4);
+  const n = e.type === 'elite' ? 5 : (Math.random() < .4 ? 1 : 0);
+  for (let i = 0; i < n; i++) S.shards.push({ a: e.a + rnd(-.18, .18), r: e.r, v: rnd(20, 60), va: rnd(-.3, .3) });
+  S.shake = Math.max(S.shake, e.type === 'elite' ? 9 : 2);
+}
+function breakStreak() { S.streak = 0; S.mult = 1; }
+function hurt() {
+  if (S.inv > 0) return;
+  S.lives--; S.inv = 2; breakStreak(); S.shake = 14;
+  burst(S.ang, R, '#ffffff', 34, 1.3);
+  tone(80, .45, 'sawtooth', .07, .5);
+  if (navigator.vibrate) navigator.vibrate(120);
+  if (S.lives <= 0) gameOver();
+}
+
+/* ---------- input ---------- */
+const keys = { left: false, right: false };
+const pointer = { on: false, a: 0 };
+const L = ['ArrowLeft', 'KeyA'], Rk = ['ArrowRight', 'KeyD'];
+addEventListener('keydown', e => {
+  if (L.includes(e.code)) { keys.left = true; pointer.on = false; }
+  if (Rk.includes(e.code)) { keys.right = true; pointer.on = false; }
+  if ((e.code === 'KeyP' || e.code === 'Escape') && (mode === 'play' || mode === 'pause')) togglePause();
+  if ((e.code === 'Space' || e.code === 'Enter') && (mode === 'menu' || mode === 'over') && !(e.target instanceof HTMLAnchorElement)) { e.preventDefault(); start(); }
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+});
+addEventListener('keyup', e => { if (L.includes(e.code)) keys.left = false; if (Rk.includes(e.code)) keys.right = false; });
+const aim = e => { pointer.a = Math.atan2(e.clientY - CY, e.clientX - CX); };
+cv.addEventListener('pointerdown', e => { pointer.on = true; aim(e); });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && mode === 'play') { pointer.on = true; aim(e); } else if (pointer.on && e.pointerType !== 'mouse') aim(e); });
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pointer.on = false; });
+addEventListener('pointercancel', () => { pointer.on = false; });
+addEventListener('blur', () => { keys.left = keys.right = false; if (mode === 'play') togglePause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') togglePause(); });
+
+/* ---------- screens ---------- */
+const show = (id, on) => $(id).classList.toggle('hide', !on);
+function start() {
+  newGame(); mode = 'play';
+  show('startScr', false); show('overScr', false); show('pauseScr', false);
+  $('hud').classList.add('on'); $('pauseBtn').hidden = false;
+  tone(520, .15, 'triangle', .05, 1.6);
+}
+function togglePause() {
+  if (mode === 'play') { mode = 'pause'; show('pauseScr', true); }
+  else if (mode === 'pause') { mode = 'play'; show('pauseScr', false); last = performance.now(); }
+}
+function gameOver() {
+  mode = 'over';
+  const prevBest = (loadScores()[0] || { s: 0 }).s;
+  const rank = saveScore(S.score, S.wave);
+  $('final').textContent = S.score.toLocaleString('en-US');
+  $('overKick').textContent = `Run over · reached wave ${S.wave}`;
+  const isBest = S.score > prevBest && S.score > 0;
+  $('bestLine').textContent = isBest ? 'New personal best' : `Personal best ${Math.max(prevBest, S.score).toLocaleString('en-US')}`;
+  $('bestLine').classList.toggle('new', isBest);
+  const text = `I scored ${S.score.toLocaleString('en-US')} and reached wave ${S.wave} in Core Defense by @vortyxhq. Can you beat it?`;
+  $('shareBtn').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://vortyxwebsite.github.io/vortyx/game.html');
+  renderBoard($('board2'), rank);
+  $('hud').classList.remove('on'); $('pauseBtn').hidden = true;
+  setTimeout(() => show('overScr', true), 650);
+}
+$('playBtn').addEventListener('click', start);
+$('againBtn').addEventListener('click', start);
+$('resumeBtn').addEventListener('click', togglePause);
+$('restartBtn').addEventListener('click', start);
+$('pauseBtn').addEventListener('click', togglePause);
+renderBoard($('board1'));
+
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1300); }
+
+/* ---------- HUD ---------- */
+const hudCache = {};
+function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
+function updateHud() {
+  setText('score', S.score.toLocaleString('en-US'));
+  setText('wave', String(S.wave));
+  setText('mult', 'x' + S.mult);
+  const lv = 'L' + S.lives;
+  if (hudCache.lives !== lv) { hudCache.lives = lv; $('lives').innerHTML = [0, 1, 2].map(i => `<i class="${i < S.lives ? '' : 'off'}"></i>`).join(''); }
+  const w = (S.odT > 0 ? S.odT / 8 : S.od) * 100;
+  $('od').style.width = w.toFixed(1) + '%';
+  $('odBox').classList.toggle('live', S.odT > 0);
+}
+
+/* ---------- update ---------- */
+function update(dt) {
+  S.t += dt;
+  const TURN = 4.4;
+  const turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+  if (turn) S.ang += turn * TURN * dt;
+  else if (pointer.on) { const d = angDiff(pointer.a, S.ang); S.ang += Math.sign(d) * Math.min(Math.abs(d), TURN * 1.5 * dt); }
+  S.ang = (S.ang + TAU) % TAU;
+
+  // fire
+  S.fireCD -= dt;
+  if (S.fireCD <= 0) {
+    const od = S.odT > 0;
+    S.fireCD = od ? .085 : .14;
+    for (const s of od ? [-.08, 0, .08] : [0]) S.bullets.push({ a: S.ang + s, r: R - 16 });
+    tone(od ? 1040 : 880, .04, 'sine', .012, .6);
+  }
+  for (const b of S.bullets) b.r -= 640 * K * dt;
+  S.bullets = S.bullets.filter(b => b.r > 16);
+
+  // waves
+  if (S.toSpawn > 0) {
+    S.spawnCD -= dt;
+    if (S.spawnCD <= 0) { spawn(); S.toSpawn--; S.spawnCD = Math.max(.3, 1.1 - S.wave * .07) * rnd(.7, 1.2); }
+  } else if (!S.enemies.length) {
+    S.rest += dt;
+    if (S.rest > 1.2) { S.score += S.wave * 100; nextWave(); }
+  }
+
+  // enemies
+  for (const e of S.enemies) {
+    e.t += dt; if (e.hit > 0) e.hit -= dt;
+    if (e.type === 'dash') e.r += (e.t < e.wait ? 10 : e.vr) * K * dt;
+    else if (e.type === 'gunner') {
+      if (e.r < e.stop) e.r += e.vr * K * dt;
+      else {
+        e.fire -= dt;
+        if (e.fire <= 0) { e.fire = rnd(1.3, 2.2) - Math.min(.6, S.wave * .04); S.ebul.push({ a: e.a, r: e.r, v: (150 + S.wave * 6) * K }); tone(240, .08, 'sawtooth', .02, .7); }
+        if (e.t > 9) e.r += 40 * K * dt;
+      }
+      e.a += e.va * dt;
+    } else { e.r += e.vr * K * dt; e.a += e.va * dt * (1 - e.r / R * .5); }
+  }
+
+  // hits
+  for (const b of S.bullets) {
+    const [bx, by] = pos(b.a, b.r);
+    for (const e of S.enemies) {
+      if (e.dead) continue;
+      const [ex, ey] = pos(e.a, e.r), rr = e.size * K + 6;
+      if ((ex - bx) ** 2 + (ey - by) ** 2 < rr * rr) {
+        b.r = -1; e.hp--; e.hit = .08;
+        if (e.hp <= 0) kill(e); else tone(520, .04, 'square', .015);
+        break;
+      }
+    }
+  }
+
+  // enemies reaching the ring
+  for (const e of S.enemies) {
+    if (e.dead || e.r < R - 4) continue;
+    e.dead = true;
+    if (Math.abs(angDiff(e.a, S.ang)) * R < e.size * K + 18) hurt();
+    else { breakStreak(); burst(e.a, R, 'rgba(255,255,255,.6)', 8, .6); tone(130, .15, 'triangle', .03, .6); }
+  }
+  S.enemies = S.enemies.filter(e => !e.dead);
+
+  // enemy shots
+  for (const p of S.ebul) {
+    p.r += p.v * dt;
+    if (p.r >= R - 6) { p.done = true; if (Math.abs(angDiff(p.a, S.ang)) * R < 15) hurt(); }
+  }
+  S.ebul = S.ebul.filter(p => !p.done);
+
+  // shards
+  for (const s of S.shards) {
+    s.r += s.v * K * dt; s.v += 70 * dt; s.a += s.va * dt;
+    if (s.r >= R - 10) {
+      s.done = true;
+      if (Math.abs(angDiff(s.a, S.ang)) * R < 28) {
+        S.score += 25 * S.mult; S.od = Math.min(1, S.od + .13);
+        tone(1320, .07, 'triangle', .03, 1.5);
+        if (S.od >= 1 && S.odT <= 0) { S.od = 0; S.odT = 8; toast('Overdrive'); tone(440, .4, 'sawtooth', .04, 3); }
+      }
+    }
+  }
+  S.shards = S.shards.filter(s => !s.done);
+
+  if (S.odT > 0) S.odT -= dt;
+  if (S.inv > 0) S.inv -= dt;
+  updateHud();
+}
+
+/* ---------- draw ---------- */
+function draw(now) {
+  const t = now / 1000, playing = mode === 'play';
+  ctx.fillStyle = '#0b0a0f'; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  if (S && S.shake > 0) { ctx.translate(rnd(-S.shake, S.shake) * .5, rnd(-S.shake, S.shake) * .5); if (playing) S.shake = Math.max(0, S.shake - .9); }
+
+  const bg = ctx.createRadialGradient(CX, CY, 0, CX, CY, Math.max(W, H) * .7);
+  bg.addColorStop(0, 'rgba(142,14,53,.55)'); bg.addColorStop(.45, 'rgba(60,10,40,.32)'); bg.addColorStop(1, 'rgba(11,10,15,0)');
+  ctx.fillStyle = bg; ctx.fillRect(-20, -20, W + 40, H + 40);
+
+  // star streaks flowing out of the vortex
+  const speed = playing ? 1 : .35, maxR = Math.hypot(W, H) / 2;
+  for (const s of stars) {
+    if (mode !== 'pause') { s.r += s.s * .0035 * speed * (1 + s.r * 3); if (s.r > 1) { s.r = .02; s.a = rnd(0, TAU); } }
+    const r1 = s.r * maxR, r0 = Math.max(0, r1 - 4 - s.r * 34 * s.s);
+    ctx.strokeStyle = `rgba(255,${150 + s.s * 80 | 0},${190 + s.s * 60 | 0},${.12 + s.r * .6})`;
+    ctx.lineWidth = s.s * 1.6;
+    ctx.beginPath(); ctx.moveTo(...pos(s.a, r0)); ctx.lineTo(...pos(s.a, r1)); ctx.stroke();
+  }
+
+  // spiral arms
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,106,152,.09)';
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    for (let j = 0; j <= 40; j++) { const f = j / 40, [x, y] = pos(i / 6 * TAU + f * 2.2 + t * .25, f * R); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+  }
+
+  // rings
+  const od = S && S.odT > 0;
+  ctx.strokeStyle = od ? 'rgba(255,106,152,.55)' : 'rgba(255,255,255,.16)';
+  ctx.lineWidth = od ? 2 : 1; ctx.setLineDash([2, 8]);
+  ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(211,28,85,.3)';
+  ctx.beginPath(); ctx.arc(CX, CY, R * .5, 0, TAU); ctx.stroke();
+
+  // the core: Vortyx mark
+  const cs = R * .25 / 50;
+  ctx.save(); ctx.translate(CX, CY); ctx.rotate(t * (playing ? .9 : .5)); ctx.scale(cs, cs); ctx.translate(-50, -50);
+  const lg = ctx.createLinearGradient(0, 0, 100, 100);
+  lg.addColorStop(0, '#8e0e35'); lg.addColorStop(.55, '#d31c55'); lg.addColorStop(1, '#ff6a98');
+  ctx.fillStyle = lg; ctx.shadowColor = 'rgba(211,28,85,.85)'; ctx.shadowBlur = 34;
+  for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(50, 50); ctx.rotate(i * TAU / 3); ctx.translate(-50, -50); ctx.fill(BLADE); ctx.restore(); }
+  ctx.restore();
+
+  if (S) drawEntities(t);
+  ctx.restore();
+}
+
+function drawEntities(t) {
+  // shards
+  for (const s of S.shards) {
+    const [x, y] = pos(s.a, s.r);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + s.a);
+    ctx.fillStyle = '#ff6a98'; ctx.shadowColor = '#ff6a98'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(0, -7 * K); ctx.lineTo(4.5 * K, 0); ctx.lineTo(0, 7 * K); ctx.lineTo(-4.5 * K, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // enemies
+  for (const e of S.enemies) {
+    const [x, y] = pos(e.a, e.r), sz = e.size * K * Math.min(1, .35 + e.r / (R * .25));
+    const col = e.hit > 0 ? '#ffffff' : null;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(e.a + Math.PI / 2);
+    if (e.type === 'drift') {
+      ctx.rotate(t * 2.4 * e.spin);
+      ctx.strokeStyle = col || '#ff6a98'; ctx.lineWidth = 2;
+      ctx.strokeRect(-sz * .7, -sz * .7, sz * 1.4, sz * 1.4);
+      ctx.fillStyle = col || '#d31c55'; ctx.fillRect(-sz * .25, -sz * .25, sz * .5, sz * .5);
+    } else if (e.type === 'dash') {
+      const charging = e.t < e.wait;
+      ctx.fillStyle = col || (charging && Math.sin(t * 30) > 0 ? '#ffffff' : '#ffd1df');
+      ctx.beginPath(); ctx.moveTo(0, sz * 1.3); ctx.lineTo(sz * .8, -sz * .8); ctx.lineTo(0, -sz * .35); ctx.lineTo(-sz * .8, -sz * .8); ctx.closePath(); ctx.fill();
+    } else if (e.type === 'gunner') {
+      ctx.strokeStyle = col || '#ffb3c9'; ctx.lineWidth = 2;
+      ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; ctx.lineTo(Math.cos(a) * sz, Math.sin(a) * sz); } ctx.closePath(); ctx.stroke();
+      const warn = e.r >= e.stop && e.fire < .35;
+      ctx.fillStyle = col || (warn ? '#ffffff' : '#d31c55');
+      ctx.beginPath(); ctx.arc(0, 0, sz * (warn ? .5 : .35), 0, TAU); ctx.fill();
+    } else {
+      ctx.rotate(t * 3 * e.spin);
+      const s2 = sz / 46; ctx.scale(s2, s2); ctx.translate(-50, -50);
+      ctx.fillStyle = col || '#ff6a98'; ctx.shadowColor = '#d31c55'; ctx.shadowBlur = 18;
+      for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(50, 50); ctx.rotate(i * TAU / 3); ctx.translate(-50, -50); ctx.fill(BLADE); ctx.restore(); }
+      ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(50, 50, 58, -Math.PI / 2, -Math.PI / 2 + TAU * e.hp / e.max); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // enemy shots
+  ctx.fillStyle = '#ff3b5c';
+  for (const p of S.ebul) { const [x, y] = pos(p.a, p.r); ctx.beginPath(); ctx.arc(x, y, 4 * K + 1, 0, TAU); ctx.fill(); }
+
+  // player shots
+  ctx.strokeStyle = S.odT > 0 ? '#ffffff' : '#ffd1df'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  for (const b of S.bullets) { ctx.beginPath(); ctx.moveTo(...pos(b.a, b.r)); ctx.lineTo(...pos(b.a, b.r + 12 * K)); ctx.stroke(); }
+  ctx.lineCap = 'butt';
+
+  // particles
+  for (const p of S.parts) {
+    if (mode === 'play') { p.x += p.vx / 60; p.y += p.vy / 60; p.vx *= .95; p.vy *= .95; p.l -= 1 / 60; }
+    ctx.globalAlpha = Math.max(0, p.l / p.m); ctx.fillStyle = p.col; ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+  }
+  ctx.globalAlpha = 1;
+  if (mode === 'play') S.parts = S.parts.filter(p => p.l > 0);
+
+  // player ship
+  if (S.lives > 0 && !(S.inv > 0 && Math.sin(t * 40) > 0)) {
+    const [x, y] = pos(S.ang, R), s = 15 * K + 4;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(S.ang - Math.PI / 2);
+    ctx.shadowColor = '#d31c55'; ctx.shadowBlur = 20;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * .85, s * .7); ctx.lineTo(0, s * .3); ctx.lineTo(-s * .85, s * .7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d31c55'; ctx.beginPath(); ctx.moveTo(0, -s * .45); ctx.lineTo(s * .35, s * .35); ctx.lineTo(-s * .35, s * .35); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* ---------- loop ---------- */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.033, (now - last) / 1000); last = now;
+  if (mode === 'play') update(dt);
+  draw(now);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
