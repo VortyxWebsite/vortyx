@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://vortyxwebsite.github.io/vortyx/"><img alt="Website" src="https://img.shields.io/badge/website-live-d31c55"></a>
   <a href="https://x.com/vortyxhq"><img alt="X" src="https://img.shields.io/badge/X-@vortyxhq-000000?logo=x&logoColor=white"></a>
   <img alt="Token" src="https://img.shields.io/badge/token-%24VRTX-d31c55">
   <img alt="Network" src="https://img.shields.io/badge/network-Robinhood%20Chain-ff6a98">
@@ -322,6 +323,7 @@ We welcome issues, ideas and pull requests: from typo fixes in the docs to impro
 
 | Channel | Link |
 |---|---|
+| Website | [vortyxwebsite.github.io/vortyx](https://vortyxwebsite.github.io/vortyx/) |
 | X (Twitter) | [@vortyxhq](https://x.com/vortyxhq) |
 | GitHub | [github.com/VortyxWebsite/vortyx](https://github.com/VortyxWebsite/vortyx) |
 
