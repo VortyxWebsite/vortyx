@@ -45,14 +45,14 @@ The network combines real-time execution infrastructure (**Shardchains**), a cro
 
 ## 4. The Vortyx stack
 
-### 4.1 Forge Labs — infrastructure
+### 4.1 Forge Labs (infrastructure)
 
 - **Shardchains:** short-lived execution environments created for a single match, raid or session. Actions inside a shard are confirmed instantly and at zero cost to the player. At the end of the session the final state is compressed into one proof and settled on Robinhood Chain. See [architecture.md](architecture.md).
 - **Vortyx SDK:** native packages for Unity, Unreal Engine and the web that expose identity, inventory, quests, marketplace and analytics through simple, high-level APIs. See [sdk.md](sdk.md).
 - **Mod Kit:** sanctioned sandboxes in which players remix maps, items and rules, with royalties for original creators enforced by the protocol.
 - **Vortyx Bridge:** moves $VRTX and items between Robinhood Chain and Ethereum mainnet using validity proofs rather than a trusted committee.
 
-### 4.2 Nexion — player applications
+### 4.2 Nexion (player apps)
 
 - **Quest Hub:** discover games and earn rewards for meaningful, server-verified play.
 - **Arena Tactics:** a competitive strategy title that demonstrates Shardchain performance.
@@ -60,7 +60,7 @@ The network combines real-time execution infrastructure (**Shardchains**), a cro
 - **Vortyx Market:** one marketplace for items from every game in the network.
 - **Creator Hall:** a platform to launch, fund and publish games built by independent teams.
 
-### 4.3 Origin — growth
+### 4.3 Origin (growth)
 
 Builder Grants, a Studio Accelerator, a Creator Fund and Research Grants, funded from the ecosystem allocation and approved by governance.
 
@@ -110,6 +110,6 @@ Vortyx is designed so that the network earns from real activity rather than from
 
 ## 9. Conclusion
 
-Games are where hundreds of millions of people already spend their time, effort and money. Vortyx exists to make sure that what players build in those worlds is truly theirs, and that everyone who makes a game better shares in its success.
+People already spend a lot of time and money in games. We want the things they earn there to belong to them, and we want the people who improve a game to get paid for it.
 
 *This lightpaper is not an offer to sell or a solicitation to buy any token. See the disclaimer in the [README](../README.md#disclaimer).*

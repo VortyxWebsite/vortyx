@@ -2,7 +2,7 @@
 
 > Dates are targets, not promises. Progress is tracked in this file and announced on [@vortyxhq](https://x.com/vortyxhq).
 
-## Phase 0 — Foundations ✅
+## Phase 0: Foundations (done)
 
 - [x] Brand identity, logo and visual system
 - [x] Official website with documentation, legal pages and developer console demo
@@ -10,7 +10,7 @@
 - [x] Public GitHub repository
 - [x] Official X account
 
-## Phase 1 — Token launch
+## Phase 1: Token launch
 
 - [ ] Final token parameters confirmed in [tokenomics.md](tokenomics.md)
 - [ ] $VRTX token generation on Robinhood Chain
@@ -18,7 +18,7 @@
 - [ ] Initial liquidity
 - [ ] Quest Hub season 1 with $VRTX rewards
 
-## Phase 2 — Builders
+## Phase 2: Builders
 
 - [ ] Vortyx SDK public testnet (web and Unity)
 - [ ] Developer console with live API keys
@@ -26,7 +26,7 @@
 - [ ] Builder Grants cohort 1
 - [ ] First independent security audit published
 
-## Phase 3 — Open worlds
+## Phase 3: Open worlds
 
 - [ ] Shardchain mainnet
 - [ ] Vortyx Bridge (Robinhood Chain ↔ Ethereum mainnet)
@@ -35,7 +35,7 @@
 - [ ] Vortyx Wallet and Vortyx Market
 - [ ] First fully onchain partner world
 
-## Phase 4 — Community ownership
+## Phase 4: Community ownership
 
 - [ ] Onchain execution of governance proposals
 - [ ] Treasury managed fully by VIPs

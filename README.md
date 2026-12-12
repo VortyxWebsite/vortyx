@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/banner.png" alt="Vortyx — Where play has no edges" width="100%">
+  <img src="brand/banner.png" alt="Vortyx" width="100%">
 </p>
 
 <p align="center">
@@ -9,9 +9,7 @@
 <h1 align="center">Vortyx</h1>
 
 <p align="center">
-  <b>The open network for player-owned games.</b><br>
-  Infrastructure, applications and an economy that let players own what they earn,<br>
-  creators keep what they build, and studios share one growing audience.
+  An open network for games where players own their items and progress.
 </p>
 
 <p align="center">
@@ -60,28 +58,11 @@ For studios, Vortyx provides the rails to ship persistent, onchain economies wit
 
 The network is powered by the **$VRTX** token, which will launch on **Robinhood Chain**, an Ethereum Layer 2 designed for tokenised assets.
 
-<table>
-<tr>
-<td width="33%" valign="top">
+**Players** sign in once and get one wallet and one inventory for every game on the network. Quests reward real play, and whatever you earn stays yours.
 
-### 🎮 For players
-One login, one wallet and one inventory across every game. Earn rewards for meaningful play through **Quests**, keep everything you earn and take it with you.
+**Studios** add the SDK to a Unity, Unreal or web game and get wallets, items, quests, a marketplace and analytics out of the box. Gameplay runs on Shardchains, so players don't pay gas.
 
-</td>
-<td width="33%" valign="top">
-
-### 🛠 For studios
-Drop-in SDK for Unity, Unreal and the web. Wallets, items, quests, marketplaces and analytics in days instead of quarters, with gas-free gameplay on **Shardchains**.
-
-</td>
-<td width="33%" valign="top">
-
-### 🎨 For creators
-Remix maps, items and rules through the **Mod Kit**. Royalties are enforced at protocol level, and the **Creator Hall** funds and publishes independent teams.
-
-</td>
-</tr>
-</table>
+**Creators** can remix maps, items and rules with the Mod Kit. Royalties are enforced by the protocol, and the Creator Hall helps small teams fund and ship their games.
 
 ---
 
@@ -120,7 +101,7 @@ flowchart LR
 
 Vortyx is organised in three layers that can be adopted independently or together.
 
-### 1. Forge Labs — infrastructure
+### 1. Forge Labs (infrastructure)
 
 | Component | Description | Status |
 |---|---|---|
@@ -129,7 +110,7 @@ Vortyx is organised in three layers that can be adopted independently or togethe
 | **Mod Kit** | Sanctioned sandboxes for player-made maps, items and rules, with enforced creator royalties. | Planned |
 | **Vortyx Bridge** | Moves $VRTX and items between Robinhood Chain and Ethereum mainnet using validity proofs. | Planned |
 
-### 2. Nexion — player applications
+### 2. Nexion (player apps)
 
 | App | Description | Status |
 |---|---|---|
@@ -139,7 +120,7 @@ Vortyx is organised in three layers that can be adopted independently or togethe
 | **Vortyx Market** | One marketplace for items from every game in the network. | Planned |
 | **Creator Hall** | Launch, fund and publish games built by independent teams. | Planned |
 
-### 3. Origin — growth
+### 3. Origin (growth)
 
 | Programme | Description |
 |---|---|
@@ -162,14 +143,14 @@ Vortyx is organised in three layers that can be adopted independently or togethe
 | Network | Robinhood Chain (Ethereum Layer 2) |
 | Standard | ERC-20 |
 | Total supply | 1,000,000,000 (fixed, no further minting) |
-| Contract address | **To be announced** — only here and on [@vortyxhq](https://x.com/vortyxhq) |
+| Contract address | Not yet deployed. It will be posted here and on [@vortyxhq](https://x.com/vortyxhq) |
 
 ### Utility
 
-- **Security** — staking secures Shardchains and earns a share of network fees.
-- **Blockspace** — Shardchain sessions and bridge transfers are paid in $VRTX.
-- **Value accrual** — protocol fees from games and marketplaces flow to stakers and the community treasury.
-- **Governance** — holders vote on upgrades, grant budgets and economic parameters.
+- **Security:** staking secures Shardchains and earns a share of network fees.
+- **Blockspace:** Shardchain sessions and bridge transfers are paid in $VRTX.
+- **Value accrual:** protocol fees from games and marketplaces flow to stakers and the community treasury.
+- **Governance:** holders vote on upgrades, grant budgets and economic parameters.
 
 ### Allocation
 
@@ -199,19 +180,19 @@ Full details: [docs/tokenomics.md](docs/tokenomics.md)
 
 ## Roadmap
 
-- [x] **Phase 0 — Foundations**
+- [x] **Phase 0: Foundations**
   - [x] Brand, website and public documentation
   - [x] Lightpaper v0.9
   - [x] Quest Hub public beta design
-- [ ] **Phase 1 — Token launch**
+- [ ] **Phase 1: Token launch**
   - [ ] $VRTX token generation on Robinhood Chain
   - [ ] Contract published and verified on the block explorer
   - [ ] Initial liquidity and community rewards
-- [ ] **Phase 2 — Builders**
+- [ ] **Phase 2: Builders**
   - [ ] Vortyx SDK public testnet
   - [ ] Staking goes live
   - [ ] Builder Grants cohort 1
-- [ ] **Phase 3 — Open worlds**
+- [ ] **Phase 3: Open worlds**
   - [ ] Shardchain mainnet and Vortyx Bridge
   - [ ] Mod Kit and Creator Hall
   - [ ] First fully onchain partner world
@@ -315,7 +296,7 @@ const FORM_ENDPOINT = 'https://formspree.io/f/<your-form-id>';
 
 ## Security
 
-Security is a launch requirement, not an afterthought:
+Before anything goes to mainnet:
 
 - Token and bridge contracts will be **independently audited** before mainnet, and audit reports will be published in this repository.
 - Contracts will be **open source and verified** on the block explorer.
@@ -367,4 +348,4 @@ This repository and the Vortyx website are provided for information purposes onl
 
 The website source code in this repository is released under the [MIT License](LICENSE). The Vortyx name, logo and brand assets are not covered by the licence and may not be used to imply endorsement without permission.
 
-<p align="center"><sub>Built for players, by players · <a href="https://x.com/vortyxhq">@vortyxhq</a></sub></p>
+
