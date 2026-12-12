@@ -55,7 +55,9 @@
 Our first game is live and free to play in the browser, on desktop and mobile:
 **[vortyxwebsite.github.io/vortyx/game.html](https://vortyxwebsite.github.io/vortyx/game.html)**
 
-Hold the outer ring, shoot into the vortex and stop everything that comes out. Catch pink shards to charge Overdrive. Waves get faster as you go. Scores are saved on your device for now; online leaderboards and wallet sign-in come later.
+Hold the outer ring and shoot into the vortex. After every wave you pick one of three upgrades (twin cannons, seeker missiles, guard drones, piercing rounds and more), so every run plays differently. Dash through danger, collect pink shards to charge a screen-clearing Nova bomb, and face the Warden, a boss that guards the core every fifth wave. The soundtrack is generated live in the browser.
+
+Scores are saved on your device for now. Wallet sign-in and onchain items are being built on the Robinhood Chain testnet.
 
 The game is a single file, [`site/game.html`](site/game.html), written in plain JavaScript with the Canvas API.
 

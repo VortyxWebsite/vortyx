@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-12
+
+### Changed
+- Core Defense rebuilt: upgrade picks after every wave, dash, Nova bomb, six enemy types, the Warden boss every fifth wave, combo multiplier, live soundtrack and new effects.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added
