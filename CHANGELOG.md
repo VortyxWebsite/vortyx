@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- `VortyxItems` ERC-1155 contract for the Robinhood Chain testnet, with Hardhat tests (`contracts/`).
+- Items screen in Core Defense: connect a wallet, claim unlocked badges and skins, and equip skins.
+- Browser deploy page (`site/deploy.html`) so the contract is deployed from the owner's own wallet.
+- Item artwork and metadata (`site/items/`).
+
 ## [1.2.0] - 2026-12-12
 
 ### Changed

@@ -57,7 +57,7 @@ Our first game is live and free to play in the browser, on desktop and mobile:
 
 Hold the outer ring and shoot into the vortex. After every wave you pick one of three upgrades (twin cannons, seeker missiles, guard drones, piercing rounds and more), so every run plays differently. Dash through danger, collect pink shards to charge a screen-clearing Nova bomb, and face the Warden, a boss that guards the core every fifth wave. The soundtrack is generated live in the browser.
 
-Scores are saved on your device for now. Wallet sign-in and onchain items are being built on the Robinhood Chain testnet.
+Runs unlock **Vortyx Items**: three badges and two ship skins that you can claim to your wallet on the Robinhood Chain testnet and equip in the game. The contract and its tests are in [`contracts/`](contracts/). Testnet items have no monetary value.
 
 The game is a single file, [`site/game.html`](site/game.html), written in plain JavaScript with the Canvas API.
 
@@ -223,7 +223,11 @@ vortyx/
 │   ├── index.html
 │   ├── style.css
 │   ├── main.js
-│   └── game.html          # Core Defense, the browser game
+│   ├── game.html          # Core Defense, the browser game
+│   ├── deploy.html        # Deploys the items contract from your own wallet
+│   ├── contracts/         # Network config and contract ABI used by the game
+│   └── items/             # Item artwork and metadata
+├── contracts/             # Solidity contracts and Hardhat tests
 ├── docs/                  # Public documentation
 │   ├── lightpaper.md      # Vision, problem, stack and governance
 │   ├── tokenomics.md      # $VRTX supply, allocation, vesting and utility
