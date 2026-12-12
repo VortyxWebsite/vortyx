@@ -103,6 +103,13 @@ body.hide-head .f-logo{opacity:0;transform:translateY(-140%);pointer-events:none
 body::before{transition:opacity .45s}
 body.hide-head::before{opacity:0}
 .f-count{position:fixed;left:30px;bottom:24px;z-index:101;font-size:11px}
+.f-soc{position:fixed;right:40px;top:22px;z-index:101;display:flex;gap:8px;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.f-soc a{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(14,14,16,.28);backdrop-filter:blur(6px);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.f-soc a:hover{background:#d31c55;border-color:#d31c55;transform:translateY(-2px)}
+.f-soc svg{width:16px;height:16px;fill:#fff}
+body.hide-head .f-soc{opacity:0;transform:translateY(-140%);pointer-events:none}
+body.sheet-on .f-soc{opacity:0;pointer-events:none}
+@media (max-width:860px){.f-soc{right:16px;top:14px}}
 .f-prog{position:fixed;right:18px;top:12px;bottom:12px;width:2px;background:rgba(255,255,255,.08);z-index:45}
 .f-prog i{position:absolute;left:0;top:0;width:100%;height:60px;background:rgba(255,255,255,.6);border-radius:2px;will-change:transform}
 
