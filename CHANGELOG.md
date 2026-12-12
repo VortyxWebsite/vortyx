@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] - 2026-12-13
+
+### Changed
+- Core Defense is now a vertical shooter with detailed ships, explosions, a moving nebula background and a two-phase Warden boss with destructible turrets.
+- New enemy types (fighters, divers, gunships, spinners, heavy cruisers) and bullet grazing for extra score.
+- Enemy fire is red, orange and violet so it never looks like your own shots.
+
 ## [1.3.0] - 2026-12-12
 
 ### Added
