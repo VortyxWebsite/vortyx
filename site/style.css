@@ -405,7 +405,8 @@ pre{position:relative;background:#08080a;border:1px solid var(--line);border-rad
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:640px){
-  body::before{height:62px}
+  body::before{height:calc(62px + env(safe-area-inset-top,0px))}
+  .frame .c.tl,.frame .c.tr{display:none}
   .foot-mark{width:min(62vw,260px);margin-top:calc(min(62vw,260px) / -2)}
   #swText{top:0;bottom:0;transform:none;flex-direction:column;justify-content:space-between;align-items:center;padding:17vh 20px;font-size:18px;text-align:center}
   .hud-slashes{right:24px;bottom:24px;width:80px}
@@ -493,4 +494,13 @@ body.sheet-on .f-logo,body.sheet-on .f-count{opacity:0;pointer-events:none}
   .dtable td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:0;border:0;overflow-wrap:anywhere}
   .dtable td::before{content:attr(data-l);font:500 10px/1.8 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
   .dtable td:first-child{font-size:15px}
+}
+
+/* phones: the top bar stays in place while scrolling, so nothing shows through under the status bar */
+@media (max-width:860px){
+  .f-logo{top:calc(16px + env(safe-area-inset-top,0px))}
+  .f-soc{top:calc(14px + env(safe-area-inset-top,0px))}
+  body.hide-head .f-logo,body.hide-head .f-soc{opacity:1;transform:none;pointer-events:auto}
+  body.scrolled.hide-head::before{opacity:1;transform:none}
+  body.sheet-on .f-logo,body.sheet-on .f-soc{opacity:0;pointer-events:none}
 }
