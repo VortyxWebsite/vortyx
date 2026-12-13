@@ -253,6 +253,7 @@ function frame(now) {
   if (loaded) pctEl.textContent = p < .3 && statusTxt ? statusTxt : Math.round(sp * 99);
   if (Math.abs(y - lastY) > 4) { document.body.classList.toggle('hide-head', y > lastY && y > 80); lastY = y; }
   if (y < 20) document.body.classList.remove('hide-head');
+  document.body.classList.toggle('scrolled', y > 40);
   const hudOut = 1 - clamp(p / .3);
   codeEl.style.opacity = code2El.style.opacity = slashEl.style.opacity = hudOut;
   progBar.style.transform = `translateY(${sp * (progBar.parentElement.clientHeight - 60)}px)`;
