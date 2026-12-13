@@ -1,8 +1,8 @@
 {
   "name": "Void Wing",
   "description": "Ship skin for Core Defense. Earned by triggering Overdrive three times in a single run. Vortyx Items are testnet collectibles and have no monetary value.",
-  "image": "https://vortyxwebsite.github.io/vortyx/items/5.svg",
-  "external_url": "https://vortyxwebsite.github.io/vortyx/game.html",
+  "image": "https://vortyx.app/items/5.svg",
+  "external_url": "https://vortyx.app/game.html",
   "attributes": [
     {
       "trait_type": "Game",

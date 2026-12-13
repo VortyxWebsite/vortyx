@@ -4,6 +4,6 @@
   "rpc": "https://rpc.testnet.chain.robinhood.com",
   "explorer": "https://explorer.testnet.chain.robinhood.com",
   "faucet": "https://faucet.testnet.chain.robinhood.com",
-  "itemsBaseURI": "https://vortyxwebsite.github.io/vortyx/items/",
+  "itemsBaseURI": "https://vortyx.app/items/",
   "items": ""
 }
