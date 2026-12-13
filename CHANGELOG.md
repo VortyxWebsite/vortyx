@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9.0] - 2026-12-13
+
+### Changed
+- The website now lives at https://vortyx.app. Links, item metadata and the game's share link point to the new domain.
+
 ## [1.8.0] - 2026-12-13
 
 ### Changed

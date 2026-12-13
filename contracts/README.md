@@ -4,7 +4,7 @@ Smart contracts for Vortyx games. Everything here currently targets the **Robinh
 
 ## VortyxItems
 
-[`contracts/VortyxItems.sol`](contracts/VortyxItems.sol) is an ERC-1155 contract for the items players earn in [Core Defense](https://vortyxwebsite.github.io/vortyx/game.html).
+[`contracts/VortyxItems.sol`](contracts/VortyxItems.sol) is an ERC-1155 contract for the items players earn in [Core Defense](https://vortyx.app/game.html).
 
 | ID | Item | How to earn it | Transfer |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Smart contracts for Vortyx games. Everything here currently targets the **Robinh
 - Each wallet can claim each item once.
 - Badges cannot be transferred. Skins can.
 - The owner can add new items, open or close claims, cap supply and change the metadata URL.
-- Metadata lives at `https://vortyxwebsite.github.io/vortyx/items/<id>.json`.
+- Metadata lives at `https://vortyx.app/items/<id>.json`.
 
 ### Known limitation
 
@@ -36,7 +36,7 @@ npm run export   # copies the ABI and bytecode to site/contracts/
 
 No private keys are stored in this repository. Deployment happens in the browser with your own wallet:
 
-1. Open [`deploy.html`](https://vortyxwebsite.github.io/vortyx/deploy.html) in a browser with MetaMask.
+1. Open [`deploy.html`](https://vortyx.app/deploy.html) in a browser with MetaMask.
 2. Connect, switch to Robinhood Chain Testnet and get free testnet ETH from the [faucet](https://faucet.testnet.chain.robinhood.com).
 3. Press **Deploy** and confirm the transaction.
 4. Put the new address in [`site/contracts/config.json`](../site/contracts/config.json) under `items`. The game picks it up automatically.

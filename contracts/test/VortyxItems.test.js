@@ -1,7 +1,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-const BASE = "https://vortyxwebsite.github.io/vortyx/items/";
+const BASE = "https://vortyx.app/items/";
 
 describe("VortyxItems", () => {
   let items, owner, alice, bob;

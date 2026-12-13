@@ -1446,7 +1446,7 @@ function gameOver() {
   $('bestLine').classList.toggle('new', isBest);
   $('stats').innerHTML = `<div><b>${fmt(S.kills)}</b>Kills</div><div><b>x${S.bestCombo}</b>Best combo</div><div><b>${S.bossKills}</b>Bosses</div>`;
   const text = S.won ? `I cleared all ${MAX_LEVEL} levels of Core Defense by @vortyxhq with ${fmt(S.score)} points. Can you beat it?` : `I scored ${fmt(S.score)} and reached level ${S.level} in Core Defense by @vortyxhq. Can you beat it?`;
-  $('shareBtn').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://vortyxwebsite.github.io/vortyx/game.html');
+  $('shareBtn').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://vortyx.app/game.html');
   renderBoard($('board2'), rank);
   setPlaying(false); document.body.classList.remove('boss'); $('bossbar').classList.remove('on');
   setTimeout(() => show('overScr', true), 300);
@@ -1476,7 +1476,7 @@ const ITEM_ABI = ['function claim(uint256 id)', 'function balanceOfBatch(address
 const ETHERS_SRC = 'https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js';
 const ETHERS_SRI = 'sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi';
 const W3 = { cfg: null, account: null, owned: {}, busy: {}, err: {}, tx: {}, msg: '', back: 'menu' };
-const LIVE_GAME = 'https://vortyxwebsite.github.io/vortyx/game.html';
+const LIVE_GAME = 'https://vortyx.app/game.html';
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const achieved = () => { try { return JSON.parse(localStorage.getItem('vx-core-ach')) || {}; } catch (e) { return {}; } };
 const shortAddr = a => a.slice(0, 6) + '…' + a.slice(-4);
@@ -1562,7 +1562,7 @@ function renderItems() {
   else w = `<span>Connect a wallet to claim the items you have unlocked.</span><button class="btn sbtn" type="button" data-act="connect">Connect wallet</button>`;
   if (W3.msg === 'nowallet') {
     const onLive = location.href.startsWith(LIVE_GAME);
-    w += `<span class="msg">No browser wallet found. Install MetaMask${onLive ? '' : `, then open the game at <a href="${LIVE_GAME}" target="_blank" rel="noopener">vortyxwebsite.github.io</a>`}.</span>`;
+    w += `<span class="msg">No browser wallet found. Install MetaMask${onLive ? '' : `, then open the game at <a href="${LIVE_GAME}" target="_blank" rel="noopener">vortyx.app</a>`}.</span>`;
   } else if (W3.msg) w += `<span class="msg">${esc(W3.msg)}${/gas/.test(W3.msg) && cfg.faucet ? ` <a href="${cfg.faucet}" target="_blank" rel="noopener">Get free testnet ETH</a>` : ''}</span>`;
   $('wallet').innerHTML = w;
 

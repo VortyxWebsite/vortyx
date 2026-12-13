@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://vortyxwebsite.github.io/vortyx/"><img alt="Website" src="https://img.shields.io/badge/website-live-d31c55"></a>
-  <a href="https://vortyxwebsite.github.io/vortyx/game.html"><img alt="Play Core Defense" src="https://img.shields.io/badge/game-play_now-ff6a98"></a>
+  <a href="https://vortyx.app/"><img alt="Website" src="https://img.shields.io/badge/website-live-d31c55"></a>
+  <a href="https://vortyx.app/game.html"><img alt="Play Core Defense" src="https://img.shields.io/badge/game-play_now-ff6a98"></a>
   <a href="https://x.com/vortyxhq"><img alt="X" src="https://img.shields.io/badge/X-@vortyxhq-000000?logo=x&logoColor=white"></a>
   <img alt="Token" src="https://img.shields.io/badge/token-%24VRTX-d31c55">
   <img alt="Network" src="https://img.shields.io/badge/network-Robinhood%20Chain-ff6a98">
@@ -53,7 +53,7 @@
 ## Play Core Defense
 
 Our first game is live and free to play in the browser, on desktop and mobile:
-**[vortyxwebsite.github.io/vortyx/game.html](https://vortyxwebsite.github.io/vortyx/game.html)**
+**[vortyx.app/game.html](https://vortyx.app/game.html)**
 
 A vertical shooter. Fly into the vortex, weave through enemy fire and only the glowing dot in your ship can be hit. After every wave you pick one of three upgrades (spread shot, seeker missiles, wingman drones, piercing rounds and more), so every run plays differently. Dash through danger, graze bullets and collect pink shards to charge a Nova bomb that wipes every enemy shot, and fight through 30 levels. Every level is two waves followed by a boss. There are ten bosses, each with its own shape and turret layout, and they grow bigger and tougher as you climb: break the turrets to expose the core and move on. Ten enemy types fight alongside them, from fighters and wasps to mines, lancers that lock on before firing, and carriers that launch fighters. Enemies fire from the start, each level is harder than the last, and every level has its own sky. The soundtrack is generated live in the browser, with ten tracks that change with each level's theme and a heavier mix during boss fights.
 
@@ -341,7 +341,7 @@ We welcome issues, ideas and pull requests: from typo fixes in the docs to impro
 
 | Channel | Link |
 |---|---|
-| Website | [vortyxwebsite.github.io/vortyx](https://vortyxwebsite.github.io/vortyx/) |
+| Website | [vortyx.app](https://vortyx.app/) |
 | X (Twitter) | [@vortyxhq](https://x.com/vortyxhq) |
 | GitHub | [github.com/VortyxWebsite/vortyx](https://github.com/VortyxWebsite/vortyx) |
 
