@@ -496,11 +496,11 @@ body.sheet-on .f-logo,body.sheet-on .f-count{opacity:0;pointer-events:none}
   .dtable td:first-child{font-size:15px}
 }
 
-/* phones: the top bar stays in place while scrolling, so nothing shows through under the status bar */
+/* phones: no fixed top bar at all. Logo and buttons sit at the top of the page and scroll away with it */
 @media (max-width:860px){
-  .f-logo{top:calc(16px + env(safe-area-inset-top,0px))}
-  .f-soc{top:calc(14px + env(safe-area-inset-top,0px))}
+  body::before{display:none}
+  .f-logo{position:absolute;top:calc(16px + env(safe-area-inset-top,0px))}
+  .f-soc{position:absolute;top:calc(14px + env(safe-area-inset-top,0px))}
   body.hide-head .f-logo,body.hide-head .f-soc{opacity:1;transform:none;pointer-events:auto}
-  body.scrolled.hide-head::before{opacity:1;transform:none}
   body.sheet-on .f-logo,body.sheet-on .f-soc{opacity:0;pointer-events:none}
 }
