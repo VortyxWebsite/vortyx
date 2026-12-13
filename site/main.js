@@ -20,7 +20,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 /* ================= SMOOTH SCROLL ================= */
 let lenis = null;
-try { if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4 }); } catch { lenis = null; }
+try { if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1, syncTouch: false, touchMultiplier: 1 }); } catch { lenis = null; }
 function goTo(target, offset = 0) {
   if (lenis) { lenis.scrollTo(target, { offset, duration: 1.6, easing: easeIO }); return; }
   const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + scrollY + offset;
@@ -200,6 +200,8 @@ coin.innerHTML = Array.from({ length: 18 }, (_, i) => `<div class="lyr" style="t
 const intro = $('.intro'), mq = $('#mq'), mqSec = $('.marquee');
 const cardsWrap = $('.cards-wrap'), tokenPanel = $('#tokenPanel'), foot = $('#foot'), footMark = $('#footMark'), progBar = $('#progBar');
 let lastY = 0;
+const bgLast = [];
+let scrolledOn = false;
 const S = { ry: 0, sc: 1, ty: 0, op: 1, mq: 0, coin: 0 };   // damped values
 function frame(now) {
   lenis?.raf(now);
@@ -209,11 +211,8 @@ function frame(now) {
   // background
   const tgt = targetCols();
   curCols = curCols.map((c, i) => mix(c, tgt[i], reduce ? 1 : .06));
-  bg.style.setProperty('--c0', css(curCols[0]));
-  bg.style.setProperty('--c1', css(curCols[1]));
-  bg.style.setProperty('--c2', css(curCols[2]));
-  bg.style.setProperty('--c3', css(curCols[3]));
-  bg.style.setProperty('--o', 1);
+  for (let i = 0; i < 4; i++) { const v = css(curCols[i]); if (v !== bgLast[i]) { bgLast[i] = v; bg.style.setProperty('--c' + i, v); } }
+  if (!bgLast.o) { bgLast.o = 1; bg.style.setProperty('--o', 1); }
 
   // outline lines: grow + fade as you leave the intro
   const lp = clamp(p / .55);
@@ -250,10 +249,10 @@ function frame(now) {
 
   // HUD
   const max = document.documentElement.scrollHeight - vh, sp = clamp(y / max);
-  if (loaded) pctEl.textContent = p < .3 && statusTxt ? statusTxt : Math.round(sp * 99);
+  if (loaded) { const t = String(p < .3 && statusTxt ? statusTxt : Math.round(sp * 99)); if (t !== pctEl.textContent) pctEl.textContent = t; }
   if (Math.abs(y - lastY) > 4) { document.body.classList.toggle('hide-head', y > lastY && y > 80); lastY = y; }
   if (y < 20) document.body.classList.remove('hide-head');
-  document.body.classList.toggle('scrolled', y > 40);
+  if ((y > 40) !== scrolledOn) { scrolledOn = y > 40; document.body.classList.toggle('scrolled', scrolledOn); }
   const hudOut = 1 - clamp(p / .3);
   codeEl.style.opacity = code2El.style.opacity = slashEl.style.opacity = hudOut;
   progBar.style.transform = `translateY(${sp * (progBar.parentElement.clientHeight - 60)}px)`;
