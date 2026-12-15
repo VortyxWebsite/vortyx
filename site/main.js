@@ -512,36 +512,30 @@ function art(a, b, kind, vb = '0 0 240 360') {
 
 /* ================= DATA ================= */
 const ECO = [
-  { t: 'About', l: 'Autonomous worlds', a: ['#7a1640', '#ff4f9a', 'globe'] },
-  { t: 'Labs', l: 'Forge Labs', a: ['#1d2a5c', '#7fe3ea', 'grid'], s: ['Vortyx Shardchains', 'Vortyx SDK', 'Vortyx Mod Kit'] },
-  { t: 'Origin', l: 'Origin Ventures', a: ['#4b1a6b', '#ff4fd8', 'orb'], s: ['Origin Ventures', 'Studio Accelerator'] },
-  { t: 'Nexion', l: 'Expand universes', a: ['#0b4a4c', '#ff6fb0', 'iso'], s: ['Quest Hub', 'Arena Tactics', 'Creator Hall'] },
+  { t: 'Vortyx', l: 'Game first', a: ['#7a1640', '#ff4f9a', 'globe'] },
+  { t: 'Play', l: 'Core Defense', a: ['#1d2a5c', '#7fe3ea', 'grid'] },
+  { t: 'Own', l: 'Vortyx Items', a: ['#4b1a6b', '#ff4fd8', 'orb'] },
+  { t: 'Next', l: 'More games', a: ['#0b4a4c', '#ff6fb0', 'iso'] },
 ];
 const ECO_COPY = [
-  [2, 'Origin', 'Capital, research and go-to-market support for studios building open economies, from first prototype to global launch.'],
-  [1, 'Labs', 'The protocol layer: real-time Shardchains, a cross-engine SDK and modding tools that let studios ship onchain games without compromising on speed.'],
-  [3, 'Nexion', 'Consumer apps that turn players into participants, with one identity, one inventory and rewards that travel across every game in the network.'],
+  [1, 'Play (live)', 'Core Defense is a free arcade shooter that runs in your browser on desktop and phone. No wallet, no download, no sign up.'],
+  [2, 'Own (in development)', 'Vortyx Items are badges and ship skins for Core Defense. The contract is written and tested, and is not deployed yet. It goes to testnet first.'],
+  [3, 'Next (planned)', 'More games under the Vortyx name. Nothing beyond Core Defense is playable today.'],
 ];
 const CARDS = [
-  ['Participation layer', '#0f6d7a', '#d8ff3a', 'iso', 'A single account, inventory and reputation that follows each player across every Vortyx title. Sign in once, keep everything you earn, and carry your history into the next world.'],
-  ['Chain & token', '#a3164a', '#ff8ab4', 'ring', '$VRTX launches on Robinhood Chain. It secures the network, pays for Shardchain blockspace and captures protocol fees, with a fixed share of revenue flowing to stakers and the community treasury.'],
-  ['Quests', '#3d6b12', '#d8ff3a', 'hex', 'Nexion Quests reward meaningful play: discovering new titles, completing seasons and contributing to communities, each verified onchain and redeemable network-wide.'],
-  ['SDK network', '#1d2a5c', '#7fe3ea', 'grid', 'Native plugins for Unity, Unreal and the web. Wallets, items, marketplaces and analytics ship in days, not quarters, with no blockchain expertise required.'],
-  ['Shardchains', '#4b1a6b', '#7fe3ea', 'orb', 'Ephemeral execution layers spun up per match, raid or session. Sub-second, gas-free gameplay that settles to Robinhood Chain in a single proof.'],
-  ['Mod kit', '#7a1530', '#ff8a5b', 'bars', 'Players remix maps, items and rules inside sanctioned sandboxes. Creator royalties are enforced at the protocol level, so original developers always share in the upside.'],
-  ['Creator hall', '#0b4a3c', '#ff4fd8', 'vortex', 'A launch platform for independent teams: grants, distribution, publishing support and transparent revenue splits from day one.'],
-  ['Autonomous worlds', '#7a1640', '#ff4f9a', 'globe', 'Persistent, fully onchain worlds whose rules live in open smart contracts and evolve through the governance of the players who inhabit them.'],
+  ['Core Defense', '#0f6d7a', '#d8ff3a', 'iso', 'Live now. A free vertical shooter you can play in the browser, with no wallet and no download.'],
+  ['30 levels', '#a3164a', '#ff8ab4', 'ring', 'Live now. Every level is two waves and a boss, and each one is harder than the last. The sky changes with the level.'],
+  ['10 bosses', '#3d6b12', '#d8ff3a', 'hex', 'Live now. Each boss has its own shape and turret layout. Break the turrets to expose the core.'],
+  ['Upgrades', '#1d2a5c', '#7fe3ea', 'grid', 'Live now. Pick one of three upgrades after each wave: spread shot, rapid fire, heavy rounds, seeker missiles, a wingman and more.'],
+  ['10 soundtracks', '#4b1a6b', '#7fe3ea', 'orb', 'Live now. The music is generated in your browser and changes with the theme of each level.'],
+  ['Vortyx Items', '#7a1530', '#ff8a5b', 'bars', 'In development. Three badges that cannot be traded and two ship skins that can. The contract is public and tested, but not deployed yet. Testnet items have no monetary value.'],
+  ['$VRTX', '#0b4a3c', '#ff4fd8', 'vortex', 'Launching soon on Robinhood Chain. You do not need $VRTX to play Core Defense, and the token has no use inside the game today.'],
+  ['More games', '#7a1640', '#ff4f9a', 'globe', 'Planned. Core Defense is the first Vortyx game. New titles will be announced when there is something to play.'],
 ];
 const POSTS = [
-  { t: '$VRTX will launch on Robinhood Chain', c: 'News', d: '18 Nov 2026', m: 5, a: ['#efe9ec', '#ff2e6e', 'ring'], b: ['Vortyx has selected Robinhood Chain, an Ethereum Layer 2 built for tokenised assets, as the home of the $VRTX token.', 'Robinhood Chain gives the network low fees, fast finality and native access to Ethereum liquidity, the foundations real-time game economies need.', '$VRTX is launching soon. The launch and the official contract address will be announced on our X account, @vortyxhq, and added to our GitHub. The address will be published only on verified Vortyx channels; any address shared before then should be treated as a scam.'] },
-  { t: 'Introducing $VRTX: tokenomics and launch plan', c: 'Token', d: '06 Nov 2026', m: 6, a: ['#1a1d2a', '#ff4fd8', 'bars'], b: ['$VRTX has a fixed total supply of 1,000,000,000 tokens. No additional tokens can ever be minted.', 'Over a third of the supply is reserved for the community through quests, play rewards and ecosystem incentives. Core contributor and investor allocations are subject to a 12-month cliff and multi-year vesting.', 'At launch, $VRTX will power Shardchain blockspace, staking and governance across every game in the network.'] },
-  { t: 'Inside Shardchains: one execution layer per game session', c: 'Engineering', d: '28 Sep 2026', m: 7, a: ['#4b1a6b', '#7fe3ea', 'orb'], b: ['Shardchains are lightweight execution environments that exist only for as long as a match, raid or session requires.', 'Within a shard, player actions are confirmed instantly and at zero cost. When the session ends, the final state is compressed into a single proof and settled on Robinhood Chain.', 'The result: real-time games can rely on onchain logic without asking players to wait for, or pay for, every action.'] },
-];
-const ROLES = [
-  ['Senior Protocol Engineer', 'Remote · Full-time', 'Forge Labs', 'Design and ship the Shardchain runtime. You have production experience in Rust or Go, have shipped blockchain infrastructure and obsess over latency.'],
-  ['Game Economy Designer', 'Singapore or Remote', 'Nexion', 'Model, simulate and balance player economies across partner titles. You think in spreadsheets, systems and incentives, and you love strategy games.'],
-  ['Developer Relations Lead', 'Remote · Full-time', 'Ecosystem', 'Help studios integrate the SDK, author documentation and samples, and run hackathons and developer events worldwide.'],
-  ['Community Lead, LATAM', 'São Paulo or Remote', 'Origin', 'Grow and support our Spanish- and Portuguese-speaking communities. Native-level Spanish or Portuguese required.'],
+  { t: 'What to check before $VRTX launches', c: 'Token', d: '15 Dec 2026', m: 1, a: ['#efe9ec', '#ff2e6e', 'ring'], b: ['$VRTX will launch on Robinhood Chain. The contract address will be posted on X by @vortyxhq and added to this website. Any address shared before that is fake.', 'You do not need the token to play Core Defense, and it has no use inside the game today.', 'Supply, allocation and any token locks should be checked onchain once the contract is live. If something has not been published with a link you can verify, do not assume it is true.', 'Tokens can lose all of their value. Nothing here is financial advice.'] },
+  { t: 'Core Defense is live', c: 'Game', d: '15 Dec 2026', m: 1, a: ['#1a1d2a', '#ff4fd8', 'bars'], b: ['Core Defense is our first game. It is a vertical shooter with 30 levels, 10 bosses and 10 enemy types, and it is free to play in the browser.', 'After each wave you pick one of three upgrades, so every run is a little different. Your scores and achievements are saved in your own browser.', 'The whole game is a single file, and the source is public on GitHub.'] },
+  { t: 'Vortyx Items: what is built and what is not', c: 'Development', d: '15 Dec 2026', m: 1, a: ['#4b1a6b', '#7fe3ea', 'orb'], b: ['Vortyx Items is an ERC-1155 contract with three badges and two ship skins for Core Defense. The code and its tests are on GitHub. The contract has not been deployed yet.', 'It will go to testnet first, where items have no monetary value. The current version does not check gameplay, so anyone could claim an item directly from the contract.', 'Before any mainnet release, claims need to be verified by a game server and the contract needs an independent audit. Neither has been done yet.'] },
 ];
 
 /* ================= ECOSYSTEM ================= */
@@ -633,7 +627,7 @@ form.addEventListener('submit', async e => {
   msg.style.color = 'var(--dim)'; msg.textContent = 'Sending…';
   const sent = await sendForm('Contact', list[list.length - 1]);
   msg.style.color = '#fff';
-  msg.innerHTML = `<span class="ok-inline"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>${sent ? `Thanks, ${esc(name.value.trim())}. Your message has reached our team and we'll reply within two working days.` : `Thanks, ${esc(name.value.trim())}. Your message has been saved. Our inbox isn't connected yet, so for anything urgent please reach us on X at @vortyxhq.`}</span>`;
+  msg.innerHTML = `<span class="ok-inline"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>${sent ? `Thanks, ${esc(name.value.trim())}. Your message has been sent.` : `Thanks, ${esc(name.value.trim())}. Your message has been saved. Our inbox isn't connected yet, so for anything urgent please reach us on X at @vortyxhq.`}</span>`;
   form.reset();
 });
 
@@ -661,153 +655,38 @@ document.addEventListener('click', e => {
 /* ================= SHEETS ================= */
 let lastFocus = null, closeT;
 const LP = [
-  ['lp-abs', 'Abstract', `<p class="lead">Vortyx is an open network for games in which players own what they earn, creators keep what they build and studios share a single, growing audience.</p><p>This lightpaper sets out the problem we address, the products in the Vortyx stack, the design of the $VRTX token and the governance of the network. It is a living document and will evolve as the community ratifies new proposals.</p>`],
-  ['lp-prob', 'The problem', `<p>Today, digital items are locked inside individual titles and individual companies. When a game shuts down, players lose the time and money they invested. Creators who extend games rarely share in the value they create, and new studios spend heavily to acquire every player.</p><p>The first generation of Web3 games solved ownership, but often at the cost of speed, affordability and fun.</p>`],
-  ['lp-stack', 'The Vortyx stack', `<p>Vortyx is organised into three layers that operate independently or together:</p><ol class="steps"><li><b>Forge Labs: infrastructure</b>Shardchains for real-time play, the Vortyx SDK for Unity, Unreal and the web, the Mod Kit and a cross-chain bridge.</li><li><b>Nexion: player applications</b>Quest Hub, Arena Tactics and Creator Hall, consumer apps that onboard players without crypto jargon.</li><li><b>Origin: growth</b>Origin Ventures, the Studio Accelerator and ecosystem research that help teams and communities grow inside open economies.</li></ol>`],
-  ['lp-token', '$VRTX token', `<p>$VRTX has a fixed total supply of <b>1,000,000,000</b> tokens and will launch on <b>Robinhood Chain</b>, an Ethereum Layer 2 designed for tokenised assets, giving the token low fees, fast finality and access to Ethereum liquidity. It captures value from every core activity on the network.</p><ul><li><b>Security:</b> staking secures Shardchains and earns a share of network fees.</li><li><b>Utility:</b> Shardchain blockspace and bridge transfers are paid in $VRTX, with final settlement on Robinhood Chain.</li><li><b>Value accrual:</b> treasury income from games and marketplaces funds buybacks and grants.</li><li><b>Governance:</b> holders vote on upgrades, grants and economic parameters.</li></ul><p class="mono" style="color:var(--dim)">Token allocation</p><div class="bars">${[['Community & quests', 34], ['Ecosystem grants', 20], ['Core contributors (4-yr vest)', 18], ['Strategic investors', 16], ['Treasury', 8], ['Liquidity', 4]].map(([n, v]) => `<div class="bar"><span>${n}</span><i><b data-w="${v * 2.5}"></b></i><span>${v}%</span></div>`).join('')}</div>`],
-  ['lp-gov', 'Governance', `<p>Any holder above a modest threshold may submit a Vortyx Improvement Proposal (VIP). Each proposal is discussed for seven days, then put to a five-day vote. Approved proposals are executed through a time-locked multisig while fully onchain execution is completed.</p>`],
-  ['lp-road', 'Roadmap', `<ol class="steps"><li><b>Now: Foundations</b>Quest Hub enters public beta; Shardchain testnet on Robinhood Chain testnet.</li><li><b>Soon: Token launch</b>$VRTX goes live on Robinhood Chain, together with initial liquidity and community rewards. Announced on @vortyxhq.</li><li><b>Q2 2027: SDK 1.0 &amp; staking</b>General availability of the SDK, staking goes live and grants cohort one is announced.</li><li><b>Q3 2027: Open worlds</b>Mod Kit, Creator Hall and the first fully onchain partner world.</li></ol>`],
+  ['lp-abs', 'What Vortyx is', `<p class="lead">Vortyx is a web3 gaming project that started with the game.</p><p>Core Defense is free to play today. The next step is letting players own badges and ship skins from the game. This page separates what exists from what is only planned.</p>`],
+  ['lp-stack', 'What exists today', `<ol class="steps"><li><b>Live: Core Defense</b>30 levels, 10 bosses, 10 enemy types and 10 soundtracks, free in the browser.</li><li><b>In development: Vortyx Items</b>An ERC-1155 contract with three badges and two ship skins. Written and tested, not deployed and not audited.</li><li><b>Planned: more games</b>No release dates yet.</li></ol>`],
+  ['lp-token', '$VRTX token', `<p>$VRTX will launch on <b>Robinhood Chain</b>. You do not need it to play Core Defense, and it has no use inside the game today.</p><p>Supply, allocation and locks can be checked onchain once the contract is live. Holding $VRTX gives no share of revenue and no ownership of Vortyx.</p>`],
+  ['lp-road', 'Roadmap', `<ol class="steps"><li><b>Done: Core Defense</b>Playable on desktop and phone.</li><li><b>Soon: $VRTX launch</b>Announced on X by @vortyxhq.</li><li><b>Next: items on testnet</b>Players can try claiming badges and skins.</li><li><b>Before items reach mainnet</b>Claims verified by a game server, and an independent audit of the contract.</li><li><b>Later: more games</b>Announced when there is something to play.</li></ol><p>Plans can change. Nothing here is a guarantee.</p>`],
 ];
 const MIG_FAQ = [
-  ['Which network is $VRTX launching on?', 'Robinhood Chain, an Ethereum Layer 2 designed for tokenised assets, offering low fees, fast finality and access to Ethereum liquidity.'],
+  ['Which network is $VRTX launching on?', 'Robinhood Chain.'],
   ['When does $VRTX launch?', 'Soon. Follow @vortyxhq on X: the launch and the contract address will be announced there first.'],
-  ['What is the total supply?', '1,000,000,000 $VRTX, fixed forever. There is no mint function after launch.'],
-  ['How can I get $VRTX?', 'By playing and completing Nexion Quests before and after launch, through community rewards, and on supported decentralised exchanges on Robinhood Chain once trading opens.'],
-  ['Where is the contract address?', 'It will be published only on vortyx channels you can verify: this website and our official X account. Never trust an address sent by DM, and never share your seed phrase.'],
-  ['Are team tokens locked?', 'Yes. Core contributor and investor allocations have a 12-month cliff followed by linear vesting over three years.'],
+  ['Where is the contract address?', 'It is not published yet. It will appear on X at @vortyxhq and on this website. Never trust an address sent by DM, and never share your seed phrase.'],
+  ['Do I need $VRTX to play?', 'No. Core Defense is free and works without a wallet.'],
+  ['What can I do with $VRTX today?', 'It has no use inside the game today. If that changes, we will say so when the feature works.'],
+  ['What about supply, allocation and locks?', 'Check them onchain once the contract is live. Until something is published with a link you can verify, do not assume tokens are locked.'],
+  ['Is there an audit?', 'No. No Vortyx contract has been audited. We plan an independent audit of the items contract before it reaches mainnet.'],
 ];
-const LEGAL = {
-  privacy: ['Privacy policy', 'Last updated December 2026', ['We collect only the information required to operate this website: messages you submit through our forms and aggregated, anonymous analytics.', 'In this preview, form submissions are stored locally in your browser and are never transmitted to a server.', 'We never sell personal data. You may request deletion of any information we hold about you at any time.', 'Privacy enquiries can be submitted through the Connect form.']],
-  terms: ['Terms of use', 'Last updated December 2026', ['This website is provided for information purposes only and does not constitute financial advice or an offer to buy or sell any digital asset.', 'Digital assets are highly volatile and may lose all of their value. Always conduct your own research.', 'Vortyx is a concept brand. Names, partners, figures and products shown on this website are illustrative.', 'By using this website you agree not to misuse it or interfere with its operation.']],
-};
-/* ---------- API KEYS (generated in this browser) ---------- */
-const SCOPES = [['worlds:read', 'Read worlds'], ['items:write', 'Mint & move items'], ['quests:write', 'Complete quests'], ['players:read', 'Read players']];
-const getKeys = () => store.get('vortyx-keys', []);
-const setKeys = k => store.set('vortyx-keys', k);
-const activeKey = () => getKeys().find(k => !k.revoked);
-function newKey(name, scopes, env) {
-  const b = new Uint8Array(24); crypto.getRandomValues(b);
-  const body = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
-  const k = { id: body.slice(0, 8), name: name || 'Untitled key', key: `vtx_${env}_${body}`, env, scopes, created: new Date().toISOString(), calls: 0 };
-  setKeys([k, ...getKeys()]);
-  return k;
-}
-const maskKey = k => k.slice(0, 9) + '••••••••••••' + k.slice(-4);
-function apiKeysHTML(fresh) {
-  const keys = getKeys();
-  return `<p class="lead">Create keys to connect your game to the Vortyx SDK and REST API.</p>
-  <p class="mono" style="color:var(--dim);text-transform:none">Demo console: keys are generated and stored only in this browser. There is no live Vortyx server yet, so test calls return sample data.</p>
-  ${fresh ? `<div class="calc" style="border-color:var(--hot)"><b>Your new key</b><p style="margin:0">Copy it now. For safety it will be shown masked after you leave this screen.</p><pre><button class="copy" data-copy>Copy</button><code>${esc(fresh.key)}</code></pre></div>` : ''}
-  <h4>Create a key</h4>
-  <form class="calc" id="keyForm" novalidate>
-    <label for="kName">Key name<input id="kName" maxlength="40" placeholder="My game server" style="font:16px var(--sans)"></label>
-    <div class="row">${SCOPES.map(([v, l], i) => `<label class="chip" style="display:inline-flex;align-items:center;gap:8px;min-height:36px"><input type="checkbox" name="scope" value="${v}" ${i < 2 ? 'checked' : ''}> ${l}</label>`).join('')}</div>
-    <div class="row"><label class="chip" style="display:inline-flex;align-items:center;gap:8px"><input type="radio" name="env" value="test" checked> Test</label><label class="chip" style="display:inline-flex;align-items:center;gap:8px"><input type="radio" name="env" value="live"> Live</label></div>
-    <button class="btn-light" type="submit" style="justify-self:start"><span class="scr-h">Generate key</span><b>+</b></button>
-  </form>
-  <h4>Your keys (${keys.filter(k => !k.revoked).length} active)</h4>
-  ${keys.length ? `<div class="acc">${keys.map(k => `<details ${fresh && fresh.id === k.id ? 'open' : ''}><summary>${esc(k.name)} <small class="mono" style="color:${k.revoked ? '#ff9d9d' : 'var(--lime)'};margin-left:8px">${k.revoked ? 'revoked' : k.env}</small></summary>
-    <p class="mono" style="text-transform:none;word-break:break-all">${maskKey(k.key)}</p>
-    <div class="role-meta mono"><span>Created ${new Date(k.created).toLocaleDateString()}</span><span>${k.scopes.join(' · ') || 'no scopes'}</span><span>${k.calls} test calls</span></div>
-    ${k.revoked ? '' : `<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="chip" data-kcopy="${k.id}">Copy key</button><button class="chip" data-ktest="${k.id}">Send test request</button><button class="chip" data-krevoke="${k.id}">Revoke</button></div>`}</details>`).join('')}</div>` : '<p>No keys yet. Generate your first key above.</p>'}
-  <pre id="kOut" hidden><code></code></pre>
-  <h4>Use it</h4>
-  <pre><button class="copy" data-copy>Copy</button><code>curl https://api.vortyx.example/v1/worlds \
-  -H "Authorization: Bearer ${esc(activeKey()?.key || 'YOUR_API_KEY')}"</code></pre>
-  <div class="btn-row"><button class="btn-glass" data-open="docs"><span class="scr-h">Back to docs</span><b>←</b></button></div>`;
-}
-function testKey(id) {
-  const keys = getKeys(), k = keys.find(x => x.id === id);
-  if (!k || k.revoked) return { status: 401, error: 'invalid_api_key' };
-  k.calls++; setKeys(keys);
-  if (!k.scopes.includes('worlds:read')) return { status: 403, error: 'missing_scope', needed: 'worlds:read' };
-  return { status: 200, env: k.env, data: [{ id: 'wld_glass', name: 'Glass Kingdom', players: 1284, shards: 12 }, { id: 'wld_tide', name: 'Tidebreak', players: 803, shards: 7 }], request_id: 'req_' + Math.random().toString(36).slice(2, 10), note: 'Sample response from the demo console' };
-}
-
 const tbl = (head, rows) => `<div class="dtable-wrap"><table class="dtable"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const ul = a => `<ul class="dlist">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
-const code = c => `<pre><button class="copy" data-copy>Copy</button><code>${c}</code></pre>`;
 const note = (t, c = '') => `<div class="dnote ${c}">${t}</div>`;
 function PAGES() {
-  const key = esc(activeKey()?.key || 'YOUR_API_KEY');
   return {
-  privacy: { k: 'Effective 1 December 2026 · Version 2.1', t: 'Privacy policy', lead: 'This policy explains what information Vortyx collects when you use our website, games, applications and developer tools, why we collect it, how long we keep it and the choices you have.', s: [
-    ['pv-scope', 'Who we are and scope', `<p>"Vortyx", "we" and "us" refer to the team that operates the Vortyx network, this website, Nexion applications, the Vortyx SDK and related services (together, the "Services"). This policy applies to everyone who visits the website, plays a Vortyx-powered game, uses a Nexion app or integrates our developer tools.</p><p>Partner studios that build on Vortyx operate their own games and are responsible for their own privacy practices. Where a partner game links to its own policy, that policy applies to data the partner collects.</p>`],
-    ['pv-collect', 'Information we collect', `<p>We collect the minimum information required to operate the Services:</p>${tbl(['Category', 'Examples', 'Source'], [['Contact details', 'Name, email address, company', 'You, via forms'], ['Wallet data', 'Public wallet address, onchain transactions', 'Public blockchain'], ['Gameplay data', 'Quest progress, achievements, session length', 'Games using the SDK'], ['Developer data', 'API key names, scopes, request counts', 'Developer console'], ['Technical data', 'Browser type, device, approximate region', 'Automatically, aggregated']])}<p>We never ask for, store or have access to your private keys or seed phrase. Anyone who asks you for them on our behalf is attempting fraud.</p>`],
-    ['pv-use', 'How we use information', ul(['To operate, maintain and secure the Services, including fraud and abuse prevention.', 'To verify quest completion and distribute rewards to the correct wallet.', 'To respond to enquiries, partnership requests and job applications.', 'To send product updates and newsletters, only where you have opted in.', 'To understand aggregate usage so we can improve performance and design.', 'To comply with legal obligations and enforce our Terms of use.'])],
-    ['pv-chain', 'Blockchain data', `<p>Transactions on Robinhood Chain and other public networks are permanently recorded and visible to anyone. Vortyx cannot modify or delete onchain data, including transactions linked to your wallet address. Please consider this before connecting a wallet that is publicly associated with your identity.</p>`],
-    ['pv-share', 'Sharing and disclosure', `<p>We do not sell personal data, and we do not share it for third-party advertising. We share limited information only with:</p>${ul(['<b>Service providers</b> who host infrastructure, send email or provide analytics under strict data-processing agreements.', '<b>Partner studios</b>, only the gameplay data needed to credit quests in their games.', '<b>Authorities</b>, where required by law, and only to the extent legally required.', '<b>A successor entity</b> in the event of a merger or restructuring, subject to this policy.'])}`],
-    ['pv-cookies', 'Cookies and local storage', `<p>This website uses only essential browser storage: for example, to remember API keys you generate in the developer console and your newsletter preference. We do not use advertising cookies or cross-site tracking. You can clear this data at any time through your browser settings.</p>`],
-    ['pv-retain', 'Retention', tbl(['Data', 'Retention period'], [['Contact form messages', '24 months, then deleted'], ['Newsletter subscription', 'Until you unsubscribe'], ['Job applications', '12 months, unless you consent to longer'], ['Aggregated analytics', '26 months'], ['Onchain data', 'Permanent (outside our control)']])],
-    ['pv-rights', 'Your rights', `<p>Depending on where you live, you may have the right to access, correct, export or delete your personal data, to object to or restrict certain processing, and to withdraw consent at any time. We honour these requests globally, regardless of jurisdiction. To make a request, use the Connect form and select "Privacy request". We respond within 30 days.</p>`],
-    ['pv-sec', 'Security', `<p>We protect data with encryption in transit and at rest, role-based access controls, regular third-party security reviews and a responsible disclosure programme. No system is perfectly secure; if we ever experience a breach affecting your data, we will notify you without undue delay.</p>`],
-    ['pv-kids', 'Children', `<p>The Services are not directed to children under 16, and we do not knowingly collect their personal data. If you believe a child has provided us with information, contact us and we will delete it.</p>`],
-    ['pv-change', 'Changes to this policy', `<p>We will post any changes on this page and update the effective date. Material changes will be announced on our official X account and in the newsletter at least 14 days before they take effect.</p>`],
+  privacy: { k: 'Updated 15 December 2026', t: 'Privacy policy', lead: 'This page explains what this website and Core Defense do with your information.', s: [
+    ['pv-collect', 'What we collect', `<p>The contact form sends us your name, email address, the option you select and your message. The newsletter form sends us your email address. Both are delivered through Formspree, and a copy is kept in your own browser.</p>`],
+    ['pv-local', 'What stays in your browser', `<p>Core Defense saves your scores, achievements, chosen skin and sound setting in your browser. Clearing your browser data removes them.</p>`],
+    ['pv-wallet', 'Wallets', `<p>A wallet is only used if you choose to connect one. We never ask for your private key or seed phrase. Anyone who does is attempting fraud. Blockchain transactions are public and cannot be deleted.</p>`],
+    ['pv-third', 'Other services', `<p>The site loads fonts from Google Fonts and a scrolling library from unpkg, and it is hosted by Vercel. Like any web service, they can see technical details such as your IP address.</p>`],
+    ['pv-rights', 'Your choices', `<p>We do not sell your information. To ask for your message or email address to be deleted, use the Connect form.</p>`],
   ] },
-  terms: { k: 'Effective 1 December 2026 · Version 2.0', t: 'Terms of use', lead: 'These terms govern your access to and use of the Vortyx website, applications, games, SDK and token-related features. By using the Services you agree to these terms. Please read them carefully, particularly the sections on risk and liability.', s: [
-    ['tm-elig', 'Eligibility', `<p>You must be at least 18 years old, or the age of majority where you live, to use token-related features. You may not use the Services if you are located in, or a resident of, a jurisdiction where such use is prohibited, or if you are subject to sanctions administered by any applicable authority.</p>`],
-    ['tm-acc', 'Accounts and wallets', `<p>You are solely responsible for your wallet, private keys and seed phrase. Vortyx is non-custodial: we never hold your assets and cannot recover lost keys, reverse transactions or restore access to a wallet. Keep your credentials private and use hardware wallets for significant holdings.</p>`],
-    ['tm-token', '$VRTX token', `<p>$VRTX is a utility token used for Shardchain blockspace, staking and governance within the Vortyx network. $VRTX is not a share, security, debt instrument or claim on Vortyx revenues, and holding it does not confer ownership of any company.</p>${note('<b>Important:</b> nothing on this website is financial, investment, legal or tax advice. Digital assets are highly volatile and you may lose the entire value of any tokens you acquire. Never acquire tokens with money you cannot afford to lose.', 'warn')}`],
-    ['tm-use', 'Acceptable use', `<p>When using the Services you agree not to:</p>${ul(['Exploit bugs, use bots or automate gameplay to farm quests or rewards.', 'Manipulate markets, wash trade or coordinate pump-and-dump activity.', 'Impersonate Vortyx, its team or partners, or distribute fake contract addresses.', 'Interfere with, attack or overload the Services or the underlying networks.', 'Use the Services for money laundering, fraud or any unlawful purpose.', 'Infringe the intellectual property or privacy rights of others.'])}<p>We may suspend reward eligibility or access to off-chain features for violations.</p>`],
-    ['tm-ip', 'Intellectual property', `<p>The Vortyx name, logo, website design and original content are the property of Vortyx. You may share links and screenshots for non-commercial commentary. The SDK is licensed under its own developer licence. Items you own onchain remain yours, subject to the rules of the game in which they are used.</p>`],
-    ['tm-third', 'Third-party games and services', `<p>Partner games, wallets, exchanges and bridges are operated by third parties. Vortyx does not control them and is not responsible for their availability, security or conduct. Review their terms before use.</p>`],
-    ['tm-risk', 'Risks', ul(['<b>Market risk:</b> token prices may fluctuate significantly or fall to zero.', '<b>Technology risk:</b> smart contracts, bridges and blockchains may contain vulnerabilities despite audits.', '<b>Regulatory risk:</b> changes in law may restrict the use or transfer of tokens in your jurisdiction.', '<b>Network risk:</b> Robinhood Chain or connected networks may experience congestion, forks or outages.'])],
-    ['tm-liab', 'Disclaimers and limitation of liability', `<p>The Services are provided "as is" and "as available" without warranties of any kind. To the maximum extent permitted by law, Vortyx is not liable for indirect, incidental or consequential losses, including lost profits, lost data or loss of digital assets, arising from your use of the Services.</p>`],
-    ['tm-change', 'Changes and termination', `<p>We may update these terms from time to time. Material changes will be announced at least 14 days in advance. You may stop using the Services at any time. We may suspend access to off-chain features where required by law or to protect the network.</p>`],
-    ['tm-contact', 'Contact', `<p>Questions about these terms can be sent through the Connect form on this website, selecting "Legal".</p>`],
-  ] },
-  docs: { k: 'SDK v0.9 preview · Updated December 2026', t: 'Developer documentation', lead: 'Everything you need to add player-owned items, wallets, quests and onchain economies to your game. The Vortyx SDK supports Unity, Unreal Engine and the web, with settlement on Robinhood Chain.', s: [
-    ['dc-over', 'Overview', `<p>The Vortyx platform is made up of four building blocks you can adopt independently:</p>${tbl(['Module', 'What it does'], [['Identity', 'Passwordless login with an embedded wallet, or bring-your-own wallet.'], ['Inventory', 'Mint, transfer and read player items as onchain assets.'], ['Quests', 'Define objectives and reward players with $VRTX or items.'], ['Shardchains', 'Run real-time game logic off the main chain, settle in one proof.']])}`],
-    ['dc-start', 'Quickstart', `<h5>1. Install</h5>${code('npm install @vortyx/sdk')}<h5>2. Initialise</h5>${code(`import { Vortyx } from "@vortyx/sdk";
-
-const vx = new Vortyx({
-  gameId: "YOUR_GAME_ID",
-  apiKey: "${key}",
-  network: "robinhood-testnet"
-});`)}<h5>3. Log a player in</h5>${code(`const player = await vx.login();
-console.log(player.id, player.wallet);`)}<h5>4. Reward a quest</h5>${code(`await vx.quests.complete("first-win", { player: player.id });`)}`],
-    ['dc-auth', 'Authentication', `<p>All server-side requests are authenticated with an API key sent as a bearer token. Create and manage keys in the developer console. Test keys (<code>vtx_test_…</code>) only work against testnet; live keys (<code>vtx_live_…</code>) work against mainnet.</p>${code(`curl https://api.vortyx.io/v1/worlds \\
-  -H "Authorization: Bearer ${key}"`)}${note('Never embed a live key in a game client. Call the API from your backend and keep keys in environment variables.', 'warn')}`],
-    ['dc-api', 'REST API reference', tbl(['Method', 'Endpoint', 'Scope', 'Description'], [['GET', '/v1/worlds', 'worlds:read', 'List worlds registered to your game'], ['GET', '/v1/players/{id}', 'players:read', 'Fetch a player profile and wallet'], ['GET', '/v1/players/{id}/items', 'items:read', 'List items owned by a player'], ['POST', '/v1/items/mint', 'items:write', 'Mint an item to a player wallet'], ['POST', '/v1/quests/{id}/complete', 'quests:write', 'Mark a quest complete and pay rewards'], ['POST', '/v1/shards', 'shards:write', 'Open a Shardchain session for a match']])],
-    ['dc-hooks', 'Webhooks', `<p>Subscribe to events instead of polling. Every webhook is signed with HMAC-SHA256 so you can verify it came from Vortyx.</p>${tbl(['Event', 'Fired when'], [['player.created', 'A player logs in for the first time'], ['item.transferred', 'An item changes owner'], ['quest.completed', 'A quest is completed and rewards are sent'], ['shard.settled', 'A Shardchain session is settled on Robinhood Chain']])}`],
-    ['dc-limits', 'Rate limits and errors', `${tbl(['Plan', 'Requests / minute', 'Shard sessions / day'], [['Testnet', '600', '1,000'], ['Studio', '3,000', '50,000'], ['Enterprise', 'Custom', 'Custom']])}${tbl(['Status', 'Meaning'], [['401', 'Missing, invalid or revoked API key'], ['403', 'The key lacks the required scope'], ['429', 'Rate limit exceeded; retry after the given delay'], ['5xx', 'Temporary server error; retry with backoff']])}`],
-    ['dc-engines', 'Engine support', tbl(['Platform', 'Package', 'Status'], [['Web / Node.js', '@vortyx/sdk', 'Preview'], ['Unity (2021.3+)', 'com.vortyx.sdk', 'Preview'], ['Unreal Engine 5', 'VortyxSDK plugin', 'Private beta'], ['Godot 4', 'Community plugin', 'Planned']])],
-    ['dc-support', 'Support', `<p>Studios in the early access programme receive a dedicated integration engineer and a private support channel. Public developers can open issues on our GitHub. General availability of the SDK is planned for Q2 2027.</p><div class="btn-row"><button class="btn-light" data-open="apikeys"><span class="scr-h">${activeKey() ? 'Manage API keys' : 'Create an API key'}</span><b>→</b></button><button class="btn-glass" data-apply="SDK early access"><span class="scr-h">Request early access</span><b>→</b></button></div>`],
-  ] },
-  sdk: { k: 'Coming soon · General availability Q2 2027', t: 'Vortyx SDK', lead: 'One SDK to make any game an open economy. Drop it into Unity, Unreal or the web and ship player-owned items, wallets, quests and marketplaces in days instead of quarters, without your team writing a line of Solidity.', s: [
-    ['sk-why', 'Why studios choose it', ul(['<b>No blockchain expertise required:</b> high-level APIs such as <code>player.inventory()</code> hide chain complexity.', '<b>Invisible wallets:</b> players sign in with email or social login and receive an embedded wallet automatically.', '<b>Gas-free gameplay:</b> Shardchains let in-match actions run instantly and at zero cost to players.', '<b>Built-in royalties:</b> earn a share of every secondary sale of your items, enforced at protocol level.', '<b>Shared audience:</b> every game on Vortyx is discoverable through Nexion apps and Quests.'])],
-    ['sk-feat', 'Features', tbl(['Feature', 'Description'], [['Embedded wallets', 'Non-custodial wallets created at login, exportable at any time'], ['Item minting', 'ERC-1155 items with metadata, rarity and upgrade paths'], ['Marketplace kit', 'Drop-in UI for listing, buying and trading items'], ['Quest engine', 'Server-verified objectives with $VRTX and item rewards'], ['Analytics', 'Retention, economy health and item velocity dashboards'], ['Anti-cheat hooks', 'Signals to flag bot farming and reward abuse']])],
-    ['sk-time', 'Release timeline', `<ol class="steps"><li><b>Q4 2026: Private preview</b>Web SDK and Unity package for early access studios.</li><li><b>Q1 2027: Public testnet</b>Open sign-up on Robinhood Chain testnet with test API keys.</li><li><b>Q2 2027: General availability</b>Mainnet support, Unreal plugin and the marketplace kit.</li><li><b>Q3 2027: Mod Kit</b>Player-created content with automatic creator royalties.</li></ol>`],
-    ['sk-price', 'Pricing', `${tbl(['Plan', 'Price', 'Includes'], [['Indie', 'Free', 'Up to 10,000 monthly players, testnet and mainnet'], ['Studio', '2% of primary sales', 'Unlimited players, priority support, analytics'], ['Enterprise', 'Custom', 'Dedicated Shardchains, SLA and integration team']])}<p>There are no upfront fees. Studios in the Creator Hall grants programme receive the Studio plan free for 12 months.</p><div class="btn-row"><button class="btn-light" data-open="docs"><span class="scr-h">Read the docs</span><b>→</b></button><button class="btn-glass" data-apply="SDK early access"><span class="scr-h">Request early access</span><b>→</b></button></div>`],
-  ] },
-  bridge: { k: 'Coming soon · Planned for Q2 2027', t: 'Vortyx Bridge', lead: 'Vortyx Bridge will move $VRTX and in-game items between Robinhood Chain and Ethereum mainnet securely and at low cost, so players can bring their assets wherever the best games and markets are.', s: [
-    ['br-how', 'How it works', `<ol class="steps"><li><b>Lock</b>You deposit $VRTX or an item into the bridge contract on the source chain.</li><li><b>Prove</b>The deposit is verified by a validity proof, not by a trusted committee.</li><li><b>Release</b>The same asset is released to your wallet on the destination chain.</li><li><b>Return any time</b>Bridge back whenever you like; supply across chains is always one-to-one.</li></ol>`],
-    ['br-net', 'Supported networks', tbl(['Network', 'Assets', 'Typical time', 'Status'], [['Robinhood Chain', '$VRTX, items', 'Native', 'At launch'], ['Ethereum mainnet', '$VRTX, items', '~15 minutes', 'At launch'], ['Arbitrum One', '$VRTX', '~10 minutes', 'Planned'], ['Base', '$VRTX', '~10 minutes', 'Planned']])],
-    ['br-sec', 'Security', `${ul(['Independent smart contract audits by at least two firms before launch, with reports published in full.', 'Rate limits and a guardian pause on unusual outflows during the first months of operation.', 'A public bug bounty with rewards proportional to severity.', 'Open-source contracts verified on block explorers.'])}${note('Until launch, any website claiming to be the Vortyx Bridge is fraudulent. The official link will be published only on this website and our verified X account.', 'warn')}`],
-    ['br-fee', 'Fees', `<p>The bridge charges a flat 0.05% protocol fee plus the network gas of the source and destination chains. Protocol fees go to the community treasury.</p><div class="btn-row"><button class="btn-light" data-open="newsletter"><span class="scr-h">Notify me at launch</span><b>→</b></button></div>`],
-  ] },
-  apps: { k: 'Coming soon · Rolling releases from Q1 2027', t: 'Ecosystem apps', lead: 'Nexion is the family of consumer apps that turns Vortyx from infrastructure into a destination: one place to discover games, track progress, earn rewards and connect with other players.', s: [
-    ['ap-list', 'The apps', tbl(['App', 'What it is', 'Status'], [['Quest Hub', 'Discover games and earn rewards for meaningful play', 'Public beta'], ['Arena Tactics', 'A competitive strategy game showcasing Shardchain speed', 'Closed beta'], ['Creator Hall', 'Launch, fund and publish games built by independent teams', 'Q2 2027'], ['Vortyx Wallet', 'A gaming-first wallet for items, $VRTX and achievements', 'Q1 2027'], ['Vortyx Market', 'Trade items from every game in one marketplace', 'Q2 2027']])],
-    ['ap-id', 'One identity everywhere', `<p>Every app shares the same Vortyx ID. Your profile, achievements, reputation and inventory follow you across apps and games, so progress you make in one place is recognised everywhere in the network.</p>`],
-    ['ap-mobile', 'Platforms', `<p>Nexion apps are built for the web first, with native iOS and Android versions following general availability. Desktop users can access every app directly in the browser, with no download required.</p><div class="btn-row"><button class="btn-light" data-go="ecosystem" data-eco="3"><span class="scr-h">Explore Nexion</span><b>→</b></button><button class="btn-glass" data-open="newsletter"><span class="scr-h">Get release updates</span><b>→</b></button></div>`],
-  ] },
-  grants: { k: 'Coming soon · Cohort 1 opens Q1 2027', t: 'Grants & programs', lead: 'Twenty percent of the $VRTX supply is reserved for ecosystem growth. Our programmes fund the studios, creators and researchers building the future of open game economies, with capital, tools and distribution.', s: [
-    ['gr-prog', 'Programmes', tbl(['Programme', 'For', 'Support'], [['Builder Grants', 'Indie studios and solo developers', 'Up to $50,000 in $VRTX, milestone-based'], ['Studio Accelerator', 'Teams with a playable prototype', '12 weeks of mentoring, investment and launch support'], ['Creator Fund', 'Modders, artists and content creators', 'Monthly rewards based on community impact'], ['Research Grants', 'Universities and independent researchers', 'Funding for game-economy and cryptography research']])],
-    ['gr-crit', 'What we look for', ul(['A game that is fun to play on its own. Ownership should add to it.', 'A clear plan to integrate the Vortyx SDK or Shardchains.', 'A team that ships: a playable build, prototype or public track record.', 'Sustainable economic design that does not rely on token emissions alone.'])],
-    ['gr-proc', 'Application process', `<ol class="steps"><li><b>Apply</b>Submit a short proposal describing your project, team and milestones.</li><li><b>Review</b>Our grants committee replies within three weeks.</li><li><b>Interview</b>A 45-minute call to discuss scope, technical plan and budget.</li><li><b>Build</b>Funding is released in tranches as milestones are delivered and verified.</li></ol>`],
-    ['gr-gov', 'Transparency', `<p>Every grant above $10,000 is published with its milestones and payment status. Grant budgets for each cohort are approved by $VRTX governance, and the committee reports quarterly to the community.</p><div class="btn-row"><button class="btn-light" data-apply="Grant application"><span class="scr-h">Apply for a grant</span><b>→</b></button><button class="btn-glass" data-open="newsletter"><span class="scr-h">Notify me when cohort 1 opens</span><b>→</b></button></div>`],
-  ] },
-  quests: { k: 'Nexion · Public beta', t: 'Quests', lead: 'Quests reward players for the things that make a game community thrive: discovering new titles, mastering them and helping others. Progress is verified by the game server, recorded onchain and redeemable across the entire Vortyx network.', s: [
-    ['qs-how', 'How Quests work', `<ol class="steps"><li><b>Sign in with Vortyx ID</b>One login for every partner game, with a wallet created for you.</li><li><b>Pick a quest</b>Choose from discovery, skill, seasonal and community quests.</li><li><b>Play</b>The game verifies your progress automatically; there are no screenshots or forms.</li><li><b>Claim</b>Collect XP, items and $VRTX rewards once tokens launch.</li></ol>`],
-    ['qs-types', 'Quest types', tbl(['Type', 'Example', 'Reward'], [['Discovery', 'Play three new partner games this week', 'XP + badge'], ['Skill', 'Reach Gold rank in Arena Tactics', 'Rare item'], ['Seasonal', 'Complete the Winter Season pass', '$VRTX allocation'], ['Community', 'Create a guide rated helpful by 50 players', 'Creator points']])],
-    ['qs-xp', 'Levels and reputation', `<p>Every completed quest earns XP towards your Vortyx level. Higher levels unlock better quests, early access to new games and a larger share of seasonal reward pools. Reputation is non-transferable, so it cannot be bought, only earned.</p>`],
-    ['qs-fair', 'Fair play', `<p>Quests are designed to reward people, not bots. We combine server-side verification, behavioural signals and optional proof-of-personhood to keep rewards fair. Accounts found farming with automation lose their reward eligibility.</p><div class="btn-row"><button class="btn-light" data-go="ecosystem" data-eco="3"><span class="scr-h">See Nexion apps</span><b>→</b></button><button class="btn-glass" data-open="newsletter"><span class="scr-h">Join the beta waitlist</span><b>→</b></button></div>`],
-  ] },
-  careers: { k: `${ROLES.length} open roles · Remote-first`, t: 'Careers', lead: 'We are building the network where play has no edges, and we are looking for people who care about games as much as they care about craft. We are a small, senior, remote-first team spread across eight time zones.', s: [
-    ['cr-roles', 'Open roles', `<div class="acc">${ROLES.map(([t, l, team, dsc], i) => `<details ${i === 0 ? 'open' : ''}><summary>${t}</summary><div class="role-meta mono"><span>${l}</span><span>${team}</span></div><p>${dsc}</p><p><button class="btn-light" data-apply="${esc(t)}"><span class="scr-h">Apply for this role</span><b>→</b></button></p></details>`).join('')}</div>`],
-    ['cr-values', 'How we work', ul(['<b>Players first.</b> Every decision starts with what makes games more fun and more fair.', '<b>Ship, then polish.</b> We release early, listen hard and iterate weekly.', '<b>Write it down.</b> Async by default, with clear docs instead of endless meetings.', '<b>Own the outcome.</b> Small teams with real responsibility and the trust to use it.'])],
-    ['cr-benefits', 'Benefits', tbl(['Benefit', 'Details'], [['Compensation', 'Competitive salary benchmarked globally, plus $VRTX token grants'], ['Time off', '30 days paid leave plus local public holidays'], ['Equipment', 'A $3,000 budget for your home setup'], ['Learning', '$1,500 a year for courses, books and conferences'], ['Health', 'Health coverage or a monthly stipend, depending on location'], ['Offsite', 'One in-person team week every year']])],
-    ['cr-proc', 'Hiring process', `<ol class="steps"><li><b>Intro call</b>30 minutes to get to know each other.</li><li><b>Skills conversation</b>A deep-dive with the team you would join.</li><li><b>Paid work trial</b>A short, paid project that mirrors the real job.</li><li><b>Offer</b>We aim to complete the process within three weeks.</li></ol><p>No role that fits? Send us a short note about what you'd like to work on.</p><div class="btn-row"><button class="btn-light" data-apply="Open application"><span class="scr-h">Send an open application</span><b>→</b></button></div>`],
+  terms: { k: 'Updated 15 December 2026', t: 'Terms of use', lead: 'By using this website or Core Defense you agree to these terms.', s: [
+    ['tm-use', 'Using the site', `<p>Do not attack or overload the site, impersonate Vortyx or share fake contract addresses.</p>`],
+    ['tm-token', '$VRTX', `<p>Holding $VRTX gives no share of revenue, no ownership of Vortyx and no promise of profit. You are responsible for checking whether you can legally buy or hold tokens where you live.</p>${note('<b>Important:</b> nothing on this website is financial, investment, legal or tax advice. You may lose the entire value of any tokens you buy. Never spend money you cannot afford to lose.', 'warn')}`],
+    ['tm-risk', 'Risks', ul(['<b>Market risk:</b> the price can fall to zero, and there may be no buyers when you want to sell.', '<b>Technology risk:</b> no Vortyx contract has been audited, and smart contracts can contain bugs.', '<b>Project risk:</b> plans can change or may never be finished.'])],
+    ['tm-wallet', 'Your wallet', `<p>You are responsible for your wallet and seed phrase. We cannot recover lost keys or reverse transactions.</p>`],
+    ['tm-liab', 'No warranty', `<p>The website and the game are provided as they are, without warranties of any kind, to the extent the law allows.</p>`],
   ] },
   };
 }
@@ -816,17 +695,15 @@ function pageHTML(p) {
 }
 function sheetHTML(type, o) {
   switch (type) {
-    case 'lightpaper': return { k: 'Lightpaper v0.9 · December 2026', t: 'Vortyx lightpaper', h: `<ul class="toc">${LP.map(([id, t]) => `<li><button data-lp="${id}">${t}</button></li>`).join('')}</ul>${LP.map(([id, t, b]) => `<section id="${id}"><h4>${t}</h4>${b}</section>`).join('')}<p style="margin-top:30px"><button class="btn-light" data-open="migrate"><span class="scr-h">Migrate tokens</span><b>→</b></button></p>` };
+    case 'lightpaper': return { k: 'Updated 15 December 2026', t: 'Project overview', h: `<ul class="toc">${LP.map(([id, t]) => `<li><button data-lp="${id}">${t}</button></li>`).join('')}</ul>${LP.map(([id, t, b]) => `<section id="${id}"><h4>${t}</h4>${b}</section>`).join('')}<p style="margin-top:30px"><button class="btn-light" data-open="migrate"><span class="scr-h">Token details</span><b>→</b></button></p>` };
     case 'migrate': {
       const faq = o.tab === 'faq';
       return { k: 'Launching on Robinhood Chain', t: '$VRTX token', h: `<ul class="toc"><li><button class="${faq ? '' : 'on'} chip" data-mtab="calc">Overview</button></li><li><button class="${faq ? 'on' : ''} chip" data-mtab="faq">FAQ</button></li></ul>
       <div data-mpane="calc" ${faq ? 'hidden' : ''}>
-        <div class="calc"><div class="row" style="justify-content:space-between;gap:18px">${[['Network', 'Robinhood Chain'], ['Ticker', '$VRTX'], ['Total supply', '1,000,000,000'], ['Launch', 'Soon']].map(([k, v]) => `<div><span class="mono" style="color:var(--dim)">${k}</span><div class="out" style="font-size:clamp(20px,3vw,30px)">${v}</div></div>`).join('')}</div>
+        <div class="calc"><div class="row" style="justify-content:space-between;gap:18px">${[['Network', 'Robinhood Chain'], ['Ticker', '$VRTX'], ['Launch', 'Soon']].map(([k, v]) => `<div><span class="mono" style="color:var(--dim)">${k}</span><div class="out" style="font-size:clamp(20px,3vw,30px)">${v}</div></div>`).join('')}</div>
         <p class="mono" style="color:var(--dim);margin:0;text-transform:none">Contract address: announced at launch on verified channels only</p></div>
-        <h4>Token allocation</h4>
-        <div class="bars">${[['Community & quests', 34], ['Ecosystem grants', 20], ['Core contributors (4-yr vest)', 18], ['Strategic investors', 16], ['Treasury', 8], ['Liquidity', 4]].map(([n, v]) => `<div class="bar"><span>${n}</span><i><b data-w="${v * 2.5}"></b></i><span>${v}%</span></div>`).join('')}</div>
-        <h4>How to be ready for launch</h4>
-        <ol class="steps"><li><b>Set up a wallet</b>Any Ethereum-compatible wallet works on Robinhood Chain.</li><li><b>Earn early</b>Complete Nexion Quests now; eligible activity is rewarded at launch.</li><li><b>Follow verified channels</b>The contract address is announced only on this site and our official X account.</li><li><b>Launch day</b>Claim rewards and trade $VRTX on supported exchanges on Robinhood Chain.</li></ol>
+        <h4>Before you buy anything</h4>
+        <ol class="steps"><li><b>Play the game first</b>Core Defense is free and does not need the token.</li><li><b>Check the contract address</b>It must match the one posted by @vortyxhq on X and on this website.</li><li><b>Check the token onchain</b>Look at supply, holders and locks on the block explorer.</li><li><b>Know the risk</b>The price can fall to zero. No Vortyx contract has been audited.</li></ol>
         <button class="btn-light" data-start-mig><span class="scr-h">Get launch updates</span><b>→</b></button>
       </div>
       <div data-mpane="faq" ${faq ? '' : 'hidden'}><div class="acc">${MIG_FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>` };
@@ -836,9 +713,8 @@ function sheetHTML(type, o) {
       const i = clamp(o.i || 0, 0, POSTS.length - 1), p = POSTS[i], n = (i + 1) % POSTS.length;
       return { k: `${p.c} · ${p.d} · ${p.m} min read`, t: p.t, h: `<div class="art-hero">${art(p.a[0], p.a[1], p.a[2], '0 150 240 120')}</div>${p.b.map((x, j) => `<p class="${j ? '' : 'lead'}">${x}</p>`).join('')}<div class="btn-row"><button class="btn-light" data-open="article" data-i="${n}"><span class="scr-h">Next article</span><b>→</b></button><button class="btn-glass" data-open="articles"><span class="scr-h">All articles</span><b>☰</b></button></div>` };
     }
-    case 'privacy': case 'terms': case 'docs': case 'sdk': case 'bridge': case 'apps': case 'grants': case 'quests': case 'careers': { const pg = PAGES()[type]; return { k: pg.k, t: pg.t, h: pageHTML(pg) }; }
-    case 'apikeys': return { k: 'Developer console · demo', t: 'API keys', h: apiKeysHTML() };
-    case 'newsletter': return { k: 'Monthly · no spam', t: 'Newsletter', center: true, h: `<p>One email a month with product news, new games on the network and governance votes.</p><form class="inline-form" id="nlForm" novalidate><input id="nlMail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="btn-light" type="submit"><span class="scr-h">Subscribe</span><b>→</b></button></form><p class="mono" id="nlMsg" style="text-transform:none;min-height:1.4em"></p>` };
+    case 'privacy': case 'terms': { const pg = PAGES()[type]; return { k: pg.k, t: pg.t, h: pageHTML(pg) }; }
+    case 'newsletter': return { k: 'Project news', t: 'Newsletter', center: true, h: `<p>Leave your email to hear about new games and project news.</p><form class="inline-form" id="nlForm" novalidate><input id="nlMail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="btn-light" type="submit"><span class="scr-h">Subscribe</span><b>→</b></button></form><p class="mono" id="nlMsg" style="text-transform:none;min-height:1.4em"></p>` };
     case 'card': { const i = o.i || 0, [t, a, b, k, dsc] = CARDS[i]; return { k: `Vision 0${i + 1}`, t, h: `<div class="art-hero">${art(a, b, k, '0 140 240 120')}</div><p class="lead">${dsc}</p><div class="btn-row"><button class="btn-light" data-open="lightpaper" data-sec="lp-stack"><span class="scr-h">Read in lightpaper</span><b>→</b></button>${i < CARDS.length - 1 ? `<button class="btn-glass" data-open="card" data-i="${i + 1}"><span class="scr-h">Next</span><b>→</b></button>` : ''}</div>` }; }
   }
   return { k: '', t: '', h: '' };
@@ -889,34 +765,10 @@ sheetBody.addEventListener('click', e => {
   if (t.closest('[data-start-mig]')) { openSheet('newsletter'); return; }
   const cat = t.closest('[data-cat]');
   if (cat) { $$('[data-cat]', sheetBody).forEach(b => b.classList.toggle('on', b === cat)); $$('#artList .list-item', sheetBody).forEach(it => it.hidden = cat.dataset.cat !== 'All' && it.dataset.c !== cat.dataset.cat); return; }
-  const ap = t.closest('[data-apply]');
-  if (ap) {
-    closeSheet();
-    const sdk = ap.dataset.apply === 'SDK early access';
-    $('#fAff').value = sdk ? 'Developer' : 'Job applicant';
-    $('#fMsg').value = sdk ? 'Requesting SDK early access for my studio: ' : `Applying for: ${ap.dataset.apply}. `;
-    setTimeout(() => { goTo($('#connect')); setTimeout(() => $('#fName').focus({ preventScroll: true }), 1700); }, 300);
-    return;
-  }
-  const kc = t.closest('[data-kcopy]');
-  if (kc) { const k = getKeys().find(x => x.id === kc.dataset.kcopy); navigator.clipboard?.writeText(k.key).then(() => toast('API key copied.')).catch(() => toast('Copy was blocked by the browser.')); return; }
-  const kt = t.closest('[data-ktest]');
-  if (kt) { const out = $('#kOut', sheetBody); out.hidden = false; out.querySelector('code').textContent = 'GET /v1/worlds\n\n' + JSON.stringify(testKey(kt.dataset.ktest), null, 2); out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
-  const kr = t.closest('[data-krevoke]');
-  if (kr) { if (!confirm('Revoke this key? Apps using it will stop working.')) return; const keys = getKeys(); keys.find(x => x.id === kr.dataset.krevoke).revoked = true; setKeys(keys); sheetBody.innerHTML = `<div class="anim">${apiKeysHTML()}</div>`; bindScramble(sheetBody); toast('Key revoked.'); return; }
   const cp = t.closest('[data-copy]');
   if (cp) navigator.clipboard?.writeText(cp.nextElementSibling.textContent).then(() => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy', 1500); }).catch(() => toast('Copy was blocked. Select the code and copy it manually.'));
 });
 sheetBody.addEventListener('submit', async e => {
-  if (e.target.id === 'keyForm') {
-    e.preventDefault();
-    const f = e.target, scopes = [...f.querySelectorAll('[name=scope]:checked')].map(x => x.value);
-    if (!scopes.length) { toast('Pick at least one scope.'); return; }
-    const k = newKey($('#kName', f).value.trim(), scopes, f.querySelector('[name=env]:checked').value);
-    sheetBody.innerHTML = `<div class="anim">${apiKeysHTML(k)}</div>`; bindScramble(sheetBody); sheetBody.scrollTop = 0;
-    toast('API key created.');
-    return;
-  }
   if (e.target.id !== 'nlForm') return;
   e.preventDefault();
   const m = $('#nlMail', sheetBody), msg = $('#nlMsg', sheetBody);
@@ -924,7 +776,7 @@ sheetBody.addEventListener('submit', async e => {
   const sent = await sendForm('Newsletter', { email: m.value.trim() });
   const subs = store.get('vortyx-subs', []); if (!subs.includes(m.value.trim())) subs.push(m.value.trim()); store.set('vortyx-subs', subs);
   const xUrl = 'https://x.com/vortyxhq';
-  e.target.outerHTML = `<div class="ok-card"><span class="ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><b>You're on the list</b><p>${sent ? `Thanks! ${esc(m.value.trim())} is subscribed. Expect launch news, new partner titles and governance updates once a month.` : `${esc(m.value.trim())} is saved for launch updates. Email delivery isn't switched on yet, so follow @vortyxhq on X for the latest news in the meantime.`}</p><a class="btn-light" href="${xUrl}" target="_blank" rel="noopener"><span class="scr-h">Follow on X</span><b>→</b></a></div>`;
+  e.target.outerHTML = `<div class="ok-card"><span class="ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><b>You're on the list</b><p>${sent ? `Thanks! ${esc(m.value.trim())} is subscribed. We will only write when there is project news.` : `${esc(m.value.trim())} is saved for launch updates. Email delivery isn't switched on yet, so follow @vortyxhq on X for the latest news in the meantime.`}</p><a class="btn-light" href="${xUrl}" target="_blank" rel="noopener"><span class="scr-h">Follow on X</span><b>→</b></a></div>`;
   msg.textContent = '';
 });
 
@@ -950,7 +802,7 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { if (tx <
 /* ================= VIDEO (canvas trailer) ================= */
 const modal = $('#modal'), tcv = $('#trailer'), tctx = tcv.getContext('2d');
 const vPlay = $('#vPlay'), vFill = $('#vFill'), vTime = $('#vTime'), vBar = $('#vBar'), sceneNo = $('#sceneNo'), sceneTitle = $('#sceneTitle');
-const SCENES = ['Every world starts with a spark', 'Built on infinite ground', 'Three forces, one vortex', 'Cities made by players', 'Economies in orbit', 'Vortyx. Play has no edges'];
+const SCENES = ['Every world starts with a spark', 'Built on infinite ground', 'Three blades, one vortex', 'New skies every level', 'Ten bosses waiting', 'Vortyx. Play has no edges'];
 const DUR = 24;
 let vOn = false, vPlaying = false, vT = 0, vLast = 0, vScene = -1, warp = [];
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;

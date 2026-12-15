@@ -29,7 +29,7 @@ git checkout -b fix/short-description
 cd site && python -m http.server 8080
 
 # 4. Commit with a clear message
-git commit -m "docs: clarify vesting schedule"
+git commit -m "docs: clarify roadmap"
 
 # 5. Push and open a pull request
 git push origin fix/short-description

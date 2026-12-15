@@ -27,14 +27,10 @@ We will not take legal action against researchers who act in good faith, avoid p
 ## Scope
 
 - This repository and the official website
-- $VRTX token, vesting and treasury contracts (once published)
-- Vortyx Bridge and Shardchain contracts (once published)
-
-## Bug bounty
-
-A public bug bounty with rewards based on severity will open alongside the first audited contract release. Details will be published here.
+- Contracts in this repository
+- The $VRTX token contract (once published)
 
 ## Stay safe
 
-- The $VRTX contract address will be published **only** in this repository and on [@vortyxhq](https://x.com/vortyxhq).
+- The $VRTX contract address will be published **only** on [@vortyxhq](https://x.com/vortyxhq), on [vortyx.app](https://vortyx.app/) and in this repository.
 - Vortyx will never DM you first, and will never ask for your seed phrase or private key.

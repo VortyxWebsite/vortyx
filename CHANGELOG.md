@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.10.0] - 2026-12-15
+
+### Changed
+- The website, README and docs now describe only what exists, what is in development and what is planned.
+
+### Removed
+- Pages and documents for products that have not been built, the token allocation and vesting figures, job listings and grant programmes.
+
 ## [1.9.0] - 2026-12-13
 
 ### Changed
