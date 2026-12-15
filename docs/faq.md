@@ -10,10 +10,10 @@ No.
 It has no use inside the game today.
 
 **Where is the contract address?**
-It is not published yet. It will be posted by [@vortyxhq](https://x.com/vortyxhq) on X and on [vortyx.app](https://vortyx.app/). Any address shared before that is fake.
+`0x42b0ab0ce013b14f4cd85b885c9519684883aa6d` on Robinhood Chain. Compare the full address with [vortyx.app](https://vortyx.app/).
 
 **What about supply, allocation and locks?**
-Check them onchain once the contract is live. Until something is published with a link you can verify, do not assume tokens are locked.
+Total supply is 1,000,000,000. The Pons page lists a 3% creator fee. Holders can be checked on the [block explorer](https://robin.etherscan.io/address/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d). We have not published any token lock, so do not assume tokens are locked.
 
 **Has anything been audited?**
 No. An independent audit of the items contract is planned before it reaches mainnet.

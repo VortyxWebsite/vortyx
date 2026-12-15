@@ -18,15 +18,18 @@
   <a href="https://x.com/vortyxhq"><img alt="X" src="https://img.shields.io/badge/X-@vortyxhq-000000?logo=x&logoColor=white"></a>
   <img alt="Token" src="https://img.shields.io/badge/token-%24VRTX-d31c55">
   <img alt="Network" src="https://img.shields.io/badge/network-Robinhood%20Chain-ff6a98">
-  <img alt="Status" src="https://img.shields.io/badge/status-pre--launch-8e0e35">
+  <img alt="Status" src="https://img.shields.io/badge/status-live-8e0e35">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 ---
 
 > [!IMPORTANT]
-> **$VRTX has not launched yet.** There is no official contract address, presale or airdrop claim page at this time.
-> The contract address will be published **only** by [@vortyxhq](https://x.com/vortyxhq) on X, on [vortyx.app](https://vortyx.app/) and in this repository.
+> **$VRTX is live on Robinhood Chain.** The only official contract address is:
+>
+> `0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`
+>
+> Compare the full address with [vortyx.app](https://vortyx.app/) and [@vortyxhq](https://x.com/vortyxhq) on X. There is no presale or airdrop claim page.
 > Anyone asking for your seed phrase or private key is a scammer. Vortyx will never DM you first.
 
 ---
@@ -50,14 +53,22 @@ The game is a single file, [`site/game.html`](site/game.html), written in plain 
 |---|---|
 | Core Defense | Live |
 | Vortyx Items (ERC-1155) | Written and tested. Not deployed, not audited |
-| $VRTX | Not launched yet |
+| $VRTX | Live since 15 December 2026 |
 | More games | Planned, no dates |
 
 Full list: [docs/roadmap.md](docs/roadmap.md)
 
 ## $VRTX
 
-$VRTX will launch on Robinhood Chain. You do not need it to play Core Defense, and it has no use inside the game today. Supply, allocation and locks can be checked onchain once the contract is live.
+| Property | Value |
+|---|---|
+| Network | Robinhood Chain (chain ID 4663) |
+| Contract | [`0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`](https://robin.etherscan.io/address/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d) |
+| Total supply | 1,000,000,000 |
+| Launched | 15 December 2026, 13:00 UTC |
+| Launch page | [Pons](https://ponsfamily.com/launchpad/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d) |
+
+You do not need $VRTX to play Core Defense, and it has no use inside the game today. The Pons page lists a 3% creator fee. We have not published any token lock or audit.
 
 ---
 

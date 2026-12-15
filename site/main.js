@@ -529,11 +529,11 @@ const CARDS = [
   ['Upgrades', '#1d2a5c', '#7fe3ea', 'grid', 'Live now. Pick one of three upgrades after each wave: spread shot, rapid fire, heavy rounds, seeker missiles, a wingman and more.'],
   ['10 soundtracks', '#4b1a6b', '#7fe3ea', 'orb', 'Live now. The music is generated in your browser and changes with the theme of each level.'],
   ['Vortyx Items', '#7a1530', '#ff8a5b', 'bars', 'In development. Three badges that cannot be traded and two ship skins that can. The contract is public and tested, but not deployed yet. Testnet items have no monetary value.'],
-  ['$VRTX', '#0b4a3c', '#ff4fd8', 'vortex', 'Launching soon on Robinhood Chain. You do not need $VRTX to play Core Defense, and the token has no use inside the game today.'],
+  ['$VRTX', '#0b4a3c', '#ff4fd8', 'vortex', 'Live on Robinhood Chain since 15 December 2026. You do not need $VRTX to play Core Defense, and the token has no use inside the game today.'],
   ['More games', '#7a1640', '#ff4f9a', 'globe', 'Planned. Core Defense is the first Vortyx game. New titles will be announced when there is something to play.'],
 ];
 const POSTS = [
-  { t: 'What to check before $VRTX launches', c: 'Token', d: '15 Dec 2026', m: 1, a: ['#efe9ec', '#ff2e6e', 'ring'], b: ['$VRTX will launch on Robinhood Chain. The contract address will be posted on X by @vortyxhq and added to this website. Any address shared before that is fake.', 'You do not need the token to play Core Defense, and it has no use inside the game today.', 'Supply, allocation and any token locks should be checked onchain once the contract is live. If something has not been published with a link you can verify, do not assume it is true.', 'Tokens can lose all of their value. Nothing here is financial advice.'] },
+  { t: '$VRTX is live: what to check first', c: 'Token', d: '15 Dec 2026', m: 1, a: ['#efe9ec', '#ff2e6e', 'ring'], b: ['$VRTX is live on Robinhood Chain. The contract address is in the $VRTX token section of this website. Compare the full address before you do anything.', 'You do not need the token to play Core Defense, and it has no use inside the game today.', 'Total supply is 1,000,000,000. The Pons page lists a 3% creator fee. We have not published any token lock or audit, so do not assume there is one.', 'Tokens can lose all of their value. Nothing here is financial advice.'] },
   { t: 'Core Defense is live', c: 'Game', d: '15 Dec 2026', m: 1, a: ['#1a1d2a', '#ff4fd8', 'bars'], b: ['Core Defense is our first game. It is a vertical shooter with 30 levels, 10 bosses and 10 enemy types, and it is free to play in the browser.', 'After each wave you pick one of three upgrades, so every run is a little different. Your scores and achievements are saved in your own browser.', 'The whole game is a single file, and the source is public on GitHub.'] },
   { t: 'Vortyx Items: what is built and what is not', c: 'Development', d: '15 Dec 2026', m: 1, a: ['#4b1a6b', '#7fe3ea', 'orb'], b: ['Vortyx Items is an ERC-1155 contract with three badges and two ship skins for Core Defense. The code and its tests are on GitHub. The contract has not been deployed yet.', 'It will go to testnet first, where items have no monetary value. The current version does not check gameplay, so anyone could claim an item directly from the contract.', 'Before any mainnet release, claims need to be verified by a game server and the contract needs an independent audit. Neither has been done yet.'] },
 ];
@@ -657,16 +657,16 @@ let lastFocus = null, closeT;
 const LP = [
   ['lp-abs', 'What Vortyx is', `<p class="lead">Vortyx is a web3 gaming project that started with the game.</p><p>Core Defense is free to play today. The next step is letting players own badges and ship skins from the game. This page separates what exists from what is only planned.</p>`],
   ['lp-stack', 'What exists today', `<ol class="steps"><li><b>Live: Core Defense</b>30 levels, 10 bosses, 10 enemy types and 10 soundtracks, free in the browser.</li><li><b>In development: Vortyx Items</b>An ERC-1155 contract with three badges and two ship skins. Written and tested, not deployed and not audited.</li><li><b>Planned: more games</b>No release dates yet.</li></ol>`],
-  ['lp-token', '$VRTX token', `<p>$VRTX will launch on <b>Robinhood Chain</b>. You do not need it to play Core Defense, and it has no use inside the game today.</p><p>Supply, allocation and locks can be checked onchain once the contract is live. Holding $VRTX gives no share of revenue and no ownership of Vortyx.</p>`],
-  ['lp-road', 'Roadmap', `<ol class="steps"><li><b>Done: Core Defense</b>Playable on desktop and phone.</li><li><b>Soon: $VRTX launch</b>Announced on X by @vortyxhq.</li><li><b>Next: items on testnet</b>Players can try claiming badges and skins.</li><li><b>Before items reach mainnet</b>Claims verified by a game server, and an independent audit of the contract.</li><li><b>Later: more games</b>Announced when there is something to play.</li></ol><p>Plans can change. Nothing here is a guarantee.</p>`],
+  ['lp-token', '$VRTX token', `<p>$VRTX is live on <b>Robinhood Chain</b>. You do not need it to play Core Defense, and it has no use inside the game today.</p><div class="cabox"><span class="mono">Contract address</span><code>0x42b0ab0ce013b14f4cd85b885c9519684883aa6d</code><button class="chip" data-ca="0x42b0ab0ce013b14f4cd85b885c9519684883aa6d">Copy</button></div><p>Total supply is 1,000,000,000. The Pons page lists a 3% creator fee. We have not published any token lock or audit. Holding $VRTX gives no share of revenue and no ownership of Vortyx.</p>`],
+  ['lp-road', 'Roadmap', `<ol class="steps"><li><b>Done: Core Defense</b>Playable on desktop and phone.</li><li><b>Done: $VRTX launch</b>15 December 2026 on Robinhood Chain.</li><li><b>Next: items on testnet</b>Players can try claiming badges and skins.</li><li><b>Before items reach mainnet</b>Claims verified by a game server, and an independent audit of the contract.</li><li><b>Later: more games</b>Announced when there is something to play.</li></ol><p>Plans can change. Nothing here is a guarantee.</p>`],
 ];
 const MIG_FAQ = [
-  ['Which network is $VRTX launching on?', 'Robinhood Chain.'],
-  ['When does $VRTX launch?', 'Soon. Follow @vortyxhq on X: the launch and the contract address will be announced there first.'],
-  ['Where is the contract address?', 'It is not published yet. It will appear on X at @vortyxhq and on this website. Never trust an address sent by DM, and never share your seed phrase.'],
+  ['Which network is $VRTX on?', 'Robinhood Chain.'],
+  ['When did $VRTX launch?', '15 December 2026 at 13:00 UTC.'],
+  ['Where is the contract address?', '<div class="cabox"><span class="mono">Contract address</span><code>0x42b0ab0ce013b14f4cd85b885c9519684883aa6d</code><button class="chip" data-ca="0x42b0ab0ce013b14f4cd85b885c9519684883aa6d">Copy</button></div> Compare the full address, not only the first and last characters. Never trust an address sent by DM, and never share your seed phrase.'],
   ['Do I need $VRTX to play?', 'No. Core Defense is free and works without a wallet.'],
   ['What can I do with $VRTX today?', 'It has no use inside the game today. If that changes, we will say so when the feature works.'],
-  ['What about supply, allocation and locks?', 'Check them onchain once the contract is live. Until something is published with a link you can verify, do not assume tokens are locked.'],
+  ['What about supply, allocation and locks?', 'Total supply is 1,000,000,000. The Pons page lists a 3% creator fee. Holders can be checked on the block explorer. We have not published any token lock, so do not assume tokens are locked.'],
   ['Is there an audit?', 'No. No Vortyx contract has been audited. We plan an independent audit of the items contract before it reaches mainnet.'],
 ];
 const tbl = (head, rows) => `<div class="dtable-wrap"><table class="dtable"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -698,10 +698,10 @@ function sheetHTML(type, o) {
     case 'lightpaper': return { k: 'Updated 15 December 2026', t: 'Project overview', h: `<ul class="toc">${LP.map(([id, t]) => `<li><button data-lp="${id}">${t}</button></li>`).join('')}</ul>${LP.map(([id, t, b]) => `<section id="${id}"><h4>${t}</h4>${b}</section>`).join('')}<p style="margin-top:30px"><button class="btn-light" data-open="migrate"><span class="scr-h">Token details</span><b>→</b></button></p>` };
     case 'migrate': {
       const faq = o.tab === 'faq';
-      return { k: 'Launching on Robinhood Chain', t: '$VRTX token', h: `<ul class="toc"><li><button class="${faq ? '' : 'on'} chip" data-mtab="calc">Overview</button></li><li><button class="${faq ? 'on' : ''} chip" data-mtab="faq">FAQ</button></li></ul>
+      return { k: 'Live on Robinhood Chain', t: '$VRTX token', h: `<ul class="toc"><li><button class="${faq ? '' : 'on'} chip" data-mtab="calc">Overview</button></li><li><button class="${faq ? 'on' : ''} chip" data-mtab="faq">FAQ</button></li></ul>
       <div data-mpane="calc" ${faq ? 'hidden' : ''}>
-        <div class="calc"><div class="row" style="justify-content:space-between;gap:18px">${[['Network', 'Robinhood Chain'], ['Ticker', '$VRTX'], ['Launch', 'Soon']].map(([k, v]) => `<div><span class="mono" style="color:var(--dim)">${k}</span><div class="out" style="font-size:clamp(20px,3vw,30px)">${v}</div></div>`).join('')}</div>
-        <p class="mono" style="color:var(--dim);margin:0;text-transform:none">Contract address: announced at launch on verified channels only</p></div>
+        <div class="calc"><div class="row" style="justify-content:space-between;gap:18px">${[['Network', 'Robinhood Chain'], ['Ticker', '$VRTX'], ['Total supply', '1,000,000,000']].map(([k, v]) => `<div><span class="mono" style="color:var(--dim)">${k}</span><div class="out" style="font-size:clamp(20px,3vw,30px)">${v}</div></div>`).join('')}</div>
+        <div class="cabox"><span class="mono">Contract address</span><code>0x42b0ab0ce013b14f4cd85b885c9519684883aa6d</code><button class="chip" data-ca="0x42b0ab0ce013b14f4cd85b885c9519684883aa6d">Copy</button></div></div><div class="btn-row"><a class="btn-light" href="https://ponsfamily.com/launchpad/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d" target="_blank" rel="noopener"><span class="scr-h">View on Pons</span><b>→</b></a><a class="btn-light" href="https://robin.etherscan.io/address/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d" target="_blank" rel="noopener"><span class="scr-h">Block Explorer</span><b>→</b></a></div>
         <h4>Before you buy anything</h4>
         <ol class="steps"><li><b>Play the game first</b>Core Defense is free and does not need the token.</li><li><b>Check the contract address</b>It must match the one posted by @vortyxhq on X and on this website.</li><li><b>Check the token onchain</b>Look at supply, holders and locks on the block explorer.</li><li><b>Know the risk</b>The price can fall to zero. No Vortyx contract has been audited.</li></ol>
         <button class="btn-light" data-start-mig><span class="scr-h">Get launch updates</span><b>→</b></button>
@@ -792,6 +792,15 @@ if (matchMedia('(hover:hover)').matches && !reduce) {
     b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
   });
 }
+
+/* ================= CONTRACT ADDRESS ================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ca]');
+  if (!b) return;
+  const fail = () => toast('Copy was blocked. Select the address and copy it manually.');
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(b.dataset.ca).then(() => { toast('Contract address copied.'); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }).catch(fail);
+});
 
 /* ================= CURSOR ================= */
 const cur = $('#cursor'); let cx = -100, cy = -100, tx = -100, ty = -100;

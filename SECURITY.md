@@ -28,9 +28,9 @@ We will not take legal action against researchers who act in good faith, avoid p
 
 - This repository and the official website
 - Contracts in this repository
-- The $VRTX token contract (once published)
+- The $VRTX token contract (`0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`)
 
 ## Stay safe
 
-- The $VRTX contract address will be published **only** on [@vortyxhq](https://x.com/vortyxhq), on [vortyx.app](https://vortyx.app/) and in this repository.
+- The $VRTX contract address is `0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`. Check it on [@vortyxhq](https://x.com/vortyxhq), on [vortyx.app](https://vortyx.app/) and in this repository.
 - Vortyx will never DM you first, and will never ask for your seed phrase or private key.

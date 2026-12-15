@@ -5,7 +5,7 @@ Plans can change. Nothing here is a guarantee.
 | Stage | What | Status |
 |---|---|---|
 | 1 | Core Defense, free in the browser | Live |
-| 2 | $VRTX launch on Robinhood Chain | Soon, announced on [@vortyxhq](https://x.com/vortyxhq) |
+| 2 | $VRTX launch on Robinhood Chain | Live since 15 December 2026 |
 | 3 | Vortyx Items on testnet | Contract written and tested, not deployed yet |
 | 4 | Claims verified by a game server | Not started |
 | 5 | Independent audit of the items contract | Not started |
