@@ -7,7 +7,7 @@
 No.
 
 **What does $VRTX do?**
-It has no use inside the game today.
+Holding 100,000 $VRTX unlocks Aurora Wing, a ship skin in Core Defense. It only changes how your ship looks. The check only reads your balance: no transaction and no gas. There is no other use today.
 
 **Where is the contract address?**
 `0x42b0ab0ce013b14f4cd85b885c9519684883aa6d` on Robinhood Chain. Compare the full address with [vortyx.app](https://vortyx.app/).

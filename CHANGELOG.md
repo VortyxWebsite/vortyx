@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.13.0] - 2026-12-15
+
+### Added
+- Aurora Wing, a Core Defense ship skin for wallets that hold at least 100,000 $VRTX. The game reads the balance and never asks for a transaction.
+
 ## [1.12.0] - 2026-12-15
 
 ### Added

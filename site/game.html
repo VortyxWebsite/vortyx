@@ -137,6 +137,13 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
 .item button:disabled{opacity:.45;cursor:default}
 #itemsScr .card{width:min(860px,100%)}
 #itemsScr h2{margin-bottom:8px}
+#holder{margin:0 0 26px;text-align:left}
+.item.holder{flex-direction:row;border-color:rgba(72,240,208,.45)}
+.item.holder img{width:150px;aspect-ratio:auto;min-height:150px;flex:none;object-fit:cover}
+.item.holder p{margin:4px 0;font-size:13px;line-height:1.5;text-align:left}
+.item.holder button{align-self:flex-start;padding:0 18px;background:#1fa898}
+.item.holder button.ghost{background:transparent}
+@media (max-width:520px){.item.holder img{width:96px}}
 </style>
 </head>
 <body>
@@ -220,6 +227,9 @@ body.touch .keys .kb,body:not(.touch) .keys .tc{display:none}
 
 <section class="screen hide" id="itemsScr">
   <div class="card">
+    <span class="kicker">For $VRTX holders</span>
+    <h2>Holder skin</h2>
+    <div id="holder"></div>
     <span class="kicker">Robinhood Chain testnet · items have no monetary value</span>
     <h2>Vortyx Items</h2>
     <p>Earn badges and ship skins in Core Defense, then claim them to your wallet as onchain items.</p>
@@ -1463,8 +1473,11 @@ const SKINS = {
   base:  { body: ['#3f3949', '#b9b2c6', '#f6f2f8', '#b9b2c6', '#3f3949'], wing: ['#1b1822', '#5d5468'], accent: '#ff3b7a', glass: ['#ffe1ec', '#ff6a98', '#3a0a1c'], edge: 'rgba(255,255,255,.3)', flame: '#ff6a98', bolt: '#ff3b7a' },
   ember: { body: ['#5a1c08', '#d8743a', '#ffe0a8', '#d8743a', '#5a1c08'], wing: ['#2a1208', '#8a4422'], accent: '#ffd27a', glass: ['#ffffff', '#ffc46b', '#4a2000'], edge: 'rgba(255,220,170,.4)', flame: '#ffa040', bolt: '#ff8a3c' },
   void:  { body: ['#040306', '#1d1722', '#352b3e', '#1d1722', '#040306'], wing: ['#030204', '#1d1724'], accent: '#ff3b7a', glass: ['#ffc2d6', '#d31c55', '#1a0008'], edge: '#ff6a98', flame: '#b46bff', bolt: '#b46bff' },
+  aurora: { body: ['#063b45', '#2fb9b0', '#d9fff4', '#2fb9b0', '#063b45'], wing: ['#04161c', '#0f6b73'], accent: '#ffd86b', glass: ['#ffffff', '#ffd86b', '#4a3500'], edge: 'rgba(190,255,240,.5)', flame: '#48f0d0', bolt: '#48f0d0' },
 };
 let skin = localStorage.getItem('vx-core-skin') || 'base';
+const wantsAurora = skin === 'aurora';
+if (wantsAurora) skin = 'base'; // restored after the balance check
 const ITEMS = [
   { id: 1, key: 'pilot',     name: 'Pilot Badge',   kind: 'Badge · soulbound', req: 'Finish your first run' },
   { id: 2, key: 'wave5',     name: 'Level 5 Badge',  kind: 'Badge · soulbound', req: 'Reach level 5' },
@@ -1580,10 +1593,44 @@ function renderItems() {
     return `<div class="item ${unlocked || owned ? '' : 'locked'}"><img src="items/${it.id}.svg" alt="${esc(it.name)}" loading="lazy"><div class="b"><h5>${esc(it.name)}</h5><small>${esc(it.kind)}</small><small>${esc(it.req)}</small>${st}${btn}</div></div>`;
   }).join('');
 }
+/* ================= $VRTX holder skin: reads a balance, never sends a transaction ================= */
+const VRTX = { address: '0x42b0ab0ce013b14f4cd85b885c9519684883aa6d', rpc: 'https://rpc.mainnet.chain.robinhood.com', min: 100000n };
+const HOLD = { account: null, balance: null, busy: false, msg: '' };
+const isHolder = () => HOLD.balance !== null && HOLD.balance >= VRTX.min * 10n ** 18n;
+async function vrtxBalance(account) {
+  const r = await fetch(VRTX.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: VRTX.address, data: '0x70a08231' + account.slice(2).toLowerCase().padStart(64, '0') }, 'latest'] }) });
+  const j = await r.json();
+  if (!/^0x[0-9a-f]{64}$/i.test(j.result || '')) throw new Error('Could not read the $VRTX balance. Try again in a moment.');
+  return BigInt(j.result);
+}
+async function checkHolder(ask) {
+  if (!window.ethereum) { if (ask) { HOLD.msg = 'nowallet'; renderHolder(); } return; }
+  HOLD.busy = true; HOLD.msg = ''; renderHolder();
+  try {
+    const accs = await window.ethereum.request({ method: ask ? 'eth_requestAccounts' : 'eth_accounts' });
+    HOLD.account = accs && accs[0] || null;
+    HOLD.balance = HOLD.account ? await vrtxBalance(HOLD.account) : null;
+  } catch (e) { HOLD.balance = null; HOLD.msg = errMsg(e); }
+  HOLD.busy = false;
+  if (!isHolder() && skin === 'aurora') skin = 'base';
+  renderHolder();
+}
+function renderHolder() {
+  const ok = isHolder(), min = Number(VRTX.min).toLocaleString('en-US');
+  let st, btn;
+  if (HOLD.busy) st = '<span class="s">Checking your balance…</span>';
+  else if (HOLD.msg === 'nowallet') st = '<span class="s err">No wallet found. On a phone, open vortyx.app/game.html inside your wallet app\'s browser.</span>';
+  else if (HOLD.msg) st = `<span class="s err">${esc(HOLD.msg)}</span>`;
+  else if (HOLD.account) st = `<span class="s ${ok ? 'ok' : ''}">${shortAddr(HOLD.account)} holds ${Number(HOLD.balance / 10n ** 18n).toLocaleString('en-US')} $VRTX${ok ? ' · Unlocked' : ` · ${min} needed`}</span>`;
+  else st = '<span class="s">Connect to check your balance. No transaction, no gas.</span>';
+  if (ok) btn = skin === 'aurora' ? '<button class="ghost" type="button" data-act="unequip">Equipped · remove</button>' : '<button type="button" data-act="equip" data-skin="aurora">Equip skin</button>';
+  else btn = `<button type="button" data-act="holder" ${HOLD.busy ? 'disabled' : ''}>${HOLD.account ? 'Check again' : 'Connect wallet'}</button>`;
+  $('holder').innerHTML = `<div class="item holder ${ok ? '' : 'locked'}"><img src="items/aurora.svg" alt="Aurora Wing"><div class="b"><h5>Aurora Wing</h5><small>$VRTX holder skin</small><p>Hold ${min} $VRTX on Robinhood Chain to fly it. It only changes how your ship looks. The whole game stays free without it.</p>${st}${btn}</div></div>`;
+}
 async function openItems() {
   W3.back = mode; mode = 'items';
   show('startScr', false); show('overScr', false); show('itemsScr', true);
-  renderItems(); await loadCfg(); renderItems();
+  renderHolder(); renderItems(); await loadCfg(); renderItems();
   if (W3.account) refreshOwned();
 }
 function closeItems() {
@@ -1597,12 +1644,15 @@ $('itemsScr').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'connect') connectWallet();
+  if (a === 'holder') checkHolder(true);
   if (a === 'refresh') { W3.msg = ''; refreshOwned(); }
   if (a === 'claim') claimItem(+b.dataset.id);
-  if (a === 'equip') { skin = b.dataset.skin; localStorage.setItem('vx-core-skin', skin); renderItems(); }
-  if (a === 'unequip') { skin = 'base'; localStorage.setItem('vx-core-skin', skin); renderItems(); }
+  if (a === 'equip' && (b.dataset.skin !== 'aurora' || isHolder())) { skin = b.dataset.skin; localStorage.setItem('vx-core-skin', skin); renderItems(); renderHolder(); }
+  if (a === 'unequip') { skin = 'base'; localStorage.setItem('vx-core-skin', skin); renderItems(); renderHolder(); }
 });
+if (wantsAurora) checkHolder(false).then(() => { if (isHolder()) { skin = 'aurora'; renderHolder(); } });
 if (window.ethereum && window.ethereum.on) window.ethereum.on('accountsChanged', accs => {
+  if (HOLD.account) checkHolder(false);
   W3.account = accs && accs[0] && window.ethers ? ethers.getAddress(accs[0]) : null; W3.owned = {}; W3.tx = {};
   if (mode === 'items') { renderItems(); refreshOwned(); }
 });
