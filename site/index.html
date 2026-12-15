@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Unbounded:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261215b">
+<link rel="stylesheet" href="style.css?v=20261215c">
 </head>
 <body>
 
@@ -113,6 +113,50 @@
     </div>
   </section>
 
+  <!-- PROGRESS -->
+  <section class="prog" id="progress" data-bg="emp">
+    <div class="wrap">
+      <div class="prog-head">
+        <h2 class="big reveal"><span>Project</span><span>Progress</span></h2>
+        <span class="mono">Updated 15 December 2026</span>
+      </div>
+      <div class="prog-grid">
+        <article class="prog-col done">
+          <i class="prog-dot" aria-hidden="true"></i>
+          <h3>Done</h3>
+          <ul>
+            <li><b>Core Defense</b>30 levels, 10 bosses and 10 enemy types, free in the browser.</li>
+            <li><b>Music and sound</b>10 soundtracks, one for each level theme, and new sound effects.</li>
+            <li><b>$VRTX launch</b>Live on Robinhood Chain since 15 December 2026.</li>
+            <li><b>Token burn</b>The creator wallet sent 11,701,141 $VRTX, 1.17% of supply, to a burn address. <a href="https://robin.etherscan.io/tx/0xc42786cbf531acd47f85bbed2f28ca7c281c09e81f36dc9052fad5eac32f2b8e" target="_blank" rel="noopener">View transaction</a></li>
+          </ul>
+        </article>
+        <article class="prog-col now">
+          <i class="prog-dot" aria-hidden="true"></i>
+          <h3>In progress</h3>
+          <ul>
+            <li><b>Vortyx Items</b>Three badges that cannot be traded and two ship skins that can.</li>
+            <li><b>Items contract</b>Written and tested. Not deployed and not audited yet. <a href="https://github.com/VortyxWebsite/vortyx/tree/main/contracts" target="_blank" rel="noopener">View code</a></li>
+          </ul>
+        </article>
+        <article class="prog-col next">
+          <i class="prog-dot" aria-hidden="true"></i>
+          <h3>Next</h3>
+          <ul>
+            <li><b>Items on testnet</b>Players can try claiming. Testnet items have no monetary value.</li>
+            <li><b>Player feedback</b>Bug fixes and balance changes for Core Defense.</li>
+            <li><b>Before mainnet</b>Claims checked by a game server, and an independent audit.</li>
+            <li><b>Later</b>More games. No dates yet.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="btn-row">
+        <a class="btn-light" href="game.html"><span class="scr-h">Play Core Defense</span><b>→</b></a>
+        <a class="btn-light" href="https://github.com/VortyxWebsite/vortyx/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span class="scr-h">Full Changelog</span><b>→</b></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. VISION -->
   <section class="vision" id="vision" data-bg="vision">
     <h2 class="glitch" id="visionTitle" data-text="REVEALING THE VISION">REVEALING THE VISION</h2>
@@ -190,7 +234,7 @@
       <button type="button" data-go="top" class="brand"><svg viewBox="0 0 100 100"><use href="#mark" fill="url(#gLogo)"/></svg>VORTYX</button>
       <button class="sub mono" data-open="newsletter">Subscribe to our newsletter →</button>
     </div>
-    <div class="foot-col mono"><h4>Project</h4><a href="game.html">Play Core Defense →</a><button data-open="lightpaper">Overview →</button><button data-open="articles">Publications →</button></div>
+    <div class="foot-col mono"><h4>Project</h4><a href="game.html">Play Core Defense →</a><button data-go="progress">Progress →</button><button data-open="lightpaper">Overview →</button><button data-open="articles">Publications →</button></div>
     <div class="foot-col mono"><h4>Token</h4><button data-open="migrate">Token details →</button><button data-open="migrate" data-tab="faq">Token FAQ →</button></div>
     <div class="foot-col mono"><h4>Legal</h4><button data-open="privacy">Privacy policy →</button><button data-open="terms">Terms of use →</button></div>
     <div class="foot-bottom">
@@ -227,6 +271,6 @@
 <div class="toast mono" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=20261215b"></script>
+<script src="main.js?v=20261215c"></script>
 </body>
 </html>

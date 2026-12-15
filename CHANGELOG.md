@@ -2,6 +2,15 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.0] - 2026-12-15
+
+### Added
+- Project progress section on the website.
+- Token burn details with the transaction link.
+
+### Changed
+- Trading costs now show the full 4%: 3% creator fee and 1% Pons fee.
+
 ## [1.11.0] - 2026-12-15
 
 ### Added

@@ -508,3 +508,20 @@ body.sheet-on .f-logo,body.sheet-on .f-count{opacity:0;pointer-events:none}
 .cabox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0;padding:14px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(10,8,6,.45)}
 .cabox .mono{color:var(--dim)}
 .cabox code{flex:1 1 240px;min-width:0;font:500 14px/1.5 var(--mono);color:#fff;overflow-wrap:anywhere;user-select:all;background:none;padding:0}
+
+/* Progress */
+.prog{padding:2vh 0 14vh}
+.prog-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 30px;margin-bottom:34px}
+.prog-head .mono{color:#fff}
+.prog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.prog-col{padding:24px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(12,6,16,.62)}
+.prog-col.done{border-color:rgba(255,92,143,.7)}
+.prog-dot{display:block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.45)}
+.prog-col.done .prog-dot{border-color:#ff5c8f;background:#ff5c8f}
+.prog-col.now .prog-dot{border-color:#ff5c8f;background:radial-gradient(circle,#ff5c8f 35%,transparent 40%)}
+.prog-col h3{margin:16px 0 14px;font:900 clamp(30px,3vw,42px)/1 var(--disp);text-transform:uppercase}
+.prog-col ul{margin:0;padding:0;list-style:none}
+.prog-col li{padding:13px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
+.prog-col li b{display:block;color:#fff}
+.prog-col li a{color:#ff9dbb;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media (max-width:860px){.prog-grid{grid-template-columns:minmax(0,1fr)}}

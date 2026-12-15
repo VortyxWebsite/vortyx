@@ -68,7 +68,7 @@ Full list: [docs/roadmap.md](docs/roadmap.md)
 | Launched | 15 December 2026, 13:00 UTC |
 | Launch page | [Pons](https://ponsfamily.com/launchpad/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d) |
 
-You do not need $VRTX to play Core Defense, and it has no use inside the game today. The Pons page lists a 3% creator fee. We have not published any token lock or audit.
+You do not need $VRTX to play Core Defense, and it has no use inside the game today. Each trade on Pons costs 4%: a 3% creator fee, which goes to Vortyx, and a 1% Pons fee, of which Vortyx receives 70%. The creator wallet burned 11,701,141 $VRTX, 1.17% of supply, on 15 December 2026. We have not published any token lock or audit.
 
 ---
 
