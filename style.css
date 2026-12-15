@@ -504,3 +504,7 @@ body.sheet-on .f-logo,body.sheet-on .f-count{opacity:0;pointer-events:none}
   body.hide-head .f-logo,body.hide-head .f-soc{opacity:1;transform:none;pointer-events:auto}
   body.sheet-on .f-logo,body.sheet-on .f-soc{opacity:0;pointer-events:none}
 }
+
+.cabox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0;padding:14px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(10,8,6,.45)}
+.cabox .mono{color:var(--dim)}
+.cabox code{flex:1 1 240px;min-width:0;font:500 14px/1.5 var(--mono);color:#fff;overflow-wrap:anywhere;user-select:all;background:none;padding:0}
