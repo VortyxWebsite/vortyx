@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.13.1] - 2026-12-19
+
+### Removed
+- The $VRTX contract address and the Pons and block explorer links from the website.
+
 ## [1.13.0] - 2026-12-15
 
 ### Added
