@@ -5,7 +5,7 @@ All notable changes to this repository are documented here. The format follows [
 ## [1.13.1] - 2026-12-19
 
 ### Removed
-- The $VRTX contract address and the Pons and block explorer links from the website.
+- The $VRTX contract address and the Pons and block explorer links from the website, the README and the docs.
 
 ## [1.13.0] - 2026-12-15
 

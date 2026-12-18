@@ -25,11 +25,7 @@
 ---
 
 > [!IMPORTANT]
-> **$VRTX is live on Robinhood Chain.** The only official contract address is:
->
-> `0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`
->
-> Compare the full address with [vortyx.app](https://vortyx.app/) and [@vortyxhq](https://x.com/vortyxhq) on X. There is no presale or airdrop claim page.
+> **$VRTX is live on Robinhood Chain.** The contract address is posted only by [@vortyxhq](https://x.com/vortyxhq) on X. Never trust an address sent by DM. There is no presale or airdrop claim page.
 > Anyone asking for your seed phrase or private key is a scammer. Vortyx will never DM you first.
 
 ---
@@ -63,10 +59,8 @@ Full list: [docs/roadmap.md](docs/roadmap.md)
 | Property | Value |
 |---|---|
 | Network | Robinhood Chain (chain ID 4663) |
-| Contract | [`0x42b0ab0ce013b14f4cd85b885c9519684883aa6d`](https://robin.etherscan.io/address/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d) |
 | Total supply | 1,000,000,000 |
 | Launched | 15 December 2026, 13:00 UTC |
-| Launch page | [Pons](https://ponsfamily.com/launchpad/0x42b0ab0ce013b14f4cd85b885c9519684883aa6d) |
 
 You do not need $VRTX to play Core Defense. Holding 100,000 $VRTX unlocks Aurora Wing, a ship skin in Core Defense. It only changes how your ship looks. Each trade on Pons costs 4%: a 3% creator fee, which goes to Vortyx, and a 1% Pons fee, of which Vortyx receives 70%. The creator wallet burned 11,701,141 $VRTX, 1.17% of supply, on 15 December 2026. We have not published any token lock or audit.
 
